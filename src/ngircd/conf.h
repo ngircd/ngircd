@@ -111,6 +111,7 @@ struct Conf_Channel {
 
 #define CONF_SFLAG_ONCE	1		/* Delete this entry after next disconnect */
 #define CONF_SFLAG_DISABLED 2		/* This server configuration entry is disabled */
+#define CONF_SFLAG_GLINES 4		/* Accept G-Lines from this server link */
 
 
 /** Name (ID, "nick") of this server */

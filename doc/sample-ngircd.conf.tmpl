@@ -387,6 +387,12 @@
 	# manually connect this specific server later.
 	;Passive = no
 
+	# Accept G-Lines from this server and all servers behind it, even
+	# if "AllowRemoteOper" is not set: enable this for servers whose
+	# G-Lines you trust, for example when a proxy monitor like HOPM
+	# sets G-Lines on another server (Default: no)
+	;AcceptGLines = no
+
 	# Connect to the remote server using TLS/SSL (Default: false)
 	;SSLConnect = yes
 

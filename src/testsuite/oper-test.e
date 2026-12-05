@@ -143,6 +143,61 @@ expect {
 	"219 other L :End of STATS report"
 }
 
+# The link to ngircd.test.server3 has "AcceptGLines" set: accept the
+# G-Lines of its IRC Operators, but not their K-Lines. Check the lists
+# using the server link, as it doesn't race with others.
+send -i $server ":ngircd.test.server3 NICK hopm 1 ~hopm hopm.example 1 +o :HOPM\r"
+send -i $server ":hopm GLINE *!*@remote.example 60 :Test\r"
+send -i $server ":hopm STATS g\r"
+expect {
+	-i $server
+	timeout { exit 1 }
+	":ngircd.test.server 481 hopm" { exit 1 }
+	"216 hopm g *!*@remote.example "
+}
+expect {
+	-i $server
+	timeout { exit 1 }
+	"219 hopm g :End of STATS report"
+}
+send -i $server ":hopm GLINE *!*@remote.example\r"
+send -i $server ":hopm STATS g\r"
+expect {
+	-i $server
+	timeout { exit 1 }
+	"216 hopm g *!*@remote.example " { exit 1 }
+	"219 hopm g :End of STATS report"
+}
+send -i $server ":hopm KLINE bad!*@remote.example 60 :Test\r"
+expect {
+	-i $server
+	timeout { exit 1 }
+	":ngircd.test.server 481 hopm :Permission denied"
+}
+
+# ... and the G-Lines that the server sends on its own, too
+send -i $server ":ngircd.test.server3 GLINE *!*@burst.example 60 :Burst\r"
+send -i $server ":hopm STATS g\r"
+expect {
+	-i $server
+	timeout { exit 1 }
+	":ngircd.test.server 481 ngircd.test.server3" { exit 1 }
+	"216 hopm g *!*@burst.example "
+}
+expect {
+	-i $server
+	timeout { exit 1 }
+	"219 hopm g :End of STATS report"
+}
+send -i $server ":ngircd.test.server3 GLINE *!*@burst.example\r"
+send -i $server ":hopm STATS g\r"
+expect {
+	-i $server
+	timeout { exit 1 }
+	"216 hopm g *!*@burst.example " { exit 1 }
+	"219 hopm g :End of STATS report"
+}
+
 send -i $server ":ngircd.test.server3 QUIT\r"
 expect {
 	-i $server

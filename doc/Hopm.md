@@ -61,6 +61,11 @@ hostname of clients only: use `%h` (the hostname) instead of `%i` (the IP
 address) like the example in `reference.conf` there, otherwise the ban doesn't
 affect clients whose hostname could be resolved.
 
+The other servers of the network accept the G-Lines of HOPM only if they enable
+`AcceptGLines` in the `[Server]` section of the link towards the server HOPM is
+connected to (ngIRCd 30 and later), or `AllowRemoteOper`, which trusts all
+remote IRC Operators with all operator commands.
+
 ## Scan Target
 
 HOPM tells each proxy to connect to `target_ip` and `target_port` (in the

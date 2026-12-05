@@ -560,6 +560,8 @@ Conf_Test( void )
 		printf( "  PeerPassword = %s\n", Conf_Server[i].pwd_out );
 		printf( "  ServiceMask = %s\n", Conf_Server[i].svs_mask);
 		printf( "  Group = %d\n", Conf_Server[i].group );
+		printf("  AcceptGLines = %s\n",
+		       yesno_to_str(Conf_Server[i].flags & CONF_SFLAG_GLINES));
 		printf( "  Passive = %s\n\n", yesno_to_str(Conf_Server[i].flags & CONF_SFLAG_DISABLED));
 	}
 
@@ -2140,6 +2142,11 @@ Handle_SERVER(const char *File, int Line, char *Var, char *Arg )
 	if( strcasecmp( Var, "Passive" ) == 0 ) {
 		if (Check_ArgIsTrue(Arg))
 			New_Server.flags |= CONF_SFLAG_DISABLED;
+		return;
+	}
+	if (strcasecmp(Var, "AcceptGLines") == 0) {
+		if (Check_ArgIsTrue(Arg))
+			New_Server.flags |= CONF_SFLAG_GLINES;
 		return;
 	}
 	if (strcasecmp(Var, "ServiceMask") == 0) {

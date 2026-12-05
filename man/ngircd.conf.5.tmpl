@@ -238,7 +238,10 @@ by local clients at all. Default: #&+
 \fBAllowRemoteOper\fR (boolean)
 If this option is active, IRC operators connected to remote servers are allowed
 to control this local server using administrative commands, for example like
-CONNECT, DIE, SQUIT etc. Default: no.
+CONNECT, DIE, SQUIT etc. Default: no. To accept only the G-Lines of some
+remote servers, use \fBAcceptGLines\fR in their
+.I [Server]
+blocks instead.
 .TP
 \fBChrootDir\fR (string)
 A directory to chroot in when everything is initialized. It doesn't need
@@ -550,6 +553,13 @@ Group of this server (optional).
 \fBPassive\fR (boolean)
 Disable automatic connection even if port value is specified. Default: false.
 You can use the IRC Operator command CONNECT later on to create the link.
+.TP
+\fBAcceptGLines\fR (boolean)
+Accept G-Lines from this server and all servers behind it, even if
+\fBAllowRemoteOper\fR is not set: the G-Lines of their IRC Operators, and the
+ones that the servers send when linking. Enable this for servers whose G-Lines
+you trust, for example when a proxy monitor like HOPM sets G-Lines on another
+server. Default: false.
 .TP
 \fBSSLConnect\fR (boolean)
 Connect to the remote server using TLS/SSL. Default: false.

@@ -392,7 +392,7 @@ IRC_xLINE(CLIENT *Client, REQUEST *Req)
 	char reason[COMMAND_LEN], class_c;
 	struct list_head *list;
 	time_t timeout;
-	int class;
+	int class, srv;
 	bool kill_self = false;
 
 	assert(Client != NULL);
@@ -404,13 +404,17 @@ IRC_xLINE(CLIENT *Client, REQUEST *Req)
 					  Client_ID(Client), Req->command);
 
 	if (!Conf_AllowRemoteOper && Client_Type(Client) == CLIENT_SERVER) {
-		/* Explicitly forbid remote servers to modify "x-lines" when
-		 * the "AllowRemoteOper" configuration option isn't set, even
-		 * when the command seems to originate from the remote server
-		 * itself: this prevents GLINE's to become set during server
-		 * handshake in this case (what wouldn't be possible during
-		 * regular runtime when a remote IRC Op sends the command). */
-		from = NULL;
+		/* Without "AllowRemoteOper", accept only G-Lines, and only
+		 * from server links with "AcceptGLines": no matter whether a
+		 * remote IRC Operator (already checked by its own server) or
+		 * a server itself (for example during the server handshake)
+		 * sent them. */
+		srv = Conf_GetServer(Client_Conn(Client));
+		if (strcasecmp(Req->command, "GLINE") == 0 && srv >= 0
+		    && (Conf_Server[srv].flags & CONF_SFLAG_GLINES))
+			from = Req->prefix ? Client_Search(Req->prefix) : Client;
+		else
+			from = NULL;
 	} else
 		from = Op_Check(Client, Req,
 				strcasecmp(Req->command, "GLINE") == 0

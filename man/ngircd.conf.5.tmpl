@@ -458,7 +458,8 @@ block, one for each local operator.
 ID of the operator (may be different of the nickname).
 .TP
 \fBPassword\fR (string)
-Password of the IRC operator.
+Password of the IRC operator. It must not be empty: the OPER command is denied
+for IRC Operators without password.
 .TP
 \fBMask\fR (string)
 Mask that is to be checked before an /OPER for this account is accepted.

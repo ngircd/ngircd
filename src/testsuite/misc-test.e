@@ -162,3 +162,23 @@ expect {
 	timeout { exit 1 }
 	"ERROR :Closing connection"
 }
+
+# OPER must fail for IRC Operators without password. This connection is
+# penalized for 10 seconds afterwards, so don't use it any further.
+spawn telnet 127.0.0.1 6789
+expect {
+	timeout { exit 1 }
+	"Connected"
+}
+send "nick nopass\r"
+send "user user . . :User\r"
+expect {
+	timeout { exit 1 }
+	"376"
+}
+send "oper NoPassword :\r"
+expect {
+	timeout { exit 1 }
+	"381 nopass" { exit 1 }
+	"464 nopass :Invalid password"
+}

@@ -10,6 +10,9 @@
 
 ngIRCd 30
 
+  - Deny the OPER command for [Operator] blocks without "Password": an
+    empty password was accepted, so that anyone sending the name of the
+    IRC Operator (and matching its "Mask", if any) became IRC Operator.
   - Show the IP address given by the WEBIRC command in the "Client
     connecting" notices for IRC Operators with user mode "c", not the IP
     address of the gateway: open proxy monitors like HOPM scanned the

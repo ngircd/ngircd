@@ -78,6 +78,8 @@ IRC_OPER( CLIENT *Client, REQUEST *Req )
 	if (i >= len)
 		return Bad_OperPass(Client, Req->argv[0], "not configured");
 
+	if (!op[i].pwd[0])
+		return Bad_OperPass(Client, op[i].name, "no password configured");
 	if (strcmp(op[i].pwd, Req->argv[1]) != 0)
 		return Bad_OperPass(Client, op[i].name, "bad password");
 

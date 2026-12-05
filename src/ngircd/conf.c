@@ -307,6 +307,26 @@ opers_free(void)
 }
 
 /**
+ * Validate all IRC operator configuration structures.
+ */
+static void
+opers_validate(void)
+{
+	struct Conf_Oper *op;
+	size_t len;
+
+	len = array_length(&Conf_Opers, sizeof(*op));
+	op = array_start(&Conf_Opers);
+	while (len--) {
+		if (op->name[0] && !op->pwd[0])
+			Config_Error(LOG_WARNING,
+				     "IRC Operator \"%s\" has no \"Password\", OPER will be denied!",
+				     op->name);
+		op++;
+	}
+}
+
+/**
  * Free all pre-defined channel configuration structures.
  */
 static void
@@ -2346,6 +2366,8 @@ Validate_Config(bool Configtest, bool Rehash)
 		Config_Error(LOG_ERR, "Failed to get file descriptor limit: %s",
 			     strerror(errno));
 #endif
+
+	opers_validate();
 
 	servers = servers_once = 0;
 	for (i = 0; i < MAX_SERVERS; i++) {

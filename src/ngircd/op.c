@@ -60,16 +60,18 @@ Op_NoPrivileges(CLIENT * Client, REQUEST * Req)
  *
  * @param Client Client from which the command has been received.
  * @param Req Request structure.
+ * @param Privileges Required privileges (PRIV_xxx), not checked yet.
  * @return CLIENT structure of the client that initiated the command or
  *	   NULL if client is not allowed to execute operator commands.
  */
 GLOBAL CLIENT *
-Op_Check(CLIENT * Client, REQUEST * Req)
+Op_Check(CLIENT *Client, REQUEST *Req, int PUNUSED(Privileges))
 {
 	CLIENT *c;
 
 	assert(Client != NULL);
 	assert(Req != NULL);
+	assert(Privileges > 0 && (Privileges & ~PRIV_ALL) == 0);
 
 	if (Client_Type(Client) == CLIENT_SERVER && Req->prefix)
 		c = Client_Search(Req->prefix);

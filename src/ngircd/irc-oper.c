@@ -120,7 +120,7 @@ IRC_DIE(CLIENT * Client, REQUEST * Req)
 	assert(Client != NULL);
 	assert(Req != NULL);
 
-	if (!Op_Check(Client, Req))
+	if (!Op_Check(Client, Req, PRIV_DIE))
 		return Op_NoPrivileges(Client, Req);
 
 	/* Is a message given? */
@@ -157,7 +157,7 @@ IRC_REHASH( CLIENT *Client, REQUEST *Req )
 	assert( Client != NULL );
 	assert( Req != NULL );
 
-	if (!Op_Check(Client, Req))
+	if (!Op_Check(Client, Req, PRIV_REHASH))
 		return Op_NoPrivileges(Client, Req);
 
 	Log(LOG_NOTICE|LOG_snotice, "Got REHASH command from \"%s\" ...",
@@ -184,7 +184,7 @@ IRC_RESTART( CLIENT *Client, REQUEST *Req )
 	assert( Client != NULL );
 	assert( Req != NULL );
 
-	if (!Op_Check(Client, Req))
+	if (!Op_Check(Client, Req, PRIV_RESTART))
 		return Op_NoPrivileges(Client, Req);
 
 	Log(LOG_NOTICE|LOG_snotice, "Got RESTART command from \"%s\" ...",
@@ -256,7 +256,7 @@ IRC_CONNECT(CLIENT * Client, REQUEST * Req)
 		return CONNECTED;
 	}
 
-	if (!Op_Check(from, Req))
+	if (!Op_Check(from, Req, PRIV_LINK))
 		return Op_NoPrivileges(Client, Req);
 
 	switch (Req->argc) {
@@ -313,7 +313,7 @@ IRC_DISCONNECT(CLIENT * Client, REQUEST * Req)
 	assert(Client != NULL);
 	assert(Req != NULL);
 
-	if (!Op_Check(Client, Req))
+	if (!Op_Check(Client, Req, PRIV_LINK))
 		return Op_NoPrivileges(Client, Req);
 
 	IRC_SendWallops(Client_ThisServer(), Client_ThisServer(),
@@ -356,7 +356,7 @@ IRC_WALLOPS( CLIENT *Client, REQUEST *Req )
 
 	switch (Client_Type(Client)) {
 	case CLIENT_USER:
-		if (!Op_Check(Client, Req))
+		if (!Op_Check(Client, Req, PRIV_MESSAGE))
 			return Op_NoPrivileges(Client, Req);
 		from = Client;
 		break;
@@ -410,7 +410,9 @@ IRC_xLINE(CLIENT *Client, REQUEST *Req)
 		 * regular runtime when a remote IRC Op sends the command). */
 		from = NULL;
 	} else
-		from = Op_Check(Client, Req);
+		from = Op_Check(Client, Req,
+				strcasecmp(Req->command, "GLINE") == 0
+				? PRIV_GLINE : PRIV_KLINE);
 	if (!from)
 		return Op_NoPrivileges(Client, Req);
 

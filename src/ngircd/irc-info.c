@@ -912,7 +912,7 @@ IRC_STATS( CLIENT *Client, REQUEST *Req )
 		}
 		break;
 	case 'L':	/* Link status (servers and user links) */
-		if (!Op_Check(from, Req))
+		if (!Op_Check(from, Req, PRIV_INFO))
 			return Op_NoPrivileges(from, Req);
 		more_links = true;
 		/* fall through */

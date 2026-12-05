@@ -39,6 +39,18 @@ struct Conf_Oper {
 	char *mask;			/**< Allowed host mask */
 };
 
+/* Privileges of IRC Operators, see Op_Check() */
+#define PRIV_INFO	1	/**< Show link information (STATS L) */
+#define PRIV_MESSAGE	2	/**< Send WALLOPS messages */
+#define PRIV_KILL	4	/**< Kill clients (KILL) */
+#define PRIV_GLINE	8	/**< Set and remove G-Lines (GLINE) */
+#define PRIV_KLINE	16	/**< Set and remove K-Lines (KLINE) */
+#define PRIV_LINK	32	/**< Manage server links (CONNECT, ...) */
+#define PRIV_REHASH	64	/**< Reload the configuration (REHASH) */
+#define PRIV_RESTART	128	/**< Restart the server (RESTART) */
+#define PRIV_DIE	256	/**< Shut down the server (DIE) */
+#define PRIV_ALL	511	/**< All privileges */
+
 /**
  * Configured server.
  * Peers to which this daemon should establish an outgoing server link must

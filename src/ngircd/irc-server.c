@@ -404,13 +404,13 @@ IRC_SQUIT(CLIENT * Client, REQUEST * Req)
 	assert(Req != NULL);
 
 	if (Client_Type(Client) != CLIENT_SERVER
-	    && !Client_HasMode(Client, 'o'))
+	    && !Op_Check(Client, Req, PRIV_LINK))
 		return Op_NoPrivileges(Client, Req);
 
 	if (Client_Type(Client) == CLIENT_SERVER && Req->prefix) {
 		from = Client_Search(Req->prefix);
 		if (Client_Type(from) != CLIENT_SERVER
-		    && !Op_Check(Client, Req))
+		    && !Op_Check(Client, Req, PRIV_LINK))
 			return Op_NoPrivileges(Client, Req);
 	} else
 		from = Client;

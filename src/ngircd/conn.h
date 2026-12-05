@@ -93,6 +93,7 @@ typedef struct _Connection
 	UINT16 bps;			/* bytes processed within last second */
 	CLIENT *client;			/* pointer to client structure */
 	const char *close_reason;	/* reason for CONN_CLOSEPENDING */
+	int privileges;			/* IRC Operator privileges (PRIV_xxx) */
 #ifdef ZLIB
 	ZIPDATA zip;			/* Compression information */
 #endif  /* ZLIB */

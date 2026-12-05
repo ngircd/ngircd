@@ -37,6 +37,7 @@ struct Conf_Oper {
 	char name[CLIENT_PASS_LEN];	/**< Name (ID) */
 	char pwd[CLIENT_PASS_LEN];	/**< Password */
 	char *mask;			/**< Allowed host mask */
+	int privileges;			/**< Privileges (PRIV_xxx) */
 };
 
 /* Privileges of IRC Operators, see Op_Check() */

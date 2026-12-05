@@ -19,8 +19,8 @@ EXTRA_DIST = \
 	test-loop.sh wait-tests.sh \
 	access-test.e channel-test.e connect-test.e check-idle.e invite-test.e \
 	join-test.e kick-test.e kline-test.e message-test.e misc-test.e \
-	opless-channel-test.e reload-test.e server-link-test.e who-test.e \
-	mode-test.e webirc-test.e whois-test.e \
+	opless-channel-test.e oper-test.e reload-test.e server-link-test.e \
+	who-test.e mode-test.e webirc-test.e whois-test.e \
 	stress-A.e stress-B.e \
 	server-login-test.e \
 	start-server1 stop-server1 ngircd-test1.conf \
@@ -103,6 +103,10 @@ opless-channel-test: tests.sh
 	rm -f opless-channel-test
 	ln -s $(srcdir)/tests.sh opless-channel-test
 
+oper-test: tests.sh
+	rm -f oper-test
+	ln -s $(srcdir)/tests.sh oper-test
+
 reload-test: tests.sh
 	rm -f reload-test
 	ln -s $(srcdir)/tests.sh reload-test
@@ -143,6 +147,7 @@ TESTS = start-server1 \
 	whois-test \
 	server-link-test \
 	server-login-test \
+	oper-test \
 	reload-test \
 	kline-test \
 	webirc-test \

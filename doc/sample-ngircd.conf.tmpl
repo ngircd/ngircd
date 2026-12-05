@@ -331,6 +331,11 @@
 	# Optional Mask from which /OPER will be accepted
 	;Mask = *!ident@somewhere.example.com
 
+	# Comma separated list of the privileges of the IRC Operator, see
+	# ngircd.conf(5) for all names. Default: all privileges.
+	# For example, allow STATS L, GLINE and KLINE only:
+	;Privileges = info, gline, kline
+
 [Operator]
 	# More [Operator] sections, if you like ...
 

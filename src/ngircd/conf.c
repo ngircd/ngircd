@@ -88,6 +88,23 @@ static void Config_Error_TooLong PARAMS((const char *File, const int LINE,
 
 static void Init_Server_Struct PARAMS(( CONF_SERVER *Server ));
 
+/** Names of the privileges of IRC Operators, see "Privileges" option */
+static const struct oper_privilege {
+	const char *name;
+	int privilege;
+} Oper_Privileges[] = {
+	{ "info", PRIV_INFO },
+	{ "message", PRIV_MESSAGE },
+	{ "kill", PRIV_KILL },
+	{ "gline", PRIV_GLINE },
+	{ "kline", PRIV_KLINE },
+	{ "link", PRIV_LINK },
+	{ "rehash", PRIV_REHASH },
+	{ "restart", PRIV_RESTART },
+	{ "die", PRIV_DIE },
+	{ NULL, 0 }
+};
+
 
 #ifdef WANT_IPV6
 #define DEFAULT_LISTEN_ADDRSTR "::,0.0.0.0"
@@ -353,6 +370,8 @@ static void
 opers_puts(void)
 {
 	struct Conf_Oper *op;
+	const struct oper_privilege *priv;
+	const char *sep;
 	size_t count, i;
 
 	count = array_length(&Conf_Opers, sizeof(*op));
@@ -364,7 +383,16 @@ opers_puts(void)
 		puts("[OPERATOR]");
 		printf("  Name = %s\n", op->name);
 		printf("  Password = %s\n", op->pwd);
-		printf("  Mask = %s\n\n", op->mask ? op->mask : "");
+		printf("  Mask = %s\n", op->mask ? op->mask : "");
+		printf("  Privileges =");
+		sep = " ";
+		for (priv = Oper_Privileges; priv->name; priv++) {
+			if (op->privileges & priv->privilege) {
+				printf("%s%s", sep, priv->name);
+				sep = ", ";
+			}
+		}
+		puts("\n");
 	}
 }
 
@@ -1195,6 +1223,7 @@ Read_Config_File(const char *File, FILE *fd)
 	char section[LINE_LEN], str[LINE_LEN], *var, *arg, *ptr;
 	int i, line = 0;
 	size_t count;
+	struct Conf_Oper *op;
 
 	/* Read configuration file */
 	section[0] = '\0';
@@ -1271,13 +1300,15 @@ Read_Config_File(const char *File, FILE *fd)
 			if (strcasecmp(section, "[OPERATOR]") == 0) {
 				count = array_length(&Conf_Opers,
 						     sizeof(struct Conf_Oper));
-				if (!array_alloc(&Conf_Opers,
+				op = array_alloc(&Conf_Opers,
 						 sizeof(struct Conf_Oper),
-						 count)) {
+						 count);
+				if (!op) {
 					Config_Error(LOG_ERR,
 						     "Could not allocate memory for new operator (line %d)",
 						     line);
-				}
+				} else
+					op->privileges = PRIV_ALL;
 				continue;
 			}
 
@@ -1962,6 +1993,8 @@ Handle_OPERATOR(const char *File, int Line, char *Var, char *Arg )
 {
 	size_t len;
 	struct Conf_Oper *op;
+	const struct oper_privilege *priv;
+	char *ptr;
 
 	assert( File != NULL );
 	assert( Line > 0 );
@@ -1991,6 +2024,23 @@ Handle_OPERATOR(const char *File, int Line, char *Var, char *Arg )
 		if (op->mask)
 			free(op->mask);
 		op->mask = strdup_warn( Arg );
+		return;
+	}
+	if (strcasecmp(Var, "Privileges") == 0) {
+		/* Comma separated list of privileges, see Op_Check() */
+		op->privileges = 0;
+		for (ptr = strtok(Arg, ","); ptr; ptr = strtok(NULL, ",")) {
+			ngt_TrimStr(ptr);
+			for (priv = Oper_Privileges; priv->name; priv++)
+				if (strcasecmp(ptr, priv->name) == 0)
+					break;
+			if (priv->name)
+				op->privileges |= priv->privilege;
+			else
+				Config_Error(LOG_WARNING,
+					     "%s, line %d: Unknown privilege \"%s\", ignored!",
+					     File, Line, ptr);
+		}
 		return;
 	}
 

@@ -56,6 +56,9 @@ GLOBAL CONN_ID Conn_Next PARAMS(( CONN_ID Idx ));
 GLOBAL UINT16 Conn_Options PARAMS(( CONN_ID Idx ));
 GLOBAL void Conn_SetOption PARAMS(( CONN_ID Idx, int Option ));
 
+GLOBAL int Conn_Privileges PARAMS((CONN_ID Idx));
+GLOBAL void Conn_SetPrivileges PARAMS((CONN_ID Idx, int Privileges));
+
 GLOBAL void Conn_ResetWCounter PARAMS(( void ));
 GLOBAL long Conn_WCounter PARAMS(( void ));
 

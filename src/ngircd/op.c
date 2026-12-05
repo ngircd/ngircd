@@ -18,7 +18,7 @@
 
 #include <assert.h>
 
-#include "conn.h"
+#include "conn-func.h"
 #include "channel.h"
 #include "conf.h"
 #include "log.h"
@@ -58,16 +58,20 @@ Op_NoPrivileges(CLIENT * Client, REQUEST * Req)
  * Check that the originator of a request is an IRC operator and allowed
  * to administer this server.
  *
+ * Local IRC Operators have the privileges of the [Operator] block they
+ * used in the OPER command, and all if a server set mode "+o" instead.
+ *
  * @param Client Client from which the command has been received.
  * @param Req Request structure.
- * @param Privileges Required privileges (PRIV_xxx), not checked yet.
+ * @param Privileges Required privileges (PRIV_xxx).
  * @return CLIENT structure of the client that initiated the command or
  *	   NULL if client is not allowed to execute operator commands.
  */
 GLOBAL CLIENT *
-Op_Check(CLIENT *Client, REQUEST *Req, int PUNUSED(Privileges))
+Op_Check(CLIENT *Client, REQUEST *Req, int Privileges)
 {
 	CLIENT *c;
+	int has_privileges;
 
 	assert(Client != NULL);
 	assert(Req != NULL);
@@ -85,11 +89,19 @@ Op_Check(CLIENT *Client, REQUEST *Req, int PUNUSED(Privileges))
 		return c;
 	if (!Client_HasMode(c, 'o'))
 		return NULL;
-	if (Client_Conn(c) <= NONE && !Conf_AllowRemoteOper)
+
+	if (Client_Conn(c) > NONE)
+		has_privileges = Conn_Privileges(Client_Conn(c));
+	else if (Conf_AllowRemoteOper)
+		has_privileges = PRIV_ALL;
+	else
 		return NULL;
 
-	/* The client is an local IRC operator, or this server is configured
-	 * to trust remote operators. */
+	if ((has_privileges & Privileges) != Privileges)
+		return NULL;
+
+	/* The client is a local IRC operator, or this server is configured
+	 * to trust remote operators, and it has the required privileges. */
 	return c;
 } /* Op_Check */
 

@@ -821,7 +821,11 @@ Send_Message_Mask(CLIENT * from, char * command, char * targetMask,
 
 	cl = NULL;
 
-	if (!Client_HasMode(from, 'o')) {
+	/* Local IRC Operators need the privilege to send messages, remote
+	 * ones have already been checked by their server. */
+	if (!Client_HasMode(from, 'o')
+	    || (Client_Conn(from) > NONE
+		&& !(Conn_Privileges(Client_Conn(from)) & PRIV_MESSAGE))) {
 		if (!SendErrors)
 			return true;
 		return IRC_WriteErrClient(from, ERR_NOPRIVILEGES_MSG,

@@ -86,6 +86,8 @@ IRC_OPER( CLIENT *Client, REQUEST *Req )
 	if (op[i].mask && (!Match(op[i].mask, Client_Mask(Client))))
 		return Bad_OperPass(Client, op[i].mask, "host mask check failed");
 
+	Conn_SetPrivileges(Client_Conn(Client), op[i].privileges);
+
 	if (!Client_HasMode(Client, 'o')) {
 		Client_ModeAdd(Client, 'o');
 		if (!IRC_WriteStrClient(Client, "MODE %s :+o",

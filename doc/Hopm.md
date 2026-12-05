@@ -24,7 +24,13 @@ same host):
 Name = hopm
 Password = operpass
 Mask = *!*@localhost
+Privileges = kline
 ```
+
+`Privileges` allows HOPM the `KLINE` command only, so that its password can't
+be misused for other operator commands; use `gline, kline` when HOPM sets
+G-Lines (see below). ngIRCd before release 30 doesn't support `Privileges`:
+leave it out there.
 
 ## Configuring HOPM
 

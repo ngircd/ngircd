@@ -185,6 +185,34 @@ Conn_SetOption(CONN_ID Idx, int Option)
 } /* Conn_SetOption */
 
 /**
+ * Get the IRC Operator privileges of a connection.
+ *
+ * @param Idx Connection index.
+ * @return Privileges granted by the OPER command, or all privileges if
+ *	   the client didn't use OPER (since its last "-o").
+ */
+GLOBAL int
+Conn_Privileges(CONN_ID Idx)
+{
+	assert(Idx > NONE);
+	return My_Connections[Idx].privileges;
+} /* Conn_Privileges */
+
+/**
+ * Set the IRC Operator privileges of a connection.
+ *
+ * @param Idx Connection index.
+ * @param Privileges Privileges granted by the OPER command (PRIV_xxx).
+ */
+GLOBAL void
+Conn_SetPrivileges(CONN_ID Idx, int Privileges)
+{
+	assert(Idx > NONE);
+	assert(Privileges >= 0 && Privileges <= PRIV_ALL);
+	My_Connections[Idx].privileges = Privileges;
+} /* Conn_SetPrivileges */
+
+/**
  * Get the start time of the connection.
  * The result is the start time in seconds since 1970-01-01, as reported
  * by the C function time(NULL).

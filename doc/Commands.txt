@@ -321,7 +321,8 @@ General Commands
 	user; if it resolves to a channel name, a public message is sent
 	to all the members of that channel.
 	.
-	In addition, IRC Ops can use these two forms to specify the <target>:
+	In addition, IRC Ops with the privilege "message" can use these two
+	forms to specify the <target>:
 	.
 	 - #<host_mask>
 	 - $<server_mask>
@@ -465,7 +466,8 @@ Status and Informational Commands
 	a specific server, or a mask matching a server name in the network.
 	The server of the current connection is used when <target> is omitted.
 	.
-	The user must be an IRC Operator to use "STATS g", "k" or "L".
+	The user must be an IRC Operator to use "STATS g", "k" or "L", and
+	needs the privilege "info" for "STATS L".
 
 	References:
 	 - RFC 2812, 3.4.4 "Stats message"
@@ -663,9 +665,9 @@ Administrative Commands
 	to connect to the server named <server>, which must be configured
 	in the server configuration file.
 	.
-	To use this command, the user must be an IRC Operator. To establish
-	a connection on a <remote-server>, you must have remote IRC operator
-	privileges.
+	To use this command, the user must be an IRC Operator with the
+	privilege "link". To establish a connection on a <remote-server>, you
+	must have remote IRC operator privileges.
 	.
 	If <port>, <my-pwd> and <peer-pwd> are given, these values override
 	the ones specified in the server configuration file.
@@ -681,7 +683,8 @@ Administrative Commands
 	The optional (and non-standard) <message> text is sent to each client
 	connected to this server before all connections are closed.
 	.
-	To use this command, the user must be an IRC Operator.
+	To use this command, the user must be an IRC Operator with the
+	privilege "die".
 
 	References:
 	 - RFC 2812, 4.3 "Die message"
@@ -691,7 +694,8 @@ Administrative Commands
 	.
 	Disconnect and disable a locally linked server.
 	.
-	To use this command, the user must be an IRC Operator.
+	To use this command, the user must be an IRC Operator with the
+	privilege "link".
 
 	References:
 	 - This command is not specified in the IRC RFCs, it is an extension
@@ -711,7 +715,8 @@ Administrative Commands
 	.
 	If no <timeout> and no <reason> is given, the G-Line is removed.
 	.
-	To use this command, the user must be an IRC Operator.
+	To use this command, the user must be an IRC Operator with the
+	privilege "gline".
 	.
 	"STATS g" can be used to list all currently active G-Lines.
 
@@ -728,7 +733,8 @@ Administrative Commands
 	This command is used internally between servers, too, for example
 	to disconnect duplicate <nickname>'s after a "net split".
 	.
-	To use this command, the user must be an IRC Operator.
+	To use this command, the user must be an IRC Operator with the
+	privilege "kill".
 
 	References:
 	 - RFC 2812, 3.7.1 "Kill message"
@@ -746,7 +752,8 @@ Administrative Commands
 	.
 	If no <timeout> and no <reason> is given, the K-Line is removed.
 	.
-	To use this command, the user must be an IRC Operator.
+	To use this command, the user must be an IRC Operator with the
+	privilege "kline".
 	.
 	"STATS k" can be used to list all currently active K-Lines.
 
@@ -763,6 +770,10 @@ Administrative Commands
 	This operator <name> must be configured in the server configuration.
 	.
 	Please note that <name> is NOT related to a nickname at all!
+	.
+	The "Privileges" option of the operator <name> can limit the
+	commands it may use; the help texts of these commands name the
+	privilege they require.
 
 	References:
 	 - RFC 2812, 3.1.4 "Oper message"
@@ -775,7 +786,8 @@ Administrative Commands
 	While rehashing, no new connections are accepted, but all already
 	established connections stay connected.
 	.
-	To use this command, the user must be an IRC Operator.
+	To use this command, the user must be an IRC Operator with the
+	privilege "rehash".
 
 	References:
 	 - RFC 2812, 4.2 "Rehash message"
@@ -788,7 +800,8 @@ Administrative Commands
 	While restarting, all connections are reset and no new connections
 	are accepted.
 	.
-	To use this command, the user must be an IRC Operator.
+	To use this command, the user must be an IRC Operator with the
+	privilege "restart".
 
 	References:
 	 - RFC 2812, 4.4 "Restart message"
@@ -798,7 +811,8 @@ Administrative Commands
 	.
 	Sends <message> to all users with user mode "+w".
 	.
-	To use this command, the user must be an IRC Operator.
+	To use this command, the user must be an IRC Operator with the
+	privilege "message".
 
 	References:
 	 - RFC 2812, 4.7 "Operwall message"
@@ -952,7 +966,8 @@ Server Protocol Commands
 	Disconnects an IRC Server from the network.
 	.
 	This command is used on server-links, but can be used by IRC Operators
-	to forcefully disconnect servers from the network, too.
+	with the privilege "link" to forcefully disconnect servers from the
+	network, too.
 
 	References:
 	 - RFC 2812, 3.1.8 "Squit"

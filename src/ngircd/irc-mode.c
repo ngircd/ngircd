@@ -21,7 +21,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "conn.h"
+#include "conn-func.h"
 #include "channel.h"
 #include "irc-macros.h"
 #include "irc-write.h"
@@ -321,6 +321,9 @@ Client_Mode( CLIENT *Client, REQUEST *Req, CLIENT *Origin, CLIENT *Target )
 		} else {
 			if (Client_ModeDel(Target, x[0]))
 				strlcat(the_modes, x, sizeof(the_modes));
+			if (x[0] == 'o' && Client_Conn(Target) > NONE)
+				Conn_SetPrivileges(Client_Conn(Target),
+						   PRIV_ALL);
 		}
 	}
 

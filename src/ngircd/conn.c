@@ -2303,6 +2303,7 @@ Init_Conn_Struct(CONN_ID Idx)
 	My_Connections[Idx].signon = now;
 	My_Connections[Idx].lastdata = now;
 	My_Connections[Idx].lastprivmsg = now;
+	My_Connections[Idx].privileges = PRIV_ALL;
 	Proc_InitStruct(&My_Connections[Idx].proc_stat);
 
 #ifdef ICONV

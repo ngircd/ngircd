@@ -464,6 +464,45 @@ for IRC Operators without password.
 \fBMask\fR (string)
 Mask that is to be checked before an /OPER for this account is accepted.
 Example: nick!ident@*.example.com
+.TP
+\fBPrivileges\fR (list of strings)
+Comma separated list of the privileges of the IRC Operator, which allow the
+following commands. Default: all privileges, including ones added in later
+versions of ngIRCd. List all of them to allow the privileges of this version
+only, and leave the list empty for none at all.
+.PP
+.RS
+\fBinfo\fR: STATS L
+.br
+\fBmessage\fR: WALLOPS, and PRIVMSG and NOTICE to server and host masks ("$"
+and "#")
+.br
+\fBkill\fR: KILL
+.br
+\fBgline\fR: GLINE
+.br
+\fBkline\fR: KLINE
+.br
+\fBlink\fR: CONNECT, DISCONNECT, and SQUIT
+.br
+\fBrehash\fR: REHASH
+.br
+\fBrestart\fR: RESTART
+.br
+\fBdie\fR: DIE
+.PP
+For example, "info, gline, kline" allows STATS L, GLINE, and KLINE only. The
+privileges are set by the OPER command; changing them in the configuration file
+only has an effect on the next OPER, not on REHASH. Local users that got the
+mode "+o" from a server (for example from services) instead of using OPER have
+all privileges.
+.PP
+.B Attention:
+.br
+Privileges only limit the commands listed above. All IRC Operators keep their
+other rights, like using MODE in all channels (\fBOperCanUseMode\fR), joining
+channels with mode "O", and setting the user modes "c", "q", and "F".
+.RE
 .SH [SERVER]
 Other servers are configured in
 .I [Server]

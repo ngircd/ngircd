@@ -616,7 +616,7 @@ io_dispatch_kqueue(struct timeval *tv)
 			break;
 		default:
 			LogDebug("Unknown kev.filter number %d for fd %d",
-				kev[i].filter, kev[i].ident);
+				(int)kev[i].filter, (int)kev[i].ident);
 			/* Fall through */
 		case EV_ERROR:
 			io_docallback((int)kev[i].ident, IO_ERROR);

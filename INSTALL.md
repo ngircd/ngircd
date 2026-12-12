@@ -29,7 +29,7 @@ Differences to version 26
   certificate is invalid (for example self-signed, expired, not matching the
   hostname, ...). Therefore you have to make sure that all relevant
   *certificates are valid* (or to disable certificate validation on this
-  connection using the new `SSLVerify = false` setting in the affected
+  connection using the new `SSLVerify = no` setting in the affected
   `[Server]` block, where the remote certificate is not valid and you can not
   fix this issue).
 
@@ -168,7 +168,7 @@ Differences to version 0.5.x
 
 *Note*: This sections describes installing ngIRCd *from sources*. If you use
 packages available for your operating system distribution you should skip over
-and continue with the *Configuration* section, see below.
+this section and continue with `doc/QuickStart.md`.
 
 ngIRCd is developed for UNIX-based systems, which means that the installation
 on modern UNIX-like systems that are supported by GNU autoconf and GNU
@@ -189,12 +189,12 @@ Now the newly compiled executable "ngircd" is installed in its standard
 location, `/usr/local/sbin/`.
 
 If no previous version of the configuration file exists (the standard name
-is `/usr/local/etc/ngircd.conf)`, a sample configuration file containing all
+is `/usr/local/etc/ngircd.conf`), a sample configuration file containing all
 possible options will be installed there. You'll find its template in the
 `doc/` directory: `sample-ngircd.conf`.
 
-The next step is to configure and afterwards start the daemon. See the section
-*Configuration* below.
+The next step is to configure and afterwards start the daemon, see
+`doc/QuickStart.md`.
 
 ### Satisfy prerequisites
 

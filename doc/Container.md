@@ -49,7 +49,7 @@ podman run --name=ngircd --detach \
 ```
 
 This creates and starts a new container named "ngircd" from the image
-"ngircd:<tag>" (you habe to substitute _<tag>_ with the real tag name here!) and
+"ngircd:<tag>" (you have to substitute _<tag>_ with the real tag name here!) and
 maps the host port 6667 on localhost to the port 6667 inside of the container.
 
 ### Configuring the container

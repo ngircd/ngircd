@@ -11,7 +11,7 @@ This `contrib/` directory contains the following sub-folders and files:
 
 - `de.barton.ngircd.metainfo.xml`: AppStream metadata file.
 
-- `de.barton.ngircd.plist[.tmpl]`: launchd(8) property list file.
+- `de.barton.ngircd.plist`: launchd(8) property list file.
 
 - `Dockerfile`: Container definition file, for Docker or Podman for example.
   More information can be found in the `doc/Container.md` file.

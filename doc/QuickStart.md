@@ -33,7 +33,7 @@ All configuration files matching the `*.conf` pattern are read-in from this
 directory after the main `ngircd.conf` file.
 
 It is a good idea to not edit the default `ngircd.conf` file but to create one
-ore more new files in this include directory, overriding the defaults as
+or more new files in this include directory, overriding the defaults as
 needed. This way you don't get any clashes when updating ngIRCd to newer
 releases.
 
@@ -123,4 +123,4 @@ different IRC Operators.
 
 ## Configuring SSL/TLS Encryption
 
-Please see the file `SSL.md` for details.
+Please see the file [`SSL.md`](SSL.md) in the `doc/` directory for details.

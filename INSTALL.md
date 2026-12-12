@@ -456,7 +456,7 @@ standard locations.
   `--with-pam[=<path>]`
 
   Enable support for PAM, the Pluggable Authentication Modules library.
-  See `doc/PAM.txt` for details.
+  See `doc/PAM.md` for details.
 
 - SSL:
 

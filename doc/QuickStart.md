@@ -177,7 +177,7 @@ same address, for example from behind a NAT router.
 
 When ngIRCd has been compiled with PAM support (see `ngircd --version`), it
 ignores `Password` and authenticates users with PAM instead, unless `PAM = no`
-is set in the `[Options]` section. See [`PAM.txt`](PAM.txt) for how to
+is set in the `[Options]` section. See [`PAM.md`](PAM.md) for how to
 configure individual passwords for all users with PAM.
 
 ## Linking Two Servers
@@ -240,4 +240,4 @@ ngIRCd itself doesn't support registering nicknames or channels, or giving
 users channel operator status automatically ("auto-op"). Use *IRC Services*
 like [Atheme](https://atheme.org/) or [Anope](https://www.anope.org/) for this,
 which link to ngIRCd like a regular server: see the file
-[`Services.txt`](Services.txt) in the `doc/` directory for setup instructions.
+[`Services.md`](Services.md) in the `doc/` directory for setup instructions.

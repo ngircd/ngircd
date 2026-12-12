@@ -24,7 +24,7 @@ static_docs = \
 	Hopm.md \
 	HowToRelease.txt \
 	Modes.txt \
-	PAM.txt \
+	PAM.md \
 	Platforms.txt \
 	Protocol.txt \
 	QuickStart.md \
@@ -32,7 +32,7 @@ static_docs = \
 	README-BeOS.txt \
 	README-Interix.txt \
 	RFC.txt \
-	Services.txt \
+	Services.md \
 	SSL.md
 
 doc_templates = sample-ngircd.conf.tmpl

@@ -8,6 +8,25 @@
 
                                -- ChangeLog --
 
+ngIRCd 30
+
+  - Update documentation:
+    - doc/QuickStart.md: Restructure it to guide new users from the
+      installation to running ngIRCd as a service, and describe checking
+      the setup, IRC Operators, linking two servers, pre-defined
+      channels, and setting up a private server.
+    - Remove doc/FAQ.md: move the parts specific to ngIRCd to the
+      QuickStart and the description of the "ChrootDir" option, and
+      correct the latter: a static binary needs files in the chroot
+      directory for DNS lookups, too.
+    - INSTALL.md: Document running ngIRCd as a systemd service.
+    - Replace doc/Bopm.txt with doc/Hopm.md: BOPM isn't maintained any
+      more, and its successor HOPM supports ngIRCd out of the box.
+    - Convert doc/PAM.txt and doc/Services.txt to Markdown, and update
+      doc/Services.md for current versions of Anope and Atheme.
+    - README.md: List all files in the doc/ directory.
+    - Fix broken references and typos.
+
 ngIRCd 29 (2026-11-27)
 
   - SSL: Clear the OpenSSL error queue before each SSL_accept(),

@@ -4,13 +4,16 @@ ngIRCd doesn't implement a "special IRC services interface", but services
 acting as a "regular servers" ("pseudo servers") are supported, either
 using the IRC protocol as defined in RFC 1459 or RFC 2812.
 
-Support for Services has been tested using:
+These IRC services packages support ngIRCd:
 
-- Anope 1.9.8 or later (<http://www.anope.org/>)
-- Atheme 7.0.2 or later (<https://atheme.org/>)
-- "IRC Services" 5.1.x by Andrew Church (<http://achurch.org/services/>)
+- [Anope](https://www.anope.org/) 2.0 or later, using its "ngircd" protocol
+  module.
+- [Atheme](https://atheme.github.io/) 7.2 or later, using its "ngircd"
+  protocol module (marked as "experimental").
 
-This document describes setting up ngIRCd and these services.
+This document describes setting up ngIRCd and these services. The examples
+assume that the services run on the same host as ngIRCd and connect to it on
+port 6667.
 
 Please let us know if you are successfully using other IRC service packages or
 which problems you encounter -- thanks!
@@ -18,31 +21,32 @@ which problems you encounter -- thanks!
 ## Setting up ngIRCd
 
 The "pseudo server" handling the IRC services is configured as a regular
-remote server in the `ngircd.conf`(5). In addition the variable `ServiceMask`
-should be set, enabling this ngIRCd to recognize the "pseudo users" as IRC
-services instead of regular IRC users.
-
-Example:
+remote server in a `[Server]` section of `ngircd.conf`(5), which waits for the
+services to connect (no `Host` and `Port`). In addition the variable
+`ServiceMask` should be set, enabling this ngIRCd to recognize the "pseudo
+users" as IRC services instead of regular IRC users:
 
 ``` ini
-[GLOBAL]
-Name = server.irc.net
+[Global]
+Name = irc.example.net
 Ports = 6667
 
-[SERVER]
-Name = services.irc.net
-MyPassword = 123abc
-PeerPassword = 123abc
+[Server]
+Name = services.example.net
+MyPassword = secret
+PeerPassword = secret
 ServiceMask = *Serv
 ```
 
-## Setting up Anope 1.9.x & 2.x
+The examples use the same password in both directions, which works with all
+the services packages described here.
 
-Anope 1.9.8 or later (<http://www.anope.org/>) can be used with ngIRCd using
-the "ngircd" protocol module.
+## Setting up Anope
 
-At least the following settings have to be tweaked, in addition to all the
-settings marked as required by Anope.
+Anope 2.0 is the stable series; the configuration files described here are
+named a little differently in the development series 2.1 (for example,
+`anope.conf` instead of `services.conf`). At least the following settings have
+to be adjusted, in addition to all the settings marked as required by Anope.
 
 In `conf/services.conf`:
 
@@ -50,17 +54,16 @@ In `conf/services.conf`:
 define
 {
 	name = "services.host"
-	value = "services.irc.net"
+	value = "services.example.net"
 }
 
 uplink
 {
-	host = "server.irc.net"
+	host = "127.0.0.1"
 	port = 6667
-	password = "123abc"
+	password = "secret"
 }
 
-# Load ngIRCd protocol module
 module
 {
 	name = "ngircd"
@@ -68,15 +71,15 @@ module
 
 networkinfo
 {
-	# Must be set to the "MaxNickLength" setting of ngIRCd!
+	# Must match the "MaxNickLength" setting of ngIRCd (default: 9)!
 	nicklen = 9
-
-	# When not using "strict mode", which is the default:
-	userlen = 20
-
-	chanlen = 50
 }
 ```
+
+Only one protocol module can be loaded: change the `name` in the existing
+`module` block of the protocol module (like "inspircd3") to "ngircd" instead of
+adding another one. If `nicklen` doesn't match the `MaxNickLength` setting of
+ngIRCd, Anope logs a warning when it connects.
 
 In `conf/nickserv.conf`:
 
@@ -85,63 +88,39 @@ module
 {
 	name = "nickserv"
 
-	# not required if you are running ngIRCd with a higher nickname limit
+	# Not required if you are running ngIRCd with a higher nickname limit
 	# ("MaxNickLength") than 11 characters, but REQUIRED by default!
 	guestnickprefix = "G-"
 }
 ```
 
-## Setting up Atheme 7.0.2 or later
+Anope appends up to 7 digits to the `guestnickprefix` (default: "Guest") when
+it changes the nickname of a user, and the result must fit into the maximum
+nickname length of ngIRCd.
 
-Atheme 7.0.2 or later (<https://atheme.org/>) may be used with ngIRCd using
-the "ngircd" protocol module.
+## Setting up Atheme
 
-The following settings need to be in `atheme.conf`:
+Atheme (<https://atheme.github.io/>) uses the "ngircd" protocol module, which
+it marks as "experimental", and is configured in `atheme.conf`:
 
 ``` text
-loadmodule "modules/protocol/ngircd";
+loadmodule "protocol/ngircd";
 
 serverinfo {
-	name = "services.irc.net";
-}
+	name = "services.example.net";
+	...
+};
 
-uplink "server.irc.net" {
-	password = "123abc";
+uplink "irc.example.net" {
+	host = "127.0.0.1";
 	port = 6667;
+	password = "secret";
 };
 ```
 
+Atheme must load exactly one protocol module, and the name of the `uplink`
+block must be the `Name` of ngIRCd. Atheme doesn't support encrypted (SSL/TLS)
+server links.
+
 The documentation of Atheme can be found in the `doc/` directory of the
 Atheme source distribution.
-
-## Setting up IRC Services 5.1.x
-
-IRC Services 5.1.3 and above can be used with ngIRCd using the "rfc1459"
-protocol module.
-
-Please note that versions up to and including 5.1.3 contain a bug that
-sometimes causes IRC Services to hang on startup. There are two workarounds:
-
-- send the services process a HUP signal (`killall -HUP ircservices`), or
-- apply this patch to the IRC Services source tree:
-  <http://arthur.barton.de/pub/ngircd/contrib/IRCServices513-FlushBuffer.patch>
-
-At least the following settings have to be tweaked, in addition to all the
-settings marked as required by IRC Services.
-
-In `ircservices.conf`:
-
-``` text
-RemoteServer		server.irc.net 6667 "123abc"
-ServerName		"services.irc.net"
-LoadModule		protocol/rfc1459
-```
-
-In `modules.conf`:
-
-``` text
-Module		protocol/rfc1459
-```
-
-The documentation of IRC Services can be found here:
-<http://www.ircservices.za.net/docs/>

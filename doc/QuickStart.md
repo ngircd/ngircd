@@ -155,6 +155,31 @@ to a channel automatically when they connect.
 by joining it. Only IRC Operators get channel operator status when they join
 a persistent channel (option `OperChanPAutoOp` in the `[Options]` section).
 
+## Private Server
+
+To restrict access to your server, configure a password in the `[Global]`
+section, which all users must send with the `PASS` command to connect; most
+IRC clients call this "server password":
+
+``` ini
+[Global]
+Password = secret
+Listen = 127.0.0.1,192.168.1.10
+```
+
+`Listen` limits the IP addresses ngIRCd listens on, in this example to the
+local host and an internal network address, so that the server isn't reachable
+from the Internet at all.
+
+By default, ngIRCd accepts 5 connections from a single IP address: raise
+`MaxConnectionsIP` in the `[Limits]` section when many users connect from the
+same address, for example from behind a NAT router.
+
+When ngIRCd has been compiled with PAM support (see `ngircd --version`), it
+ignores `Password` and authenticates users with PAM instead, unless `PAM = no`
+is set in the `[Options]` section. See [`PAM.txt`](PAM.txt) for how to
+configure individual passwords for all users with PAM.
+
 ## Linking Two Servers
 
 To build an IRC network, link two (or more) servers: each server needs a

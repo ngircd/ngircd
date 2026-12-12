@@ -334,6 +334,66 @@ These files and folders will be installed by default:
 - `/usr/local/share/doc/ngircd/`: documentation
 - `/usr/local/share/man/`: manual pages
 
+The drop-in directory for additional configuration files,
+`/usr/local/etc/ngircd.conf.d/`, isn't created: create it yourself when you want
+to use it.
+
+### Running ngIRCd as a systemd service
+
+On Linux systems using systemd, you can use the unit file
+`contrib/ngircd.service` to run ngIRCd as a service. It starts ngIRCd as user
+and group `irc` and expects the executable in `/usr/sbin/`, so for an
+installation from source:
+
+1. Create the user and group `irc`, unless they already exist (like on Debian):
+
+   ``` shell
+   sudo useradd --system --user-group --no-create-home \
+     --shell /usr/sbin/nologin irc
+   ```
+
+2. Set the same user and group in the configuration, so that ngIRCd doesn't try
+   to switch to another user:
+
+   ``` ini
+   [Global]
+   ServerUID = irc
+   ServerGID = irc
+   ```
+
+3. Make the configuration file(s) readable for this group: `make install`
+   installs `ngircd.conf` readable for root only. The same applies to the MOTD
+   file and the SSL key and certificate files, if any.
+
+   ``` shell
+   sudo chgrp irc /usr/local/etc/ngircd.conf
+   sudo chmod 640 /usr/local/etc/ngircd.conf
+   ```
+
+4. Install the unit file with the path of the executable adjusted, and start
+   the service:
+
+   ``` shell
+   sed 's|/usr/sbin/ngircd|/usr/local/sbin/ngircd|' contrib/ngircd.service \
+     | sudo tee /etc/systemd/system/ngircd.service >/dev/null
+   sudo systemctl daemon-reload
+   sudo systemctl enable --now ngircd
+   ```
+
+The unit reads additional command line parameters for `ngircd` from the
+variable `PARAMS` in `/etc/default/ngircd`, if this file exists.
+
+Optionally, you can install `contrib/ngircd.socket` in the same way to use
+socket activation: then systemd opens the listening sockets (port 6667 on all
+IPv4 addresses by default, see `ListenStream`), and ngIRCd uses these instead
+of its `Ports` and `Listen` settings. Stop a running service first, as it
+occupies the port, then enable and start the socket:
+
+``` shell
+sudo systemctl stop ngircd
+sudo systemctl enable --now ngircd.socket
+```
+
 ### Additional features
 
 The following optional features can be compiled into the daemon by passing

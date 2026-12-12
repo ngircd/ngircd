@@ -27,8 +27,8 @@ The configuration file is `/usr/local/etc/ngircd.conf` by default. In addition,
 ngIRCd reads all files matching `*.conf` in the "drop-in" directory
 `/usr/local/etc/ngircd.conf.d/` (option `IncludeDir` in the `[Options]`
 section). It is a good idea to not edit `ngircd.conf` itself but to put your
-settings into one or more files in this directory: this way you don't get any
-clashes when updating ngIRCd.
+settings into one or more files in this directory (create it, if it doesn't
+exist): this way you don't get any clashes when updating ngIRCd.
 
 Run `ngircd --configtest` to see which configuration file and drop-in directory
 ngIRCd uses, and how it interprets all the settings: it shows errors, warnings,
@@ -83,10 +83,8 @@ When started with root privileges, ngIRCd switches to the user and group set
 with `ServerUID` and `ServerGID` in the `[Global]` section, or to "nobody" when
 they aren't set.
 
-To run ngIRCd as a service on Linux systems using systemd, adjust the path to
-the `ngircd` executable (`/usr/local/sbin/ngircd`) and the user name in the unit
-file `contrib/ngircd.service`, install it in `/etc/systemd/system/`, and start
-it:
+To run ngIRCd as a service on Linux systems using systemd, install the unit
+file `contrib/ngircd.service` as described in `INSTALL.md`, and start it:
 
 ``` shell
 sudo systemctl enable --now ngircd

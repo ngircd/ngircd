@@ -8,6 +8,13 @@
 
                                   -- NEWS --
 
+ngIRCd 30
+
+  - K-Lines and G-Lines now match the IP address of local clients, too,
+    not only their hostname: so bans for IP addresses, like those set by
+    the open proxy monitor HOPM, affect clients whose hostname could be
+    resolved, too.
+
 ngIRCd 29 (2026-11-27)
 
   - Most of the bugs and fixes in this release came about because I was

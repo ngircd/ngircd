@@ -10,6 +10,11 @@
 
 ngIRCd 30
 
+  - Match K- and G-Line masks against the IP address of local clients,
+    too, not only against their hostname: a K-Line for an IP address
+    didn't affect clients whose hostname could be resolved, for example
+    the K-Lines set by the open proxy monitor HOPM using its example
+    configuration for ngIRCd.
   - Update documentation:
     - doc/QuickStart.md: Restructure it to guide new users from the
       installation to running ngIRCd as a service, and describe checking

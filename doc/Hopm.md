@@ -39,7 +39,7 @@ irc {
 	oper = "hopm operpass";
 	mode = "+c";
 	connregex = "Client connecting: ([^ ]+) \\(([^@]+)@([^\\)]+)\\) \\[([0-9a-f\\.:]+)\\].*";
-	kline = "KLINE *@%h 10800 :Open proxy found on your host.";
+	kline = "KLINE *@%i 10800 :Open proxy found on your host.";
 	...
 };
 ```
@@ -50,10 +50,10 @@ IRC daemons.
 
 The `kline` command bans the host on the local server for three hours and
 disconnects the client; use `GLINE` instead of `KLINE` to ban it on all servers
-of the network. Use `%h` (the hostname) and not `%i` (the IP address) like the
-example in `reference.conf`: ngIRCd matches K- and G-Lines against the hostname
-of clients only, so a ban for the IP address doesn't affect clients whose
-hostname could be resolved.
+of the network. ngIRCd before release 30 matches K- and G-Lines against the
+hostname of clients only: use `%h` (the hostname) instead of `%i` (the IP
+address) like the example in `reference.conf` there, otherwise the ban doesn't
+affect clients whose hostname could be resolved.
 
 ## Scan Target
 

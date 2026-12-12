@@ -17,6 +17,7 @@
  */
 
 #include <assert.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <strings.h>
@@ -320,31 +321,51 @@ Lists_MakeMask(const char *Pattern, char *mask, size_t len)
 bool
 Lists_Check(struct list_head *h, CLIENT *Client)
 {
-	return Lists_CheckReason(h, Client, NULL, 0);
+	return Lists_CheckReason(h, Client, NULL, 0, false);
 }
 
 /**
  * Check if a client is listed in a list and store the reason.
  *
- * @param h      List head.
- * @param Client Client to check.
- * @param reason Buffer to store the reason.
- * @param len    Size of the buffer if reason should be saved.
+ * Masks are matched against the real and the cloaked hostname of the client.
+ * In addition, they can be matched against the IP address of local clients,
+ * which only the local server knows: so don't use this for lists that all
+ * servers of the network must evaluate the same, like channel bans.
+ *
+ * @param h         List head.
+ * @param Client    Client to check.
+ * @param reason    Buffer to store the reason.
+ * @param len       Size of the buffer if reason should be saved.
+ * @param MatchIPA  Match masks against the IP address of local clients, too.
  * @return true if client is listed, false if not.
  */
 bool
-Lists_CheckReason(struct list_head *h, CLIENT *Client, char *reason, size_t len)
+Lists_CheckReason(struct list_head *h, CLIENT *Client, char *reason, size_t len,
+		  bool MatchIPA)
 {
 	struct list_elem *e, *last, *next;
+	char ipa_mask[MASK_LEN];
 
 	assert(h != NULL);
+
+	/* Servers have no "nick!user@host" mask, see Client_Mask() */
+	if (MatchIPA && Client_Conn(Client) > NONE
+	    && Client_Type(Client) != CLIENT_SERVER)
+		snprintf(ipa_mask, sizeof(ipa_mask), "%s!%s@%s",
+			 Client_ID(Client), Client_User(Client),
+			 Client_IPAText(Client));
+	else
+		ipa_mask[0] = '\0';
 
 	e = h->first;
 	last = NULL;
 
 	while (e) {
 		next = e->next;
-		if (MatchCaseInsensitive(e->mask, Client_MaskCloaked(Client)) || MatchCaseInsensitive(e->mask, Client_Mask(Client))) {
+		if (MatchCaseInsensitive(e->mask, Client_MaskCloaked(Client))
+		    || MatchCaseInsensitive(e->mask, Client_Mask(Client))
+		    || (ipa_mask[0]
+			&& MatchCaseInsensitive(e->mask, ipa_mask))) {
 			if (len && e->reason)
 				strlcpy(reason, e->reason, len);
 			if (e->onlyonce) {

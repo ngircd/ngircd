@@ -706,6 +706,9 @@ Administrative Commands
 	the IRC network for <timeout> seconds. When <timeout> is 0, it make
 	the G-Line permanent.
 	.
+	The mask is matched against the hostname of clients, and each server
+	matches it against the IP addresses of its own clients, too.
+	.
 	If no <timeout> and no <reason> is given, the G-Line is removed.
 	.
 	To use this command, the user must be an IRC Operator.
@@ -737,6 +740,9 @@ Administrative Commands
 	.
 	If a client matches a K-Line, it cannot connect to this server for
 	<timeout> seconds. When <timeout> is 0, it makes the K-Line permanent.
+	.
+	The mask is matched against the hostname and the IP address of
+	clients.
 	.
 	If no <timeout> and no <reason> is given, the K-Line is removed.
 	.

@@ -51,7 +51,8 @@ Class_GetMemberReason(const int Class, CLIENT *Client, char *reason, size_t len)
 
 	strlcpy(str, "listed", sizeof(str));
 
-	if (!Lists_CheckReason(&My_Classes[Class], Client, str, sizeof(str)))
+	if (!Lists_CheckReason(&My_Classes[Class], Client, str, sizeof(str),
+			       true))
 		return false;
 
 	switch(Class) {

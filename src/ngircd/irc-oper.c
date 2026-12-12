@@ -469,7 +469,8 @@ IRC_xLINE(CLIENT *Client, REQUEST *Req)
 			while (c) {
 				c_next = Client_Next(c);
 				if ((class == CLASS_GLINE || Client_Conn(c) > NONE)
-				    && Lists_Check(list, c)) {
+				    && Lists_CheckReason(list, c, NULL, 0,
+							 true)) {
 					/* Don't kill the client from which this
 					 * command has been received right now,
 					 * it is still used in this loop! */

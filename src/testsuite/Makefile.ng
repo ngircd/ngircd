@@ -18,9 +18,9 @@ EXTRA_DIST = \
 	start-server.sh stop-server.sh tests.sh stress-server.sh \
 	test-loop.sh wait-tests.sh \
 	access-test.e channel-test.e connect-test.e check-idle.e invite-test.e \
-	join-test.e kick-test.e message-test.e misc-test.e mode-test.e \
+	join-test.e kick-test.e kline-test.e message-test.e misc-test.e \
 	opless-channel-test.e reload-test.e server-link-test.e who-test.e \
-	whois-test.e \
+	mode-test.e whois-test.e \
 	stress-A.e stress-B.e \
 	server-login-test.e \
 	start-server1 stop-server1 ngircd-test1.conf \
@@ -83,6 +83,10 @@ kick-test: tests.sh
 	rm -f kick-test
 	ln -s $(srcdir)/tests.sh kick-test
 
+kline-test: tests.sh
+	rm -f kline-test
+	ln -s $(srcdir)/tests.sh kline-test
+
 message-test: tests.sh
 	rm -f message-test
 	ln -s $(srcdir)/tests.sh message-test
@@ -136,6 +140,7 @@ TESTS = start-server1 \
 	server-link-test \
 	server-login-test \
 	reload-test \
+	kline-test \
 	stop-server2 \
 	stress-server.sh \
 	stop-server1

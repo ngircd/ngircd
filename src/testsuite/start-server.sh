@@ -43,6 +43,8 @@ export MALLOC_CHECK_
 # use a copy of the configuration file, which tests can modify
 rm -f T-ngircd${id}.conf
 cp "${srcdir}/ngircd-test${id}.conf" T-ngircd${id}.conf || exit 1
+# the source tree can be read-only, like in "make distcheck"
+chmod u+w T-ngircd${id}.conf || exit 1
 
 # starting up test-server ...
 ./T-ngircd${id} -n -f T-ngircd${id}.conf "$@" \

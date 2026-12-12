@@ -133,6 +133,28 @@ By default, IRC Operators can't change modes of channels they haven't joined.
 To allow them to use the `MODE` command on all channels, set
 `OperCanUseMode = yes` in the `[Options]` section.
 
+## Predefined Channels
+
+Usually a channel is created when the first user joins it, who becomes its
+channel operator, and it vanishes when the last user leaves it. Channels
+configured in `[Channel]` sections are created on startup instead, get the
+"persistent" mode `P`, and stay even without any members:
+
+``` ini
+[Channel]
+Name = #support
+Topic = Ask your questions here
+Modes = +tnk secret
+```
+
+`Modes` sets the initial channel modes like a `MODE` command, so this channel
+requires the key "secret" to join it. Set `Autojoin = yes` to join all users
+to a channel automatically when they connect.
+
+*Please Note*: As the channel already exists, nobody becomes channel operator
+by joining it. Only IRC Operators get channel operator status when they join
+a persistent channel (option `OperChanPAutoOp` in the `[Options]` section).
+
 ## Linking Two Servers
 
 To build an IRC network, link two (or more) servers: each server needs a

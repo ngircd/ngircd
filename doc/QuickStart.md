@@ -121,6 +121,32 @@ with the `;` character), but it is a good idea to enable it whenever possible!
 And you can have as many *Operator blocks* as you like, configuring multiple
 different IRC Operators.
 
+By default, IRC Operators can't change modes of channels they haven't joined.
+To allow them to use the `MODE` command on all channels, set
+`OperCanUseMode = yes` in the `[Options]` section.
+
 ## Configuring SSL/TLS Encryption
 
 Please see the file [`SSL.md`](SSL.md) in the `doc/` directory for details.
+
+## IRC Services
+
+ngIRCd itself doesn't support registering nicknames or channels, or giving
+users channel operator status automatically ("auto-op"). Use *IRC Services*
+like [Atheme](https://atheme.org/) or [Anope](https://www.anope.org/) for this,
+which link to ngIRCd like a regular server: see the file
+[`Services.txt`](Services.txt) in the `doc/` directory for setup instructions.
+
+## Checking Your Setup
+
+Run `ngircd --configtest` after each change of the configuration and check
+that ngIRCd parsed it as intended.
+
+ngIRCd logs to syslog, which ends up in files in `/var/log/` or in the systemd
+journal (`journalctl -u ngircd`), depending on your system. On startup it logs
+a line like "Now listening on [0.0.0.0]:6667 (socket 7)" for each address and
+port it listens on, and it logs why `OPER` commands fail (bad password,
+unauthorized host mask, ...).
+
+To test the server, connect to it with an IRC client, or with
+`nc localhost 6667` and send `NICK test` and `USER test 0 * :Test`.

@@ -242,8 +242,11 @@ CONNECT, DIE, SQUIT etc. Default: no.
 .TP
 \fBChrootDir\fR (string)
 A directory to chroot in when everything is initialized. It doesn't need
-to be populated if ngIRCd is compiled as a static binary. By default ngIRCd
-won't use the chroot() feature.
+to be populated if ngIRCd is compiled as a static binary, but on systems using
+NSS for name resolution (like Linux with glibc), DNS lookups fail unless the
+required files (like /etc/resolv.conf, /etc/nsswitch.conf, and the libnss_*
+libraries) are available inside the chroot directory, even for a static
+binary. By default ngIRCd won't use the chroot() feature.
 .PP
 .RS
 .B Attention:

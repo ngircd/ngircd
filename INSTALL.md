@@ -311,6 +311,9 @@ Compiling a static binary will avoid you the hassle of feeding a chroot dir
 ```
 
 Then you can use a void directory as ChrootDir (like OpenSSH's `/var/empty`).
+But on systems using NSS for name resolution, like Linux with glibc, DNS
+lookups still need `/etc/resolv.conf`, `/etc/nsswitch.conf`, and the
+`libnss_*` libraries inside the chroot directory, see `ngircd.conf`(5).
 
 ### `make`
 

@@ -159,7 +159,10 @@
 
 	# A directory to chroot in when everything is initialized. It
 	# doesn't need to be populated if ngIRCd is compiled as a static
-	# binary. By default ngIRCd won't use the chroot() feature.
+	# binary, except on systems using NSS (like Linux with glibc):
+	# there DNS lookups need resolv.conf, nsswitch.conf, and the
+	# libnss_* libraries inside the chroot directory! By default
+	# ngIRCd won't use the chroot() feature.
 	# ATTENTION: For this to work the server must have been started
 	# with root privileges!
 	;ChrootDir = /var/empty

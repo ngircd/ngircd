@@ -22,7 +22,6 @@ static_docs = \
 	Capabilities.txt \
 	Commands.txt \
 	Container.md \
-	FAQ.md \
 	HowToRelease.txt \
 	Modes.txt \
 	PAM.txt \

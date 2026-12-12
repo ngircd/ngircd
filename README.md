@@ -48,14 +48,13 @@ and included in the package repositories of various operating systems.
 
 The **homepage** of the ngIRCd project is <https://ngircd.barton.de>.
 
-The `INSTALL.md` document describes how to _install_ and _upgrade_ ngIRCd. It
-is included in all distribution archives and available online on
-[GitHub](https://github.com/ngircd/ngircd/blob/master/INSTALL.md).
+New to ngIRCd? Start with the file `doc/QuickStart.md` in the `doc/` directory
+or on [GitHub](https://github.com/ngircd/ngircd/blob/master/doc/QuickStart.md):
+it describes how to _install_, _set up_, and _run_ ngIRCd.
 
-Please see the file `doc/QuickStart.md` in the `doc/` directory or on
-[GitHub](https://github.com/ngircd/ngircd/blob/master/doc/QuickStart.md) for
-information about _setting up_ and _running_ ngIRCd, including some real-world
-configuration examples.
+The `INSTALL.md` document describes how to _build_ ngIRCd from source and how
+to _upgrade_ it. It is included in all distribution archives and available
+online on [GitHub](https://github.com/ngircd/ngircd/blob/master/INSTALL.md).
 
 More information can be found in a couple of files in the `doc/` directory
 (online on [GitHub](https://github.com/ngircd/ngircd/tree/master/doc)) and in

@@ -133,6 +133,56 @@ By default, IRC Operators can't change modes of channels they haven't joined.
 To allow them to use the `MODE` command on all channels, set
 `OperCanUseMode = yes` in the `[Options]` section.
 
+## Linking Two Servers
+
+To build an IRC network, link two (or more) servers: each server needs a
+`[Server]` section for the other one. Its `Name` must match the `Name` in the
+`[Global]` section of the other server, and the passwords must match
+crosswise: `MyPassword` is sent to the other server, which must have it
+configured as `PeerPassword`, and vice versa.
+
+At least one server must establish the connection: configure the `Host` and
+`Port` of the other server there, which is required for linking the servers
+manually with the `CONNECT` command, too. Both servers can be configured this
+way: they try to connect every `ConnectRetry` seconds (60 by default) as long
+as they aren't linked, and if both connect at the same time, the duplicate
+connection is dropped.
+
+In this example, `irc1.example.net` establishes the connection:
+
+``` ini
+[Server]
+Name = irc2.example.net
+Host = irc2.example.net
+Port = 6667
+MyPassword = secret1
+PeerPassword = secret2
+```
+
+The other server only waits for the incoming connection on one of its regular
+`Ports`. So on `irc2.example.net` (with `Name = irc2.example.net` in its
+`[Global]` section), configure:
+
+``` ini
+[Server]
+Name = irc1.example.net
+MyPassword = secret2
+PeerPassword = secret1
+```
+
+When the link is up, both servers log a line like
+`Server "irc2.example.net" registered (connection 8, 1 hop - direct link).`,
+and the IRC command `LINKS` lists both servers. When the connection breaks,
+the first server reconnects automatically. IRC Operators can link and unlink
+servers manually with the `CONNECT` and `SQUIT` commands; set `Passive = yes`
+to only link on `CONNECT` and not automatically.
+
+The server-server link isn't encrypted by default: to encrypt it, set
+`SSLConnect = yes` on both sides and `Port` to an SSL port of the other server,
+see [`SSL.md`](SSL.md). Please see the `[Server]` section in the
+`ngircd.conf`(5) manual page for all options, like `Group` for alternative
+servers to connect to.
+
 ## Configuring SSL/TLS Encryption
 
 Please see the file [`SSL.md`](SSL.md) in the `doc/` directory for details.

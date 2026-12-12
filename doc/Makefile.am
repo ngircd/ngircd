@@ -18,10 +18,10 @@
 SUFFIXES = .tmpl
 
 static_docs = \
-	Bopm.txt \
 	Capabilities.txt \
 	Commands.txt \
 	Container.md \
+	Hopm.md \
 	HowToRelease.txt \
 	Modes.txt \
 	PAM.txt \

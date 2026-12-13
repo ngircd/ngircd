@@ -1341,7 +1341,7 @@ Client_Introduce(CLIENT *From, CLIENT *Client, int Type)
 		Log_ServerNotice('c', "Client connecting: %s (%s@%s) [%s] - %s",
 			         Client_ID(Client), Client_User(Client),
 				 Client_Hostname(Client),
-				 Conn_IPA(Client_Conn(Client)),
+				 Client_IPAText(Client),
 				 Client_TypeText(Client));
 	}
 

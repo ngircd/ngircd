@@ -10,6 +10,10 @@
 
 ngIRCd 30
 
+  - Show the IP address given by the WEBIRC command in the "Client
+    connecting" notices for IRC Operators with user mode "c", not the IP
+    address of the gateway: open proxy monitors like HOPM scanned the
+    gateway instead of the client.
   - Match K- and G-Line masks against the IP address of local clients,
     too, not only against their hostname: a K-Line for an IP address
     didn't affect clients whose hostname could be resolved, for example

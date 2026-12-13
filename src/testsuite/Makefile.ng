@@ -20,7 +20,7 @@ EXTRA_DIST = \
 	access-test.e channel-test.e connect-test.e check-idle.e invite-test.e \
 	join-test.e kick-test.e kline-test.e message-test.e misc-test.e \
 	opless-channel-test.e reload-test.e server-link-test.e who-test.e \
-	mode-test.e whois-test.e \
+	mode-test.e webirc-test.e whois-test.e \
 	stress-A.e stress-B.e \
 	server-login-test.e \
 	start-server1 stop-server1 ngircd-test1.conf \
@@ -115,6 +115,10 @@ server-login-test: tests.sh
 	rm -f server-login-test
 	ln -s $(srcdir)/tests.sh server-login-test
 
+webirc-test: tests.sh
+	rm -f webirc-test
+	ln -s $(srcdir)/tests.sh webirc-test
+
 who-test: tests.sh
 	rm -f who-test
 	ln -s $(srcdir)/tests.sh who-test
@@ -141,6 +145,7 @@ TESTS = start-server1 \
 	server-login-test \
 	reload-test \
 	kline-test \
+	webirc-test \
 	stop-server2 \
 	stress-server.sh \
 	stop-server1

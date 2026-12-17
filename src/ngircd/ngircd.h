@@ -65,7 +65,7 @@ GLOBAL char NGIRCd_DebugLevel[2];
 /** Full path and file name of current configuration file */
 GLOBAL char NGIRCd_ConfFile[FNAME_LEN];
 
-/** Protocol and server identification string; see doc/Protocol.txt */
+/** Protocol and server identification string; see doc/Protocol.md */
 GLOBAL char NGIRCd_ProtoID[COMMAND_LEN];
 
 #endif

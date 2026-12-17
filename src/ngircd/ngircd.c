@@ -291,7 +291,7 @@ main(int argc, const char *argv[])
 
 		/* Create protocol and server identification. The syntax
 		 * used by ngIRCd in PASS commands and the known "extended
-		 * flags" are described in doc/Protocol.txt. */
+		 * flags" are described in doc/Protocol.md. */
 #ifdef IRCPLUS
 		snprintf(NGIRCd_ProtoID, sizeof NGIRCd_ProtoID, "%s%s %s|%s:%s",
 			 PROTOVER, PROTOIRCPLUS, PACKAGE_NAME, PACKAGE_VERSION,

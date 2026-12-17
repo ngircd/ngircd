@@ -75,17 +75,17 @@ Running ngIRCd:
 IRC protocol and features:
 
 - `Commands.txt`: all IRC commands ngIRCd supports.
-- `Modes.txt`: user, channel, and channel user modes.
-- `Capabilities.txt`: supported IRCv3 client capabilities (`CAP`).
-- `Protocol.txt`: protocol compatibility and the IRC+ extensions of ngIRCd.
-- `RFC.txt`: the RFCs describing the IRC protocol.
+- `Modes.md`: user, channel, and channel user modes.
+- `Capabilities.md`: supported IRCv3 client capabilities (`CAP`).
+- `Protocol.md`: protocol compatibility and the IRC+ extensions of ngIRCd.
+- `RFC.md`: the RFCs describing the IRC protocol.
 
 Platforms and project:
 
 - `Platforms.txt`: status of the platforms ngIRCd has been tested on.
 - `README-AUX.txt`, `README-BeOS.txt`, `README-Interix.txt`: notes on some
   historic platforms.
-- `HowToRelease.txt`: steps for creating a new ngIRCd release.
+- `HowToRelease.md`: steps for creating a new ngIRCd release.
 
 In addition, ngIRCd comes with two _manual pages_: `ngircd(8)` (for the daemon)
 and `ngircd.conf(5)` (for its configuration file). They have even more details

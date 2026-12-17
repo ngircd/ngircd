@@ -79,8 +79,8 @@ Connection Handling Commands
 
 	References:
 	 - <http://ircv3.net/specs/core/capability-negotiation-3.1.html>
-	 - <http://ngircd.barton.de/doc/Capabilities.txt>
-	 - doc/Capabilities.txt
+	 - <http://ngircd.barton.de/doc/Capabilities.md>
+	 - doc/Capabilities.md
 
 - CHARCONV
 	CHARCONV <client-charset>
@@ -97,8 +97,8 @@ Connection Handling Commands
 	clients using UTF-8, which should be the default today.
 
 	References:
-	 - IRC+, <http://ngircd.barton.de/doc/Protocol.txt>
-	 - IRC+, doc/Protocol.txt
+	 - IRC+, <http://ngircd.barton.de/doc/Protocol.md>
+	 - IRC+, doc/Protocol.md
 
 - NICK
 	NICK <nickname>
@@ -129,8 +129,8 @@ Connection Handling Commands
 	 - RFC 1459, 4.1.1 "Password message" (old client and server protocol)
 	 - RFC 2812, 3.1.1 "Password message" (client protocol)
 	 - RFC 2813, 4.1.1 "Password message" (server protocol)
-	 - IRC+, <http://ngircd.barton.de/doc/Protocol.txt>
-	 - IRC+, doc/Protocol.txt
+	 - IRC+, <http://ngircd.barton.de/doc/Protocol.md>
+	 - IRC+, doc/Protocol.md
 
 - PING
 	PING <token> [<target>]
@@ -212,8 +212,8 @@ Connection Handling Commands
 	unauthorized clients to fake their identity; it is an arbitrary string.
 
 	References:
-	 - IRC+, <http://ngircd.barton.de/doc/Protocol.txt>
-	 - IRC+, doc/Protocol.txt
+	 - IRC+, <http://ngircd.barton.de/doc/Protocol.md>
+	 - IRC+, doc/Protocol.md
 
 
 General Commands
@@ -278,14 +278,14 @@ General Commands
 	                                 to nick1 and nick2 in channel #chan.
 	.
 	A complete list of all modes supported by ngIRCd can be found online
-	here: <http://ngircd.barton.de/doc/Modes.txt>.
+	here: <http://ngircd.barton.de/doc/Modes.md>.
 
 	References:
 	 - RFC 2811, 4. "Channel Modes"
 	 - RFC 2812, 3.1.5 "User mode message"
 	 - RFC 2812, 3.2.3 "Channel mode message"
-	 - <http://ngircd.barton.de/doc/Modes.txt>
-	 - doc/Modes.txt
+	 - <http://ngircd.barton.de/doc/Modes.md>
+	 - doc/Modes.md
 
 - NOTICE
 	NOTICE <target>[,<target>[,...]] <message>
@@ -888,8 +888,8 @@ Server Protocol Commands
 	The CHANINFO command is allowed on server-links only.
 
 	References:
-	 - IRC+, <http://ngircd.barton.de/doc/Protocol.txt>
-	 - IRC+, doc/Protocol.txt
+	 - IRC+, <http://ngircd.barton.de/doc/Protocol.md>
+	 - IRC+, doc/Protocol.md
 
 - ERROR
 	ERROR [<message> [<> [...]]]
@@ -917,8 +917,8 @@ Server Protocol Commands
 	The METADATA command is allowed on server-links only.
 
 	References:
-	 - IRC+, <http://ngircd.barton.de/doc/Protocol.txt>
-	 - IRC+, doc/Protocol.txt
+	 - IRC+, <http://ngircd.barton.de/doc/Protocol.md>
+	 - IRC+, doc/Protocol.md
 
 - NJOIN
 	NJOIN <channel> [<mode>]<nick>[,[<mode>]<nick>[,...]]

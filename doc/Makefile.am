@@ -18,20 +18,20 @@
 SUFFIXES = .tmpl
 
 static_docs = \
-	Capabilities.txt \
+	Capabilities.md \
 	Commands.txt \
 	Container.md \
 	Hopm.md \
-	HowToRelease.txt \
-	Modes.txt \
+	HowToRelease.md \
+	Modes.md \
 	PAM.md \
 	Platforms.txt \
-	Protocol.txt \
+	Protocol.md \
 	QuickStart.md \
 	README-AUX.txt \
 	README-BeOS.txt \
 	README-Interix.txt \
-	RFC.txt \
+	RFC.md \
 	Services.md \
 	SSL.md
 

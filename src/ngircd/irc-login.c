@@ -108,7 +108,7 @@ IRC_PASS( CLIENT *Client, REQUEST *Req )
 		Client_SetType(Client, CLIENT_GOTPASS);
 	}
 
-	/* Protocol type, see doc/Protocol.txt */
+	/* Protocol type, see doc/Protocol.md */
 	if (Req->argc >= 2 && strlen(Req->argv[1]) > 4)
 		type = &Req->argv[1][4];
 	else
@@ -131,7 +131,7 @@ IRC_PASS( CLIENT *Client, REQUEST *Req )
 
 		if (type && strcmp(type, PROTOIRCPLUS) == 0) {
 			/* The peer seems to be a server which supports the
-			 * IRC+ protocol (see doc/Protocol.txt). */
+			 * IRC+ protocol (see doc/Protocol.md). */
 			serverver = ptr ? ptr + 1 : "?";
 			flags = strchr(ptr ? serverver : impl, ':');
 			if (flags) {

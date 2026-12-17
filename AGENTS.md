@@ -16,8 +16,8 @@ attack surface. Optional features like iconv (`CHARCONV`) and PAM are off by
 default but enabled by distribution packages (see `contrib/Debian/rules`),
 which matters when rating the impact of a bug.
 
-Reference documentation: `doc/Commands.txt` (all commands), `doc/Modes.txt`,
-`doc/Protocol.txt` (IRC+ server protocol extensions), `doc/Capabilities.txt`.
+Reference documentation: `doc/Commands.txt` (all commands), `doc/Modes.md`,
+`doc/Protocol.md` (IRC+ server protocol extensions), `doc/Capabilities.md`.
 
 ## Building
 
@@ -114,7 +114,7 @@ the helper libraries `src/portab` (portability), `src/tool` (strings), and
 - Keep the lists of modes in sync: `CHANMODES`/`USERMODES` and the modes
   allowed in "DefaultChannelModes" (`CHANMODES_DEFAULT`) in `defines.h` and
   the documentation of that option, the ISUPPORT `CHANMODES=` groups
-  (`messages.h`), and `doc/Modes.txt`.
+  (`messages.h`), and `doc/Modes.md`.
 - Document new options in `doc/sample-ngircd.conf.tmpl` and
   `man/ngircd.conf.5.tmpl`, and new commands in `doc/Commands.txt`.
 - Add a `ChangeLog` entry for changes worth mentioning (fixes, features,
@@ -122,7 +122,7 @@ the helper libraries `src/portab` (portability), `src/tool` (strings), and
   `NEWS` lists only notable user-facing features and changes, not plain
   bug fixes. Credit reporters and reference issues on lines of their own at
   the end, e.g. "Thanks <name> for reporting this!" and "Closes #<N>.".
-  `AUTHORS.md` is checked at release time (`doc/HowToRelease.txt`).
+  `AUTHORS.md` is checked at release time (`doc/HowToRelease.md`).
 
 ## File Formatting
 

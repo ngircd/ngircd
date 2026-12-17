@@ -477,7 +477,7 @@ standard locations.
 
   `--disable-ircplus`
 
-  Disable support for the "IRC+" protocol extensions, see `doc/Protocol.txt`
+  Disable support for the "IRC+" protocol extensions, see `doc/Protocol.md`
   for details.
 
 - Character Set Conversion:

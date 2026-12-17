@@ -180,7 +180,7 @@
 /** Protocol suffix, see RFC 2813 section 4.1.1. */
 #define PROTOIRC "-IRC"
 
-/** Protocol suffix used by the IRC+ protocol, see <doc/Protocol.txt>. */
+/** Protocol suffix used by the IRC+ protocol, see <doc/Protocol.md>. */
 #define PROTOIRCPLUS "-IRC+"
 
 #ifdef IRCPLUS

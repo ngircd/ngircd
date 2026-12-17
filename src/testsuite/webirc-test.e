@@ -49,12 +49,13 @@ expect {
 }
 set client $spawn_id
 
-# The connect notice contains the IP address given by WEBIRC
+# The connect notice contains the IP address given by WEBIRC. The user
+# name has no "~" when ngIRCd is built with IDENT support, as WEBIRC set it.
 set spawn_id $main
 expect {
 	timeout { exit 1 }
-	-ex "Client connecting: wnick (~user@192.0.2.1) \[127.0.0.1\]" { exit 1 }
-	-ex "Client connecting: wnick (~user@192.0.2.1) \[192.0.2.1\]"
+	-re {Client connecting: wnick \(~?user@192\.0\.2\.1\) \[127\.0\.0\.1\]} { exit 1 }
+	-re {Client connecting: wnick \(~?user@192\.0\.2\.1\) \[192\.0\.2\.1\]}
 }
 
 set spawn_id $client

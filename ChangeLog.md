@@ -2,21 +2,21 @@
 
 ## ngIRCd 30
 
-  - Add the option "AcceptGLines" to [Server] blocks, which accepts the
+  - Add the option `AcceptGLines` to `[Server]` blocks, which accepts the
     G-Lines from that server and all servers behind it even without
-    "AllowRemoteOper", which trusts all remote IRC Operators with all
+    `AllowRemoteOper`, which trusts all remote IRC Operators with all
     operator commands. This allows a proxy monitor like HOPM on another
     server to set G-Lines on this one.
-  - Add the option "Privileges" to [Operator] blocks, which limits the
-    commands an IRC Operator may use, for example to GLINE and KLINE only
+  - Add the option `Privileges` to `[Operator]` blocks, which limits the
+    commands an IRC Operator may use, for example to `GLINE` and `KLINE` only
     for a proxy monitor like HOPM. The default is still to allow all
-    commands, and local users that got the mode "+o" from a server (for
-    example from services) instead of using OPER keep all privileges.
-  - Deny the OPER command for [Operator] blocks without "Password": an
+    commands, and local users that got the mode `+o` from a server (for
+    example from services) instead of using `OPER` keep all privileges.
+  - Deny the `OPER` command for `[Operator]` blocks without `Password`: an
     empty password was accepted, so that anyone sending the name of the
-    IRC Operator (and matching its "Mask", if any) became IRC Operator.
-  - Show the IP address given by the WEBIRC command in the "Client
-    connecting" notices for IRC Operators with user mode "c", not the IP
+    IRC Operator (and matching its `Mask`, if any) became IRC Operator.
+  - Show the IP address given by the `WEBIRC` command in the "Client
+    connecting" notices for IRC Operators with user mode `c`, not the IP
     address of the gateway: open proxy monitors like HOPM scanned the
     gateway instead of the client.
   - Match K- and G-Line masks against the IP address of local clients,
@@ -25,98 +25,99 @@
     the K-Lines set by the open proxy monitor HOPM using its example
     configuration for ngIRCd.
   - Update documentation:
-    - doc/QuickStart.md: Restructure it to guide new users from the
+    - `doc/QuickStart.md`: Restructure it to guide new users from the
       installation to running ngIRCd as a service, and describe checking
       the setup, IRC Operators, linking two servers, pre-defined
       channels, and setting up a private server.
-    - Remove doc/FAQ.md: move the parts specific to ngIRCd to the
-      QuickStart and the description of the "ChrootDir" option, and
+    - Remove `doc/FAQ.md`: move the parts specific to ngIRCd to the
+      QuickStart and the description of the `ChrootDir` option, and
       correct the latter: a static binary needs files in the chroot
       directory for DNS lookups, too.
-    - INSTALL.md: Document running ngIRCd as a systemd service.
-    - Replace doc/Bopm.txt with doc/Hopm.md: BOPM isn't maintained any
+    - `INSTALL.md`: Document running ngIRCd as a systemd service.
+    - Replace `doc/Bopm.txt` with `doc/Hopm.md`: BOPM isn't maintained any
       more, and its successor HOPM supports ngIRCd out of the box.
-    - Convert doc/PAM.txt and doc/Services.txt to Markdown, and update
-      doc/Services.md for current versions of Anope and Atheme.
-    - Convert NEWS and ChangeLog to Markdown, and rename them to NEWS.md
-      and ChangeLog.md.
-    - README.md: List all files in the doc/ directory.
+    - Convert `doc/PAM.txt` and `doc/Services.txt` to Markdown, and update
+      `doc/Services.md` for current versions of Anope and Atheme.
+    - Convert `NEWS` and `ChangeLog` to Markdown, and rename them to `NEWS.md`
+      and `ChangeLog.md`.
+    - `README.md`: List all files in the `doc/` directory.
     - Fix broken references and typos.
 
 ## ngIRCd 29 (2026-11-27)
 
-  - SSL: Clear the OpenSSL error queue before each SSL_accept(),
-    SSL_connect(), SSL_read(), and SSL_write() call, as SSL_get_error()
+  - SSL: Clear the OpenSSL error queue before each `SSL_accept()`,
+    `SSL_connect()`, `SSL_read()`, and `SSL_write()` call, as `SSL_get_error()`
     requires: errors left over from another connection, for example from
     shutting down the SSL session of a client that reset its connection,
     were reported for the next connection, whose write then failed, so
     that this healthy connection was closed instead of being retried.
     Thanks bludot for reporting this!
-    See #351.
+    See [#351](https://github.com/ngircd/ngircd/issues/351).
   - Only accept hostnames from reverse DNS lookups that consist of letters,
-    digits, "-", ".", and "_", and use the IP address otherwise: ngIRCd
+    digits, `-`, `.`, and `_`, and use the IP address otherwise: ngIRCd
     relied on the resolver library to reject other names, which glibc and
     systemd-resolved do, but other resolvers may not. Names with spaces,
-    for example, end up in prefixes and NICK commands to other servers
+    for example, end up in prefixes and `NICK` commands to other servers
     and break the IRC protocol.
   - Fix character classification and case conversion of bytes above 127
     in user names, nicknames, channel names, and masks: passing them as
-    negative values to isalnum(), tolower(), and toupper() is undefined
+    negative values to `isalnum()`, `tolower()`, and `toupper()` is undefined
     behavior, which C libraries other than glibc may not handle.
-  - MODE: Make a single-use invite permanent when its mask is added to the
-    invite list ("+I"), instead of silently ignoring the mode change: the
+  - `MODE`: Make a single-use invite permanent when its mask is added to the
+    invite list (`+I`), instead of silently ignoring the mode change: the
     entry vanished when the invited user joined the channel, and the mode
     change wasn't forwarded to other servers.
   - Stop accepting new connections for a second when the daemon runs out
     of file descriptors or memory: the pending connection kept the
     listening socket readable, so the daemon was busy looping and flooded
     the log with millions of error messages. Clients could trigger this
-    by opening many connections, because "MaxConnections" isn't set by
-    default and "MaxConnectionsIP" counts each IPv6 address on its own.
-  - MODE: Don't forward changes of the ban, invite, and exception lists of
-    local ("&") channels to other servers, which applied them to their own,
+    by opening many connections, because `MaxConnections` isn't set by
+    default and `MaxConnectionsIP` counts each IPv6 address on its own.
+  - `MODE`: Don't forward changes of the ban, invite, and exception lists of
+    local (`&`) channels to other servers, which applied them to their own,
     unrelated local channels of the same name: a channel operator on one
     server could ban users from or invite users into local channels on
-    other servers, bypassing invite-only mode ("+i"). And ignore all mode
+    other servers, bypassing invite-only mode (`+i`). And ignore all mode
     changes for local channels received from other servers, not only
     their forwarding to the channel members.
   - PAM: Don't handle further commands of a client while its password is
     being checked by PAM: a client could change its user name using a
-    second USER command (and "CAP LS") in the meantime, and was then
-    registered with this other user name, without the "~" prefix,
+    second `USER` command (and `CAP LS`) in the meantime, and was then
+    registered with this other user name, without the `~` prefix,
     although PAM authenticated the first one.
   - CHARCONV: Fix messages that became too long by the conversion: they
     were sent without CR+LF, but with one byte from beyond the end of the
     buffer.
-  - NOTICE: Ignore NOTICE commands of not yet registered connections, which
+  - `NOTICE`: Ignore `NOTICE` commands of not yet registered connections, which
     could send notices to users and channels without being authenticated,
     bypassing the server password, PAM, and K-Lines and G-Lines.
   - SSL: Always close connections on fatal write errors: depending on a
-    stale "errno" value, a connection could stay open without encryption,
+    stale `errno` value, a connection could stay open without encryption,
     so pending data was sent in cleartext until the peer closed the
     connection. And log the real cause of the error instead of a random
     one, like "Write error ...: Success!".
-  - CloakHost: Cloak all hostnames of local clients that the server
-    determined itself, but never hostnames received from other servers or
-    set by services. When the cloaked hostname didn't contain a period or
-    colon, for example "CloakHost = %x", the real hostname resulting from
-    the reverse DNS lookup has been shown to everyone! And hostnames of
-    remote clients have been cloaked again (regression of #228 since
-    ngIRCd 26), as have hostnames set by services (METADATA "host"),
-    resulting in different hostnames on different servers.
+  - `CloakHost`: Cloak all hostnames of local clients that the server
+    determined itself, but never hostnames received from other servers or set
+    by services. When the cloaked hostname didn't contain a period or colon,
+    for example `CloakHost = %x`, the real hostname resulting from the reverse
+    DNS lookup has been shown to everyone! And hostnames of remote clients
+    have been cloaked again (regression of
+    [#228](https://github.com/ngircd/ngircd/issues/228) since ngIRCd 26), as
+    have hostnames set by services (`METADATA` `host`), resulting in different
+    hostnames on different servers.
   - Don't handle the read buffer of an already closed connection when
     appending received data failed.
   - PAM: Don't exit the whole daemon when forking the authenticator sub
     process fails (for example when running out of file descriptors), but
     reject the client.
-  - WHO: Don't match masks against the real hostnames of clients but against
+  - `WHO`: Don't match masks against the real hostnames of clients but against
     the displayed (potentially cloaked) ones, only IRC operators can match the
     real hostnames, too. Otherwise everyone could find out the real hostname
     of cloaked users by probing them using wildcard masks.
-  - INVITE: Only channel owners, admins, operators, and half-ops can override
+  - `INVITE`: Only channel owners, admins, operators, and half-ops can override
     bans by inviting banned users. Before, every channel member could do so
-    in channels without mode "i".
-  - MODE: Stop parsing on empty mode arguments: for example "MODE nick +b :"
+    in channels without mode `i`.
+  - `MODE`: Stop parsing on empty mode arguments: for example `MODE nick +b :`
     interpreted the following commands in the read buffer as mode characters.
   - Fix matching a backslash that follows a `*` in masks: a mask like `*\foo`
     never matched, which allowed evading such bans, for example (`\` is a
@@ -127,70 +128,71 @@
     client using a character set whose text grows when converted to UTF-8
     (like ISO-8859-1) could trigger this, even accidentally.
   - Show the server name as hostname of a cloaked client when no memory
-    for its cloaked hostname can be allocated, instead of a NULL string,
-    which crashes the daemon with C libraries that don't print "(null)".
+    for its cloaked hostname can be allocated, instead of a `NULL` string,
+    which crashes the daemon with C libraries that don't print `(null)`.
   - Fix arguments of format strings that didn't match their types, which
     could result in wrong numbers in log messages and in the replies of
-    the MODE (RPL_CREATIONTIME and the ban, exception, and invite lists),
-    STATS ("l"), and TRACE commands on some platforms, and in a crash in
+    the `MODE` (`RPL_CREATIONTIME` and the ban, exception, and invite lists),
+    `STATS` (`l`), and `TRACE` commands on some platforms, and in a crash in
     debug mode when the peer name of an outgoing SSL connection is
-    unknown, if the C library can't print NULL strings.
+    unknown, if the C library can't print `NULL` strings.
   - Fix logging when a configured server linked to this server while the
     hostname for the outgoing connection to it was still being resolved:
     the server name was missing in the log message, which is undefined
     behavior and could crash the daemon.
   - Test suite: Add tests for many of these fixes and for reloading the
     configuration.
-  - PRIVMSG, NOTICE: Add the missing nickname parameter to the
-    ERR_TOOMANYTARGETS (407) and ERR_WILDTOPLEVEL (414) numerics, and don't
-    send ERR_TOOMANYTARGETS in reply to NOTICE commands.
-  - MODE: Reject channel keys starting with a colon (":") or containing a
-    comma (","): the former were forwarded as a regular parameter, so
+  - `PRIVMSG`, `NOTICE`: Add the missing nickname parameter to the
+    `ERR_TOOMANYTARGETS` (407) and `ERR_WILDTOPLEVEL` (414) numerics, and don't
+    send `ERR_TOOMANYTARGETS` in reply to `NOTICE` commands.
+  - `MODE`: Reject channel keys starting with a colon (`:`) or containing a
+    comma (`,`): the former were forwarded as a regular parameter, so
     other servers and clients stored a different key (without the colon)
-    and even misparsed the CHANINFO command when servers linked, and the
-    latter could never be used because JOIN splits keys at commas.
-  - PONG: Fix a use-after-free when the login of a client fails after the
-    "RequireAuthPing" PONG, for example because of a wrong server password
+    and even misparsed the `CHANINFO` command when servers linked, and the
+    latter could never be used because `JOIN` splits keys at commas.
+  - `PONG`: Fix a use-after-free when the login of a client fails after the
+    `RequireAuthPing` `PONG`, for example because of a wrong server password
     or a K-Line or G-Line: the already destroyed client was used afterwards,
     which could crash the daemon.
     Thanks peter-pe for reporting this!
-    Closes #344.
-  - Fix notifying the service manager using an abstract socket ("@" in
-    NOTIFY_SOCKET), which always failed because of a wrong address length,
-    and compiling Signal_NotifySvcMgr() with pre-C99 compilers.
+    Closes [#344](https://github.com/ngircd/ngircd/issues/344).
+  - Fix notifying the service manager using an abstract socket (`@` in
+    `NOTIFY_SOCKET`), which always failed because of a wrong address length,
+    and compiling `Signal_NotifySvcMgr()` with pre-C99 compilers.
   - Only call async-signal-safe functions in the signal handler, and don't
-    clobber "errno" there: all signals except SIGCHLD are now logged and
-    handled in normal context, including SIGTERM, SIGINT, SIGQUIT, and SIGUSR1.
+    clobber `errno` there: all signals except `SIGCHLD` are now logged and
+    handled in normal context, including `SIGTERM`, `SIGINT`, `SIGQUIT`, and
+    `SIGUSR1`.
   - Replace stale PID files, e.g. left over after a crash, instead of running
     without a PID file, and only remove the PID file on exit when it has been
     created by this process: before, a second instance that failed to start
     removed the PID file of the running one.
-  - Ignore the ENDOFMOTD (376) numeric from already registered servers,
+  - Ignore the `ENDOFMOTD` (376) numeric from already registered servers,
     which resulted in announcing the whole network to the peer again; and
     the peer then dropped the link because of the duplicate IDs.
   - Keep the current configuration when the specified configuration file
     can't be read when reloading it, instead of resetting everything to the
     default values, which dropped all operators, servers, and listening ports.
   - Fix some error messages of the configuration parser.
-  - Fix the limit of "Modes" settings in [Channel] sections, which was eight
+  - Fix the limit of `Modes` settings in `[Channel]` sections, which was eight
     times too high and allowed writing beyond the end of the list.
   - Fix handling of pre-defined channels when reloading the configuration:
     the old channel configuration was never removed, so all pre-defined
     channels were added again on each reload, and their already freed mode
     settings were used and freed again when such a channel had to be
     re-created, which crashed the daemon (use-after-free, double free).
-  - Don't generate a new random "CloakHostSalt" when reloading the
+  - Don't generate a new random `CloakHostSalt` when reloading the
     configuration, but only on startup as documented: otherwise cloaked
     hostnames of clients changed after each reload, so bans no longer
     matched, for example.
-  - SQUIT: Ignore SQUIT commands of peer servers for the local server, which
+  - `SQUIT`: Ignore `SQUIT` commands of peer servers for the local server, which
     resulted in a use-after-free and crashed the daemon.
-  - NJOIN: Ignore clients that are already members of the channel instead of
+  - `NJOIN`: Ignore clients that are already members of the channel instead of
     killing them.
-  - Only allow users and services as channel members: a JOIN or NJOIN
+  - Only allow users and services as channel members: a `JOIN` or `NJOIN`
     command of a peer server naming a server made it a channel member, which
     resulted in a use-after-free when this server was disconnected, and a
-    crash on a second NJOIN.
+    crash on a second `NJOIN`.
   - SSL: Fix memory leaks when reloading the configuration, and some minor
     error handling issues.
   - OpenSSL: Allow retrying writes with a reallocated write buffer: when the
@@ -201,17 +203,17 @@
     bigger than the read buffer, the rest of it was only handled when the
     peer sent more data, which delayed commands, for example pasted text of
     clients or the server burst on SSL server links.
-  - WHOWAS: Return up to "count" entries for each given nickname, not only a
+  - `WHOWAS`: Return up to `count` entries for each given nickname, not only a
     single one for all but the first nickname, and limit the reply to 25
-    entries in total. Add a penalty of 1 second to the command, like WHOIS.
-  - Delete empty channels when mode "P" is removed: such channels stayed
+    entries in total. Add a penalty of 1 second to the command, like `WHOIS`.
+  - Delete empty channels when mode `P` is removed: such channels stayed
     around forever, and the next user joining didn't become channel operator.
-  - MODE: Reject empty ban, invite, and exception masks, and masks containing
+  - `MODE`: Reject empty ban, invite, and exception masks, and masks containing
     spaces or starting with a colon, which resulted in different lists on
     different servers.
-  - ISON, USERHOST: Don't use reply data as format string.
-  - "DefaultChannelModes": Only allow channel modes without parameters:
-    modes like "k" or "l" without parameter resulted in broken channels, and
+  - `ISON`, `USERHOST`: Don't use reply data as format string.
+  - `DefaultChannelModes`: Only allow channel modes without parameters:
+    modes like `k` or `l` without parameter resulted in broken channels, and
     listing all channel modes triggered an assertion. And announce the
     default modes of new channels to the other servers instead of applying
     the local ones to channels created by remote users, which resulted in
@@ -219,54 +221,54 @@
   - PAM: Don't log client passwords in debug mode.
   - CHARCONV: Fix messages to multiple targets: all targets after a client
     using CHARCONV got the message in its character set.
-  - LIST: Forward all patterns to other servers, not only the first one.
-  - JOIN: Don't use up invitations when joining fails, for example because of
+  - `LIST`: Forward all patterns to other servers, not only the first one.
+  - `JOIN`: Don't use up invitations when joining fails, for example because of
     a missing channel key.
   - Fix a use-after-free when an IRC operator adds a G-Line or K-Line whose
     mask matches the operator itself.
   - Fix memory leaks of client certificate fingerprints: with GnuTLS, they
-    were never freed; and METADATA "certfp" updates leaked, too.
+    were never freed; and `METADATA` `certfp` updates leaked, too.
     Thanks QiuYitai for reporting this!
-    Closes #349.
-  - Add channel modes "N" and "r" to the 005 (ISUPPORT) numeric, "N" to the
-    004 (RPL_MYINFO) numeric, and accept "N" in "DefaultChannelModes".
+    Closes [#349](https://github.com/ngircd/ngircd/issues/349).
+  - Add channel modes `N` and `r` to the 005 (`ISUPPORT`) numeric, `N` to the
+    004 (`RPL_MYINFO`) numeric, and accept `N` in `DefaultChannelModes`.
   - Update documentation:
-    - INSTALL.md: Document missing options of the configure script.
-    - Move doc/Contributing.txt to CONTRIBUTING.md.
-    - CONTRIBUTING.md: Add guidance on AI-assisted contributions.
-    - doc/Contributing.txt: Fix stale file references.
-    - Fix formatting of doc/Modes.txt and header of doc/Bopm.txt.
-    - doc/PAM.txt: Document that only the PAM "auth" stack is used.
-    - doc/Protocol.txt: Fix typos and the descriptions of the server flags
-      "L" and "X".
+    - `INSTALL.md`: Document missing options of the configure script.
+    - Move `doc/Contributing.txt` to `CONTRIBUTING.md`.
+    - `CONTRIBUTING.md`: Add guidance on AI-assisted contributions.
+    - `doc/Contributing.txt`: Fix stale file references.
+    - Fix formatting of `doc/Modes.txt` and header of `doc/Bopm.txt`.
+    - `doc/PAM.txt`: Document that only the PAM `auth` stack is used.
+    - `doc/Protocol.txt`: Fix typos and the descriptions of the server flags
+      `L` and `X`.
     - Spell "hostname" consistently as one word, in the log messages and
       code comments, too.
-    - Include doc/QuickStart.md in the distribution archives, which was
+    - Include `doc/QuickStart.md` in the distribution archives, which was
       missing since ngIRCd 27.
-  - Add AGENTS.md with guidance for AI coding agents.
-  - Don't crash when the "Modes" of a pre-defined channel trigger a reply,
-    like an error message for a mode change of an unknown user ("+o nick")
-    or the ban list ("+b" without mask): the daemon tried to send it to
+  - Add `AGENTS.md` with guidance for AI coding agents.
+  - Don't crash when the `Modes` of a pre-defined channel trigger a reply,
+    like an error message for a mode change of an unknown user (`+o nick`)
+    or the ban list (`+b` without mask): the daemon tried to send it to
     itself. Errors are logged now instead.
     Thanks a7u8 for reporting this!
-    Closes #347.
-  - contrib/ngircd.service: Make the systemd unit more restrictive.
+    Closes [#347](https://github.com/ngircd/ngircd/issues/347).
+  - `contrib/ngircd.service`: Make the systemd unit more restrictive.
   - Manual pages: Show the package name and version, and no longer override
     the manual section name.
   - Update logcheck(8) rules.
-  - Add contrib/build-dist-archives.sh script to build the distribution
-    archives, and update doc/HowToRelease.txt.
+  - Add `contrib/build-dist-archives.sh` script to build the distribution
+    archives, and update `doc/HowToRelease.txt`.
   - Add more patterns to the "Fail2Ban" filter file.
   - Allow restricting access to channels with a key file to the users listed
-    in it: a channel key of "?" can't be used to join the channel then.
+    in it: a channel key of `?` can't be used to join the channel then.
     Thanks to Vincent Caron <vincent@zerodeux.net>!
-    Closes #350.
-  - Fix use-after-free when sending WALLOPS and server notices: a client
-    with user mode "w" or "s" that didn't read its data could crash the
+    Closes [#350](https://github.com/ngircd/ngircd/issues/350).
+  - Fix use-after-free when sending `WALLOPS` and server notices: a client
+    with user mode `w` or `s` that didn't read its data could crash the
     daemon, because a write error destroyed it while the list of clients
     was still iterated over.
     Thanks peter-pe for reporting this!
-    Closes #344.
+    Closes [#344](https://github.com/ngircd/ngircd/issues/344).
   - Fix use-after-free when forwarding messages to other servers: a write
     error on a server link destroyed the server and all the clients behind
     it while the list of clients was still iterated over.
@@ -276,30 +278,30 @@
     the operating system was full, which happens soon on OpenBSD, for
     example.
     Thanks jj475s for reporting this!
-    See #328.
-  - Container: Update the package names in the Dockerfile for Debian 13
-    "trixie", the current "stable" release: "libident" is only a virtual
-    package there, and "libgnutls30" was renamed to "libgnutls30t64".
+    See [#328](https://github.com/ngircd/ngircd/issues/328).
+  - Container: Update the package names in the `Dockerfile` for Debian 13
+    "trixie", the current "stable" release: `libident` is only a virtual
+    package there, and `libgnutls30` was renamed to `libgnutls30t64`.
   - Container: Build and publish container images for amd64 and arm64
     using GitHub Actions on new releases, and rebuild them weekly when
     updates are available.
-  - contrib/ngircd.service: Harden the systemd service unit some more:
-    enable ProtectHostname, RemoveIPC, RestrictNamespaces and
-    RestrictSUIDSGID.
+  - `contrib/ngircd.service`: Harden the systemd service unit some more:
+    enable `ProtectHostname`, `RemoveIPC`, `RestrictNamespaces` and
+    `RestrictSUIDSGID`.
   - Don't close connections at once on write errors, but mark them and
     close them later in the main loop: closing a connection destroys its
     client (and maybe other clients and channels, too), which caused
     use-after-free crashes in all functions still using them, for example
-    when sending WALLOPS, server notices, or channel mode changes, or when
-    handling JOIN, PART, and KICK for multiple channels and nicknames.
+    when sending `WALLOPS`, server notices, or channel mode changes, or when
+    handling `JOIN`, `PART`, and `KICK` for multiple channels and nicknames.
 
 ## ngIRCd 28 (2026-07-12)
 
-  - Truncate long KICK reasons and topics: KICKLEN is advertised in ISUPPORT
-    but was not enforced. And TOPICLEN is advertised, but was so high it was
-    guaranteed not to be fully sendable to other clients.
+  - Truncate long `KICK` reasons and topics: `KICKLEN` is advertised in
+    `ISUPPORT` but was not enforced. And `TOPICLEN` is advertised, but was so
+    high it was guaranteed not to be fully sendable to other clients.
     Thanks to Valentin Lorentz <progval+git@progval.net>!
-    Closes #339.
+    Closes [#339](https://github.com/ngircd/ngircd/issues/339).
   - Properly disconnect clients that send data without a command terminator:
     A connection that sent 512 or more bytes (the maximum length of an IRC
     command) containing no CR or LF -- for example binary garbage or a TLS
@@ -307,36 +309,36 @@
     port -- was never processed and only closed after a timeout. And until
     then it kept the main loop busy-spinning pinning one CPU core at 100%!
     Thanks to James <admin@floretos.com>!
-    Closes #343.
-  - Update config.guess and config.sub to recent versions.
+    Closes [#343](https://github.com/ngircd/ngircd/issues/343).
+  - Update `config.guess` and `config.sub` to recent versions.
   - Update the copyright notices for 2026 =:)
   - Ignore "tag files".
   - Spelling fix: "hostmask" -> "host mask".
-  - Implement new configuration option "DefaultChannelModes": This new
+  - Implement new configuration option `DefaultChannelModes`: This new
     configuration option lists channel modes that become automatically set on
     new channels on creation. Default: set no modes (like before).
-    Closes #333.
+    Closes [#333](https://github.com/ngircd/ngircd/issues/333).
   - Handle clients which erroneously send passwords for non-password protected
     servers by ignoring passwords when not configured/needed.
-    Closes #332.
-  - Use the last value set for "Listen" (Global) and "Mask" (Operator).
+    Closes [#332](https://github.com/ngircd/ngircd/issues/332).
+  - Use the last value set for `Listen` (Global) and `Mask` (Operator).
     Do not ignore newer configuration value, always use the latest value set.
-  - contrib/Dockerfile: Add labels to the containers.
+  - `contrib/Dockerfile`: Add labels to the containers.
   - Update documentation:
     - Add info about the Radicle repository to the README.
-    - doc/Commands.txt: Enhance the description of the "STATS" command.
-    - CAFile: ngIRCd 27 now checks server certificates, and without `CAFile`
+    - `doc/Commands.txt`: Enhance the description of the `STATS` command.
+    - `CAFile`: ngIRCd 27 now checks server certificates, and without `CAFile`
       set will reject all server/server connections with a confusing error.
-      Closes #320.
-    - Improve "CloakHostModeX" documentation.
-      Closes #334.
+      Closes [#320](https://github.com/ngircd/ngircd/issues/320).
+    - Improve `CloakHostModeX` documentation.
+      Closes [#334](https://github.com/ngircd/ngircd/issues/334).
     - The configuration file is optional now.
     - Update manual page dates.
-  - MODE: Reply with ERR_NOSUCHCHANNEL when the target is a channel (#319):
-    While it is common for IRC servers to use ERR_NOSUCHNICK instead of
-    ERR_NOSUCHCHANNEL when a target can be either a channel or a nick, it
-    seems every other IRCd but UnrealIRCd uses ERR_NOSUCHCHANNEL in this
-    particular case.
+  - `MODE`: Reply with `ERR_NOSUCHCHANNEL` when the target is a channel
+    ([#319](https://github.com/ngircd/ngircd/issues/319)): While it is common
+    for IRC servers to use `ERR_NOSUCHNICK` instead of `ERR_NOSUCHCHANNEL`
+    when a target can be either a channel or a nick, it seems every other IRCd
+    but UnrealIRCd uses `ERR_NOSUCHCHANNEL` in this particular case.
   - Github CI: Build on a matrix of (ubuntu,macos)x(gcc,clang).
 
 ## ngIRCd 27 (2024-04-26)
@@ -2413,6 +2415,8 @@
     its modes or modes of its members.
   - The server didn't validate weather a target user is a valid channel
     member when changing his channel user modes which could crash ngIRCd.
+
+---
 
 Older changes (sorry, only available in German language):
 

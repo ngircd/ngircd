@@ -2,10 +2,10 @@
 
 ## ngIRCd 30
 
-  - Add the option "Privileges" to [Operator] blocks, which limits the
+  - Add the option `Privileges` to `[Operator]` blocks, which limits the
     commands an IRC Operator may use, see ngircd.conf(5).
-  - Add the option "AcceptGLines" to [Server] blocks, which accepts the
-    G-Lines of a remote server without "AllowRemoteOper", for example
+  - Add the option `AcceptGLines` to `[Server]` blocks, which accepts the
+    G-Lines of a remote server without `AllowRemoteOper`, for example
     the ones of a proxy monitor like HOPM on another server.
   - K-Lines and G-Lines now match the IP address of local clients, too,
     not only their hostname: so bans for IP addresses, like those set by
@@ -16,30 +16,30 @@
 
   - Most of the bugs and fixes in this release came about because I was
     playing with Claude Code. The contribution guidelines moved to
-    CONTRIBUTING.md, which now also has a policy on AI tools and LLMs: you
+    `CONTRIBUTING.md`, which now also has a policy on AI tools and LLMs: you
     may use them, but you must review, understand, and test the result, and
     mention their use; bug reports must be verified by a human, and fully
     automated or unreviewed issues and pull requests may be closed without
     further notice.
-  - Security: This release fixes several issues that clients could exploit,
+  - **Security:** This release fixes several issues that clients could exploit,
     so updating is strongly recommended:
     - CHARCONV (libiconv support, enabled by some distribution packages):
       Fix a buffer overflow introduced in ngIRCd 22, which every client
       using a character set like ISO-8859-1 could trigger, even
       accidentally, by sending long non-ASCII messages.
     - Fix use-after-free crashes, for example when the login of a client
-      failed after the "RequireAuthPing" PONG, when a write error closed
-      its connection during JOIN, PART, KICK, or MODE commands, or when
-      sending WALLOPS or server notices to clients not reading their data.
+      failed after the `RequireAuthPing` `PONG`, when a write error closed
+      its connection during `JOIN`, `PART`, `KICK`, or `MODE` commands, or when
+      sending `WALLOPS` or server notices to clients not reading their data.
     - Unregistered connections could send notices, bypassing the server
       password, PAM, and K-Lines and G-Lines. And with PAM enabled, clients
       could log in with another user name than the authenticated one.
-    - `WHO <mask>` and some "CloakHost" settings revealed the real hostnames
+    - `WHO <mask>` and some `CloakHost` settings revealed the real hostnames
       of cloaked clients.
-    - Every channel member could override bans using INVITE, now only
+    - Every channel member could override bans using `INVITE`, now only
       channel owners, admins, operators, and half-ops can. Masks with a
       backslash after a `*` never matched, so bans could be evaded. And
-      changes of the invite list of a local ("&") channel applied to the
+      changes of the invite list of a local (`&`) channel applied to the
       channels of the same name on other servers, too.
     - Clients could make the daemon busy-loop and flood the log by opening
       many connections, when it ran out of file descriptors or memory.
@@ -49,38 +49,38 @@
       spaces, are never used now, even when the resolver library doesn't
       reject them: the IP address is used instead.
   - Channels with a key file can be restricted to the users listed in it:
-    a channel key of "?" can't be used to join them then.
-  - MODE: Reject channel keys starting with a colon (":") or containing a
-    comma (","), which could never be used or were stored differently on
+    a channel key of `?` can't be used to join them then.
+  - `MODE`: Reject channel keys starting with a colon (`:`) or containing a
+    comma (`,`), which could never be used or were stored differently on
     other servers, as well as empty ban, invite, and exception masks, and
     masks containing spaces or starting with a colon.
-  - WHOWAS: Return up to "count" entries for each given nickname, at most
-    25 in total, with a penalty of 1 second like WHOIS.
-  - Delete empty channels when mode "P" is removed, which stayed around
+  - `WHOWAS`: Return up to `count` entries for each given nickname, at most
+    25 in total, with a penalty of 1 second like `WHOIS`.
+  - Delete empty channels when mode `P` is removed, which stayed around
     forever before.
-  - "DefaultChannelModes": Only modes without parameters are allowed now,
-    mode "N" as well. And the default modes are announced to the other
+  - `DefaultChannelModes`: Only modes without parameters are allowed now,
+    mode `N` as well. And the default modes are announced to the other
     servers, so channels no longer get different modes on different servers.
-  - Announce channel modes "N" and "r" in the ISUPPORT (005) numeric.
-  - contrib/ngircd.service is more restrictive now, among other things it
+  - Announce channel modes `N` and `r` in the `ISUPPORT` (005) numeric.
+  - `contrib/ngircd.service` is more restrictive now, among other things it
     limits memory (96 MB) and tasks (64): big servers may need more!
   - Container images for amd64 and arm64 are now built for each release
     and published on the GitHub Container Registry as
-    `ghcr.io/ngircd/ngircd:<version>` and ":latest", and rebuilt weekly.
+    `ghcr.io/ngircd/ngircd:<version>` and `:latest`, and rebuilt weekly.
   - Warn when the MOTD is longer than 32 KiB: it is sent in one go, and
     clients were disconnected when the socket buffer of the operating
     system was full, which happens soon on OpenBSD, for example.
   - Reloading the configuration is more robust: the current configuration
     is kept when the file can't be read, pre-defined channels no longer
-    crash the daemon, and "CloakHostSalt" no longer changes.
+    crash the daemon, and `CloakHostSalt` no longer changes.
 
 ## ngIRCd 28 (2026-07-12)
 
-  - Truncate long KICK reasons and topics: KICKLEN is advertised in ISUPPORT
-    but was not enforced. And TOPICLEN is advertised, but was so high it was
-    guaranteed not to be fully sendable to other clients.
+  - Truncate long `KICK` reasons and topics: `KICKLEN` is advertised in
+    `ISUPPORT` but was not enforced. And `TOPICLEN` is advertised, but was so
+    high it was guaranteed not to be fully sendable to other clients.
     Thanks to Valentin Lorentz <progval+git@progval.net>!
-    Closes #339.
+    Closes [#339](https://github.com/ngircd/ngircd/issues/339).
   - Properly disconnect clients that send data without a command terminator:
     A connection that sent 512 or more bytes (the maximum length of an IRC
     command) containing no CR or LF -- for example binary garbage or a TLS
@@ -88,21 +88,21 @@
     port -- was never processed and only closed after a timeout. And until
     then it kept the main loop busy-spinning pinning one CPU core at 100%!
     Thanks to James <admin@floretos.com>!
-    Closes #343.
-  - Implement new configuration option "DefaultChannelModes": This new
+    Closes [#343](https://github.com/ngircd/ngircd/issues/343).
+  - Implement new configuration option `DefaultChannelModes`: This new
     configuration option lists channel modes that become automatically set on
     new channels on creation. Default: set no modes (like before).
-    Closes #333.
+    Closes [#333](https://github.com/ngircd/ngircd/issues/333).
   - Handle clients which erroneously send passwords for non-password protected
     servers by ignoring passwords when not configured/needed.
-    Closes #332.
-  - Use the last value set for "Listen" (Global) and "Mask" (Operator).
+    Closes [#332](https://github.com/ngircd/ngircd/issues/332).
+  - Use the last value set for `Listen` (Global) and `Mask` (Operator).
     Do not ignore newer configuration value, always use the latest value set.
-  - MODE: Reply with ERR_NOSUCHCHANNEL when the target is a channel (#319):
-    While it is common for IRC servers to use ERR_NOSUCHNICK instead of
-    ERR_NOSUCHCHANNEL when a target can be either a channel or a nick, it
-    seems every other IRCd but UnrealIRCd uses ERR_NOSUCHCHANNEL in this
-    particular case.
+  - `MODE`: Reply with `ERR_NOSUCHCHANNEL` when the target is a channel
+    ([#319](https://github.com/ngircd/ngircd/issues/319)): While it is common
+    for IRC servers to use `ERR_NOSUCHNICK` instead of `ERR_NOSUCHCHANNEL`
+    when a target can be either a channel or a nick, it seems every other IRCd
+    but UnrealIRCd uses `ERR_NOSUCHCHANNEL` in this particular case.
 
 ## ngIRCd 27 (2024-04-26)
 
@@ -1093,6 +1093,8 @@
     "--with-tcp-wrappers", and "--with-rendezvous".
   - Enhanced manual pages ngircd(8) and ngircd.conf(5).
   - Documentation is now installed in $(datadir)/doc/ngircd.
+
+---
 
 Older news (sorry, only available in German language):
 

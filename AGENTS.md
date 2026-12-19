@@ -121,7 +121,9 @@ the helper libraries `src/portab` (portability), `src/tool` (strings), and
   changed behavior) in the same commit, at the top of the upcoming release;
   `NEWS.md` lists only notable user-facing features and changes, not plain
   bug fixes. Credit reporters and reference issues on lines of their own at
-  the end, e.g. "Thanks <name> for reporting this!" and "Closes #<N>.".
+  the end, e.g. "Thanks <name> for reporting this!" and "Closes #<N>.", with
+  `#<N>` linked to the GitHub issue. Format IRC commands, numerics, modes,
+  options, file and function names, and placeholders like `<mask>` as code.
   `AUTHORS.md` is checked at release time (`doc/HowToRelease.md`).
 
 ## File Formatting

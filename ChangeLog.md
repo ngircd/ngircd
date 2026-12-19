@@ -1,14 +1,6 @@
+# [ngIRCd](https://ngircd.barton.de) - ChangeLog
 
-                     ngIRCd - Next Generation IRC Server
-                           http://ngircd.barton.de/
-
-               (c)2001-2026 Alexander Barton and Contributors.
-               ngIRCd is free software and published under the
-                   terms of the GNU General Public License.
-
-                               -- ChangeLog --
-
-ngIRCd 30
+## ngIRCd 30
 
   - Add the option "AcceptGLines" to [Server] blocks, which accepts the
     G-Lines from that server and all servers behind it even without
@@ -46,10 +38,12 @@ ngIRCd 30
       more, and its successor HOPM supports ngIRCd out of the box.
     - Convert doc/PAM.txt and doc/Services.txt to Markdown, and update
       doc/Services.md for current versions of Anope and Atheme.
+    - Convert NEWS and ChangeLog to Markdown, and rename them to NEWS.md
+      and ChangeLog.md.
     - README.md: List all files in the doc/ directory.
     - Fix broken references and typos.
 
-ngIRCd 29 (2026-11-27)
+## ngIRCd 29 (2026-11-27)
 
   - SSL: Clear the OpenSSL error queue before each SSL_accept(),
     SSL_connect(), SSL_read(), and SSL_write() call, as SSL_get_error()
@@ -124,8 +118,8 @@ ngIRCd 29 (2026-11-27)
     in channels without mode "i".
   - MODE: Stop parsing on empty mode arguments: for example "MODE nick +b :"
     interpreted the following commands in the read buffer as mode characters.
-  - Fix matching a backslash that follows a "*" in masks: a mask like "*\foo"
-    never matched, which allowed evading such bans, for example ("\" is a
+  - Fix matching a backslash that follows a `*` in masks: a mask like `*\foo`
+    never matched, which allowed evading such bans, for example (`\` is a
     valid nickname character).
   - CHARCONV (libiconv support only): Fix a buffer overflow introduced in
     ngIRCd 22: when a converted message didn't fit into the conversion
@@ -299,7 +293,7 @@ ngIRCd 29 (2026-11-27)
     when sending WALLOPS, server notices, or channel mode changes, or when
     handling JOIN, PART, and KICK for multiple channels and nicknames.
 
-ngIRCd 28 (2026-07-12)
+## ngIRCd 28 (2026-07-12)
 
   - Truncate long KICK reasons and topics: KICKLEN is advertised in ISUPPORT
     but was not enforced. And TOPICLEN is advertised, but was so high it was
@@ -345,7 +339,7 @@ ngIRCd 28 (2026-07-12)
     particular case.
   - Github CI: Build on a matrix of (ubuntu,macos)x(gcc,clang).
 
-ngIRCd 27 (2024-04-26)
+## ngIRCd 27 (2024-04-26)
 
   - Update ChangeLog, NEWS, AUTHORS.md & doc/Platforms.txt for ngIRCd 27.
   - Clarify in the sample configuration file and the ngircd.conf(5) manual
@@ -365,7 +359,8 @@ ngIRCd 27 (2024-04-26)
   - Test suite: Don't use "pgrep -u" when LOGNAME and USER are not set
     Thanks for reporting this on IRC, luca!
 
-  ngIRCd 27~rc1 (2024-04-13)
+### ngIRCd 27~rc1 (2024-04-13)
+
   - Validate certificates on server links. Up to now, ngIRCd optionally used
     SSL/TLS encrypted server-server links but never checked and validated any
     certificates. Now ngIRCd validates SSL/TLS certificates on outgoing
@@ -485,7 +480,7 @@ ngIRCd 27 (2024-04-26)
     users must have permissions to access the channel, otherwise joining them
     will fail!
     Thanks Ivan Agarkov <i_agarkov@wargaming.net> for the initial patch!
-  - Hide invisible (+i) users on "WHOIS <pattern>": Let's behave like most(?)
+  - Hide invisible (+i) users on `WHOIS <pattern>`: Let's behave like most(?)
     other IRC daemons (at least ircd2.11) and hide all +i users when WHOIS is
     used with a pattern. Otherwise privacy of this users is not guaranteed and
     the +i mode a bit useless ...
@@ -529,7 +524,7 @@ ngIRCd 27 (2024-04-26)
     a new doc/QuickStart.md document, and convert some more documentation files
     to Markdown (AUTHORS.md, contrib/README.md, doc/FAQ.md, doc/SSL.md).
 
-ngIRCd 26.1 (2021-01-02)
+## ngIRCd 26.1 (2021-01-02)
 
   - Fix a "format string" compiler warning (detected on OpenBSD).
   - No longer set "AI_ADDRCONFIG" when resolving host names, even when it
@@ -560,15 +555,16 @@ ngIRCd 26.1 (2021-01-02)
   - Documentation: Fixed URLs of Atheme IRC services, updated all mentions
     from CVS to Git, and updated Platforms.txt -- Oh, and it is 2021 now! ;-)
 
-ngIRCd 26 (2020-06-20)
+## ngIRCd 26 (2020-06-20)
 
-  ngIRCd 26~rc2 (2020-06-11)
+### ngIRCd 26~rc2 (2020-06-11)
+
   - Add AppStream metadata file (contrib/de.barton.ngircd.metainfo.xml).
   - Don't send invalid CHANINFO commands when a channel has mode +k set but no
     key is known to the server. This can happen with a misconfigured predefined
     channel, for example, and looked like this: "CHANINFO #test +Pk  0 :" --
     note the unset key represented by the two spaces. Fix this by sending a
-    "*" in this case and update the CHANINFO documentation, too.
+    `*` in this case and update the CHANINFO documentation, too.
   - ngircd.spec: Fix names of README.md and INSTALL.md, add ".md" extension.
   - Update description texts in the README.md file, the RPM and Debian package
     files and the manual page: bring them in line with the updated homepage.
@@ -587,7 +583,8 @@ ngIRCd 26 (2020-06-20)
     fails when using sources from an archive and enabling SSL support.
     Thanks to Hilko Bengen <bengen@hilluzination.de> for the patch!
 
-  ngIRCd 26~rc1 (2020-05-10)
+### ngIRCd 26~rc1 (2020-05-10)
+
   - Tweak & update doc/HowToRelease.txt, .mailmap and AUTHORS files.
   - Allow up to 512 characters per line in MOTD and help text files (but keep
     in mind that lines can't get that long, because they have to be prefixed
@@ -608,7 +605,7 @@ ngIRCd 26 (2020-06-20)
   - Update test suite to include SSL tests, including checking for reloading
     certificates during runtime.
   - Makefile.am: Replace "make" with "${MAKE}". This fixes warnings like this:
-    "warning: jobserver unavailable: using -j1. Add `+' to parent make rule."
+    "warning: jobserver unavailable: using -j1. Add \`+' to parent make rule."
     Thanks to Sam James (sam_c) <sam@cmpct.info>!
     Closes #270.
   - Add support for GnuTLS certificate reload, which is quite handy when using
@@ -690,7 +687,7 @@ ngIRCd 26 (2020-06-20)
     Closes #256.
   - ngircd.conf.5: Fix wording as suggested by lintian.
 
-ngIRCd 25 (2019-01-23)
+## ngIRCd 25 (2019-01-23)
 
   - Fix documentation of MotdPhrase length, which actually is 126 characters:
     update sample configuration file as well as the man page. Thanks to
@@ -719,7 +716,8 @@ ngIRCd 25 (2019-01-23)
   - Update some more documentation files and source code comments.
   - Platforms.txt: Add and update systems.
 
-  ngIRCd 25~rc1 (2018-08-11)
+### ngIRCd 25~rc1 (2018-08-11)
+
   - Update config.guess (2018-03-08) and config.sub (2018-03-08) files.
   - Correctly retry to establish an outgoing connections when forking of the
     resolver sub-process failed (for example because of lack of free memory).
@@ -755,7 +753,7 @@ ngIRCd 25 (2019-01-23)
     Closes #240 and #241.
   - Update ./doc/Services.txt, enhance configuration examples.
 
-ngIRCd 24 (2017-01-20)
+## ngIRCd 24 (2017-01-20)
 
   - Make sure that ./contrib/platformtest.sh aborts when ./autogen.sh fails.
   - Update config.guess (2016-10-02) and config.sub (2016-11-04) files.
@@ -770,7 +768,8 @@ ngIRCd 24 (2017-01-20)
     see "MaxConnections". Thanks to Lukas Braun (k00mi) for reporting this!
     Closes #231.
 
-  ngIRCd 24~rc1 (2017-01-07)
+### ngIRCd 24~rc1 (2017-01-07)
+
   - Enhance systemd service file, and install it in Debian package.
   - Update configuration of Debian package.
   - Log privilege violations and failed OPER request with log level "error"
@@ -831,7 +830,7 @@ ngIRCd 24 (2017-01-20)
     classified a remote user as "half op".
     Thanks to wowaname for pointing this out on #ngircd!
 
-ngIRCd 23 (2015-11-16)
+## ngIRCd 23 (2015-11-16)
 
   - Explicitly cast time_t to long when printing it out: this prevents
     wrong sized data types on platforms where time_t doesn't equal a
@@ -840,7 +839,8 @@ ngIRCd 23 (2015-11-16)
   - contrib/Debian/changelog: Fix email address.
   - Documentation: Spelling fixes; update doc/Platforms.txt.
 
-  ngIRCd 23~rc1 (2015-09-06)
+### ngIRCd 23~rc1 (2015-09-06)
+
   - Add ".clang_complete" file, which is used by the "linter-clang" package
     of the Atom editor, for example.
   - Make server-to-server protocol more robust: ngIRCd now catches more
@@ -855,9 +855,9 @@ ngIRCd 23 (2015-11-16)
     See <https://wiki.debian.org/ReproducibleBuilds>.
   - Update "contrib/ngircd.service" file for systemd.
   - INSTALL: Add deprecation notice for "PredefChannelsOnly" variable.
-  - Use "NOTICE *" before registration instead of "NOTICE AUTH". "AUTH" is
+  - Use `NOTICE *` before registration instead of "NOTICE AUTH". "AUTH" is
     a valid nickname so sending notices to it is probably not a good idea.
-    Use "*" as the target instead as done with numerics when the nick is not
+    Use `*` as the target instead as done with numerics when the nick is not
     available. This mimics the behavior in Charybdis, IRCD-Hybrid, InspIRCd
     2.2, Plexus 4, etc. Closes #217.
     The "NoticeAuth" configuration variable (ngircd.conf) has been renamed
@@ -910,14 +910,14 @@ ngIRCd 23 (2015-11-16)
     This closes #188. Reported by Cahata, thanks!
   - Update Xcode project for latest Xcode version (6.3).
 
-ngIRCd 22.1 (2015-04-06)
+## ngIRCd 22.1 (2015-04-06)
 
   - Update doc/Platforms.txt and doc/FAQ.txt.
   - Fix spelling of RPL_WHOISBOT message text.
   - Don't send nick name as default PART reason: No other IRC daemon seems
     to do this (today?). Closes #185.
     Reported by Cahata in #ngircd, thanks!
-  - Fix "WHO #<chan>" showing invisible users and hiding all visible, the
+  - Fix `WHO #<chan>` showing invisible users and hiding all visible, the
     logic was reversed! This bug has been introduced by commit c74115f2,
     "Simplify mode checking on channels and users within a channel", ngIRCd
     releases 21, 21.1, and 22 are affected :-( Problem reported by Cahata
@@ -946,13 +946,14 @@ ngIRCd 22.1 (2015-04-06)
     "localhost" to the real host name (for example Cygwin). So not using
     DNS at all makes the test site much more portable.
 
-ngIRCd 22 (2014-10-11)
+## ngIRCd 22 (2014-10-11)
 
   - Match all list patterns case-insensitive: this affects the invite-,
     ban-, and except lists, as well as G-Lines an K-Lines.
     Problem pointed out by "wowaname" on #ngircd, thanks!
 
-  ngIRCd 22~rc1 (2014-09-29)
+### ngIRCd 22~rc1 (2014-09-29)
+
   - Sync "except lists" between servers: Up to now, ban, invite, and G-Line
     lists have been synced between servers while linking -- but obviously
     nobody noticed that except list have been missing ever since. Until now.
@@ -996,12 +997,12 @@ ngIRCd 22 (2014-10-11)
     and ircu families: WHOISLOGGEDIN(330).
   - Pattern matching: Remove "range matching" in our pattern matching code
     using the "[...]" syntax, because [ and ] are valid characters in nick
-    names and one has to quote them currently using the "\" character, which
+    names and one has to quote them currently using the `\` character, which
     is quite unexpected for users.
   - platformtest.sh: New option "-x", don't regenerate build system and
     allow using separate source and build trees.
   - Test suite: explicitly enable glibc memory checking.
-  - Make "MODE -k" handling more robust and compatible, send "fake '*' key"
+  - Make "MODE -k" handling more robust and compatible, send `fake '*' key`
     in all replies.
   - Update configure.ng: ngIRCd requires GNU autoconf 2.61 for generating its
     build system, so update the build system accordingly and implement all
@@ -1024,7 +1025,7 @@ ngIRCd 22 (2014-10-11)
   - Increase penalty time to 10 seconds when handling OPER commands with an
     invalid password.
 
-ngIRCd 21.1 (2014-03-25)
+## ngIRCd 21.1 (2014-03-25)
 
   - Don't ignore but use the server password when PAM is compiled in but
     disabled. Thanks to Roy Sindre Norangshol <roy.sindre@norangshol.no>!
@@ -1070,7 +1071,7 @@ ngIRCd 21.1 (2014-03-25)
   - Fix building ngIRCd without support for ZLIB compression.  Reported by
     "der_baer" on #ngircd, thanks!
 
-ngIRCd 21 (2013-10-30)
+## ngIRCd 21 (2013-10-30)
 
   - ./contrib/Debian/ngircd.init: Make sure no stale PID file is left over
     when (re-)starting ngIRCd.
@@ -1082,7 +1083,8 @@ ngIRCd 21 (2013-10-30)
   - Update our own Debian package configuration and fix the default path
     of the "HelpFile" of the "full" package variants.
 
-  ngIRCd 21~rc2 (2013-10-20)
+### ngIRCd 21~rc2 (2013-10-20)
+
   - Report the correct configuration file name on configuration errors,
     support longer configuration lines, and warn when lines are truncated.
   - Use arc4random() function to generate "random" numbers, when available.
@@ -1093,7 +1095,8 @@ ngIRCd 21 (2013-10-30)
     doc/Platforms.txt, and fix spelling in NEWS and ChangeLog files =:)
   - Fix remaining compiler warnings on OpenBSD.
 
-  ngIRCd 21~rc1 (2013-10-05)
+### ngIRCd 21~rc1 (2013-10-05)
+
   - Actually KILL clients on GLINE/KLINE. (Closes bug #156)
   - Adjust log messages for invalid and spoofed prefixes, which cleans up
     logging of commands related to already KILL'ed clients. And don't
@@ -1158,7 +1161,7 @@ ngIRCd 21 (2013-10-30)
   - Implement a new configuration option "IncludeDir" in the "[Options]"
     section that can be used to specify a directory which can contain
     further configuration files and configuration file snippets matching
-    the pattern "*.conf". These files are read in after the main server
+    the pattern `*.conf`. These files are read in after the main server
     configuration file ("ngircd.conf" by default) has been read in and
     parsed.  The default is "$SYSCONFDIR/ngircd.conf.d", so that it is
     possible to adjust the configuration only by placing additional files
@@ -1225,14 +1228,14 @@ ngIRCd 21 (2013-10-30)
     and then is used to output individual help texts to specific topics.
     Please see the file ./doc/Commands.txt for details.
 
-ngIRCd 20.3 (2013-08-23)
+## ngIRCd 20.3 (2013-08-23)
 
   - Security: Fix a denial of service bug (server crash) which could happen
     when the configuration option "NoticeAuth" is enabled (which is NOT the
     default) and ngIRCd failed to send the "notice auth" messages to new
     clients connecting to the server (CVE-2013-5580).
 
-ngIRCd 20.2 (2013-02-15)
+## ngIRCd 20.2 (2013-02-15)
 
   - Security: Fix a denial of service bug in the function handling KICK
     commands that could be used by arbitrary users to crash the daemon
@@ -1262,7 +1265,7 @@ ngIRCd 20.2 (2013-02-15)
     And don't use "egrep -o", instead use "sed", because it isn't portable
     and not available on OpenBSD, for example.
 
-ngIRCd 20.1 (2013-01-02)
+## ngIRCd 20.1 (2013-01-02)
 
   - Allow ERROR command on server and service links only, ignore them and
     add a penalty time on all other link types.
@@ -1276,7 +1279,7 @@ ngIRCd 20.1 (2013-01-02)
   - Fix build system to cope with spaces in path names.
   - Code cleanups, mostly to fix build warnings on Cygwin.
 
-ngIRCd 20 (2012-12-17)
+## ngIRCd 20 (2012-12-17)
 
   - Allow user names ("INDENT") up to 20 characters when ngIRCd has not
     been configured for "strict RFC mode". This is useful if you are using
@@ -1284,7 +1287,8 @@ ngIRCd 20 (2012-12-17)
     Patch suggested by Brett Smith <brett@w3.org>, see
     <http://arthur.barton.de/pipermail/ngircd-ml/2012-October/000579.html>.
 
-  ngIRCd 20~rc2 (2012-12-02)
+### ngIRCd 20~rc2 (2012-12-02)
+
   - Rework cloaked hostname handling and implement the "METADATA cloakhost"
     subcommand: Now ngIRCd uses two fields internally, one to store the
     "real" hostname and one to save the "cloaked" hostname. This allows
@@ -1298,7 +1302,8 @@ ngIRCd 20 (2012-12-17)
     is redirected.
   - Fix some compiler warnings on NetBSD and OpenBSD.
 
-  ngIRCd 20~rc1 (2012-11-11)
+### ngIRCd 20~rc1 (2012-11-11)
+
   - Update doc/Services.txt: describe the upcoming version of Anope 1.9.8,
     then including a protocol module for ngIRCd. And remove our own patches
     in ./contrib/Anope because they aren't supported any more ...
@@ -1435,11 +1440,12 @@ ngIRCd 20 (2012-12-17)
     the hash function. When "CloakHostSalt" is not set (the default), a
     random salt will be generated after each server restart. (Closes #133)
 
-ngIRCd 19.2 (2012-06-19)
+## ngIRCd 19.2 (2012-06-19)
 
   - doc/Capabilities.txt: document "multi-prefix" capability
 
-  ngIRCd 19.2~rc1 (2012-06-13)
+### ngIRCd 19.2~rc1 (2012-06-13)
+
   - New configuration option "CloakHostModeX" to configure the hostname
     that gets used for IRC clients which have user mode "+x" enabled.
     Up to now, the name of the IRC server itself has been used for this,
@@ -1465,7 +1471,7 @@ ngIRCd 19.2 (2012-06-19)
   - Fix: Don't ignore "permission denied" errors when enabling chroot.
   - FAQ: enhance description of chroot setup.
 
-ngIRCd 19.1 (2012-03-19)
+## ngIRCd 19.1 (2012-03-19)
 
   - Fix gcc warning (v4.6.3), initialize "list" variable to NULL.
   - Fix typos: "recieved" -> "received", "Please not" -> "Please note",
@@ -1475,7 +1481,7 @@ ngIRCd 19.1 (2012-03-19)
   - getpid.sh: Fix test case error for Debian using sbuild(1).
   - Don't log "ngIRCd hello message" two times when starting up.
 
-ngIRCd 19 (2012-02-29)
+## ngIRCd 19 (2012-02-29)
 
   - Update build system: bump config.guess and config.sub files used by
     GNU autoconf/automake to recent versions.
@@ -1488,7 +1494,8 @@ ngIRCd 19 (2012-02-29)
     the "SyslogFacility" configuration option ...
     Thanks to Patrik Schindler for reporting this issue!
 
-  ngIRCd 19~rc1 (2012-02-12)
+### ngIRCd 19~rc1 (2012-02-12)
+
   - Enhance command limits for server links: the limit now is dependent
     on the number of users connected in the network and higher while
     servers are joining the network to make the login of servers faster.
@@ -1525,7 +1532,7 @@ ngIRCd 19 (2012-02-29)
     in the ISUPPORT(005) numeric: "MODES=5".
   - Fix handling of channel mode sequence with/without arguments.
     For example, don't generate wrong error messages when handling
-    "MODE #chan +IIIIItn *!aa@b *!bb@c *!cc@d *!dd@e *!ee@f".
+    `MODE #chan +IIIIItn *!aa@b *!bb@c *!cc@d *!dd@e *!ee@f`.
   - When sending data on a connection, only try to get the type of
     the client if there still is one assigned. This could trigger an
     assertion and end the daemon in some error paths.
@@ -1536,7 +1543,7 @@ ngIRCd 19 (2012-02-29)
     don't answer queries for IRC servers, make sure mask matching is
     case-insensitive, and that RPL_ENDOFWHOIS numeric is sent with the
     unmodified mask (like it has been received from the client).
-  - LINKS command: support <mask> parameter to limit the reply.
+  - LINKS command: support `<mask>` parameter to limit the reply.
   - Add 1 second penalty for every further target on PRIVMSG/NOTICE
     commands: this reduces the possibility of flooding channels with
     commands like "PRIVMSG/NOTICE #a,#n,#c,... :message" a little bit.
@@ -1554,10 +1561,10 @@ ngIRCd 19 (2012-02-29)
     sending a password are still allowed to connect: they won't become
     "identified" and keep the "~" character prepended to their supplied
     user name. See "man 5 ngircd.conf" for details.
-  - Fixed handling of WHO commands. This fixes two bugs: "WHO <nick>"
+  - Fixed handling of WHO commands. This fixes two bugs: `WHO <nick>`
     returned nothing at all if the user was "+i" (reported by Cahata,
-    thanks) and "WHO <nick|nickmask>" returned channel names instead
-    of "*" when the user was member of a (visible) channel.
+    thanks) and `WHO <nick|nickmask>` returned channel names instead
+    of `*` when the user was member of a (visible) channel.
   - Fixed some spelling errors in documentation and code comments
     (Thanks to Christoph Biedl).
   - contrib/Debian/control: Update and complete "Build-Depends" and
@@ -1574,7 +1581,7 @@ ngIRCd 19 (2012-02-29)
   - Log better error messages when rejecting clients.
   - Implement IRC commands "GLINE" and "KLINE" to ban users. G-Lines are
     synchronized between server on peering, K-Lines are local only.
-    If you use "*!<user>@<host>" or "*!*@<host>" masks, these connections
+    If you use `*!<user>@<host>` or `*!*@<host>` masks, these connections
     are blocked even before the user is fully logged in (before PASS,
     NICK, and USER commands have been processed) and before the child
     processes for authentication are forked, so resource usage is smaller.
@@ -1584,7 +1591,7 @@ ngIRCd 19 (2012-02-29)
     poll() when poll.h exists as well.
   - Suppress 'Can't create pre-defined channel: invalid name: ""' message.
   - whois-test: handle local host name = "localhost.localdomain" using the
-    pattern "localhost*" for valid local host names.
+    pattern `localhost*` for valid local host names.
   - sample-ngircd.conf: show correct default for "PAM" variable: The
     default of "PAM" is "yes" when ngIRCd has been configured to use it,
     so show the correct default value in the sample configuration file.
@@ -1625,13 +1632,14 @@ ngIRCd 19 (2012-02-29)
     asynchronous nature of the IRC protocol. So don't break server-
     links, only log a message and ignore the command. (Closes #113)
 
-ngIRCd 18 (2011-07-10)
+## ngIRCd 18 (2011-07-10)
 
   - Update timestamp of ngircd(8) manual page.
   - Add preliminary ngIRCd protocol module for Anope 1.9 to contrib/Anope/.
   - Don't register WHOWAS information when "MorePrivacy" option is in effect.
 
-  ngIRCd 18~rc2 (2011-06-29)
+### ngIRCd 18~rc2 (2011-06-29)
+
   - Update documentation, fix some wording, and use a spellchecker :-)
   - ngircd.conf.5: strip "SSL" prefix from variables in [SSL] section.
   - ngircd.8: document debugging options.
@@ -1640,7 +1648,8 @@ ngIRCd 18 (2011-07-10)
     that "only" use at least 1024 bits again, like ngIRCd 17 did (and no
     longer requires 2048 bits for incoming connections).
 
-  ngIRCd 18~rc1 (2011-06-27)
+### ngIRCd 18~rc1 (2011-06-27)
+
   - PAM warning message: make clear which "Password" config option is ignored.
   - New configuration option "MorePrivacy" to "censor" some user information.
     When enabled, signon time and idle time is left out. Part and quit
@@ -1735,7 +1744,7 @@ ngIRCd 18 (2011-07-10)
     only relevant when a trusted server on a server-server link sends invalid
     commands).
 
-ngIRCd 17.1 (2010-12-19)
+## ngIRCd 17.1 (2010-12-19)
 
   - --configtest: remember if MOTD is configured by file or phrase
   - Enhance log messages when establishing server links a little bit
@@ -1751,14 +1760,15 @@ ngIRCd 17.1 (2010-12-19)
   - New numeric 329: get channel creation time on "MODE #chan" commands
   - Save channel creation time; new function Channel_CreationTime()
 
-ngIRCd 17 (2010-11-07)
+## ngIRCd 17 (2010-11-07)
 
   - doc: change path names in sample-ngircd.conf depending on sysconfdir
   - Fix up generation and distribution of sample-ngircd.conf
   - contrib/ngircd-redhat.init: updated email address of Naoya Nakazawa
   - contrib/platformtest.sh: make command name quoting consistent
 
-  ngIRCd 17~rc3 (2010-10-27)
+### ngIRCd 17~rc3 (2010-10-27)
+
   - Xcode builds: detect version number correctly, updated project file
     to use the Mac OS X 10.5.x SDK, disable pam_fail_delay() because it
     is only available starting with Mac OS X 10.6, and generate a default
@@ -1768,7 +1778,8 @@ ngIRCd 17 (2010-11-07)
   - Make contrib/platformtest.sh more portable.
   - Fix connect attempts to further IP addresses of outgoing server links.
 
-  ngIRCd 17~rc2 (2010-10-25)
+### ngIRCd 17~rc2 (2010-10-25)
+
   - ZeroConf: include header files missing since commit a988bbc86a.
   - Generate ngIRCd version number from GIT tag.
   - Make source code compatible with ansi2knr again. This allows to compile
@@ -1778,10 +1789,11 @@ ngIRCd 17 (2010-11-07)
   - Don't use PARAMS() macro for function implementations.
   - Added m68k/apple/aux3.0.1 (gcc 2.7.2) to doc/Platforms.txt.
   - Only try to set FD_CLOEXEC if this flag is defined.
-  - Only use "__attribute__ ((unused))" if GCC >=2.8 is used.
+  - Only use `__attribute__ ((unused))` if GCC >=2.8 is used.
   - doc/Makefile.am: don't set docdir, automake handles it already.
 
-  ngIRCd 17~rc1 (2010-10-11)
+### ngIRCd 17~rc1 (2010-10-11)
+
   - New configuration option "NoZeroConf" to disable service registration at
     runtime even if ngIRCd is compiled with support for ZeroConf (e.g. using
     Howl, Avahi or on Mac OS X).
@@ -1832,23 +1844,25 @@ ngIRCd 17 (2010-11-07)
   - Fix "beeing" typo ...
   - SSL/TLS: fix bogus "socket closed" error message.
 
-ngIRCd 16 (2010-05-02)
+## ngIRCd 16 (2010-05-02)
 
   - doc/SSL: remove line continuation marker
 
-  ngIRCd 16~rc2 (2010-04-25)
+### ngIRCd 16~rc2 (2010-04-25)
+
   - Updated some more copyright notices, it's 2010 already :-)
   - Only compile in Get_Error() if really needed
   - Fix gcc warning "ignoring return value of ..."
   - Include netinet/in_systm.h alongside netinet/ip.h
   - Include netinet/{in.h, in_systm.h} when checking for netinet/ip.h
-  - Only include <netinet/in_systm.h> if it exists
+  - Only include `<netinet/in_systm.h>` if it exists
   - Updated doc/Platforms.txt
   - Enhance connection statistics counters: display total number of served
     connections on daemon shutdown and when a new client connects using
     the new numeric RPL_STATSCONN (250).
 
-  ngIRCd 16~rc1 (2010-03-25)
+### ngIRCd 16~rc1 (2010-03-25)
+
   - Various fixes to the build system and code cleanups.
   - contrib/platformtest.sh: Only show latest commit.
   - Updated doc/Platforms.txt, added new README-Interix.txt documenting
@@ -1872,11 +1886,12 @@ ngIRCd 16 (2010-05-02)
     every channel, and c) remote clients using a server not supporting this
     mode are not checked either and therefore always allowed to join.
 
-ngIRCd 15 (2009-11-07)
+## ngIRCd 15 (2009-11-07)
 
   - "ngircd --configtest": print SSL configuration options even when unset.
 
-  ngIRCd 15~rc1 (2009-10-15)
+### ngIRCd 15~rc1 (2009-10-15)
+
   - Do not add default listening port (6667) if SSL ports were specified, so
     ngIRCd can be configured to only accept SSL-encrypted connections now.
   - Enable IRC operators to use the IRC command SQUIT (instead of the already
@@ -1898,7 +1913,7 @@ ngIRCd 15 (2009-11-07)
   - Fix a few error handling glitches for SSL/TLS connections.
   - Minor fixes to manual pages and documentation.
 
-ngIRCd 14.1 (2009-05-05)
+## ngIRCd 14.1 (2009-05-05)
 
   - Security: fix remotely triggerable crash in SSL/TLS code.
   - BSD start script contrib/ngircd.sh has been renamed to ngircd-bsd.sh.
@@ -1911,11 +1926,12 @@ ngIRCd 14.1 (2009-05-05)
   - Fix server list announcement.
   - Do not remove host names from info text.
 
-ngIRCd 14 (2009-04-20)
+## ngIRCd 14 (2009-04-20)
 
-  - Display IPv6 addresses as "[<addr>]" when accepting connections.
+  - Display IPv6 addresses as `[<addr>]` when accepting connections.
 
-  ngIRCd 14~rc1 (2009-03-29)
+### ngIRCd 14~rc1 (2009-03-29)
+
   - Updated Debian/Linux init script (see contrib/Debian/ngircd.init).
   - Allow creation of persistent modeless channels.
   - The INFO command reports the compile time now (if available).
@@ -1935,12 +1951,13 @@ ngIRCd 14 (2009-04-20)
   - Fix handling of channels containing dots.
     (closes bug #93, reported by Gonosz Csiga)
 
-ngIRCd 13 (2008-12-25)
+## ngIRCd 13 (2008-12-25)
 
   - Updated documentation, especially doc/Services.txt and doc/SSL.txt.
   - Make the test suite work on OpenSolaris.
 
-  ngIRCd 13~rc1 (2008-11-21):
+### ngIRCd 13~rc1 (2008-11-21)
+
   - New version number scheme :-)
   - Initial support for IRC services, using a RFC1459 style interface,
     tested with IRCServices (http://www.ircservices.za.net/) version 5.1.13.
@@ -1966,7 +1983,7 @@ ngIRCd 13 (2008-12-25)
   - New configuration option "NoIdent" to disable IDENT lookups even if the
     daemon is compiled with IDENT support.
 
-ngIRCd 0.12.1 (2008-07-09)
+## ngIRCd 0.12.1 (2008-07-09)
 
   - Allow mixed line terminations (CR+LF/CR/LF) in non-RFC-compliant mode
   - Don't allow stray \r or \n in command parameters
@@ -1980,29 +1997,31 @@ ngIRCd 0.12.1 (2008-07-09)
     Note: ListenIPv4 and ListenIPv6 options are still recognized,
     but ngircd will print a warning if they are used in the config file.
 
-ngIRCd 0.12.0 (2008-05-13)
+## ngIRCd 0.12.0 (2008-05-13)
 
   - Fix Bug: 85: "WHO #SecretChannel" that user is not a member of now returns
     proper RPL_ENDOFWHO_MSG instead of nothing. (Ali Shemiran)
   - Fix compile on FreeBSD 5.4 and AIX.
   - If bind() fails, also print IP address and not just the port number.
 
-  ngIRCd 0.12.0-pre2 (2008-04-29)
+### ngIRCd 0.12.0-pre2 (2008-04-29)
+
   - IPv6: Add config options to disable ipv4/ipv6 support.
   - Don't include doc/CVS.txt in distribution archive, use doc/GIT.txt now!
   - Documentation: get rid of some more references to CVS, switch to GIT.
-  - Get rid of cvs-version.* and CVSDATE definition.
+  - Get rid of cvs-version.\* and CVSDATE definition.
   - Report ERR_NOTONCHANNEL when trying to part a channel one is not member of.
   - Testsuite: remove erroneous ConfUID setting in config file.
 
-  ngIRCd 0.12.0-pre1 (2008-04-20)
+### ngIRCd 0.12.0-pre1 (2008-04-20)
+
   - Include Mac OS X Xcode project in distribution archives.
   - Do not exit on SIGHUP or /REHASH if the config file cannot opened.
   - Add IPv6 support.
   - Install a LaunchDaemon script to start/stop ngIRCd on Mac OS X.
   - Implemented IRC commands INFO, SUMMON (dummy), and USERS (dummy) and
     enhanced test suite to check these commands. (Dana Dahlstrom)
-  - RPL_WHOREPLY messages generated by IRC_WHO didn't include flags (*,@,+).
+  - RPL_WHOREPLY messages generated by IRC_WHO didn't include flags (\*,@,+).
     (Dana Dahlstrom)
   - IRC_WHO now supports search patterns and will test this against user
     nickname/server name/host name, etc. as required by RFC 2812, Section 3.6.1.
@@ -2013,7 +2032,7 @@ ngIRCd 0.12.0 (2008-05-13)
     member of. (Dana Dahlstrom)
   - Allow NOTICEs to be sent to a channel. (Fabian Schlager)
 
-ngIRCd 0.11.1 (2008-02-26)
+## ngIRCd 0.11.1 (2008-02-26)
 
   - Fix sending of JOIN commands between servers when remote server appended
     mode flags. (Rolf Eike Beer) [from HEAD]
@@ -2021,13 +2040,15 @@ ngIRCd 0.11.1 (2008-02-26)
   - Under some circumstances ngIRCd issued channel MODE message with a
     trailing space. (Dana Dahlstrom) [from HEAD]
 
-ngIRCd 0.11.0 (2008-01-15)
+## ngIRCd 0.11.0 (2008-01-15)
 
-  ngIRCd 0.11.0-pre2 (2008-01-07)
+### ngIRCd 0.11.0-pre2 (2008-01-07)
+
   - SECURITY: IRC_PART could reference invalid memory, causing
     ngircd to crash [from HEAD]. (CVE-2008-0285)
 
-  ngIRCd 0.11.0-pre1 (2008-01-02)
+### ngIRCd 0.11.0-pre1 (2008-01-02)
+
   - Use dotted-decimal IP address if host name is >= 64.
   - Add support for /STAT u (server uptime) command.
   - New [Server] configuration Option "Bind" allows to specify
@@ -2056,23 +2077,25 @@ ngIRCd 0.11.0 (2008-01-15)
   - Added support for the WALLOPS command. Usage is restricted to IRC
     operators.
 
-ngIRCd 0.10.4 (2008-01-07)
+## ngIRCd 0.10.4 (2008-01-07)
 
   - SECURITY: IRC_PART could reference invalid memory, causing
     ngircd to crash [from HEAD]. (CVE-2008-0285)
 
-ngIRCd 0.10.3 (2007-08-01)
+## ngIRCd 0.10.3 (2007-08-01)
 
   - SECURITY: Fixed a severe bug in handling JOIN commands, which could
     cause the server to crash. Thanks to Sebastian Vesper, <net@veoson.net>.
     (CVE-2007-6062)
 
-ngIRCd 0.10.2 (2007-06-08)
+## ngIRCd 0.10.2 (2007-06-08)
 
-  ngIRCd 0.10.2-pre2 (2007-05-19)
+### ngIRCd 0.10.2-pre2 (2007-05-19)
+
   - Server links are allowed to use larger write buffers now (up to 50 KB).
 
-  ngIRCd 0.10.2-pre1 (2007-05-05)
+### ngIRCd 0.10.2-pre1 (2007-05-05)
+
   - Fix compressed server links (broken since 0.10.0).
   - Predefined Channel configuration now allows specification of channel key
     (mode k) and maximum user count (mode l).
@@ -2083,7 +2106,7 @@ ngIRCd 0.10.2 (2007-06-08)
   - Added support for IO APIs "poll()" and "/dev/poll".
   - Reorganized internal handling of invite and ban lists.
 
-ngIRCd 0.10.1 (2006-12-17)
+## ngIRCd 0.10.1 (2006-12-17)
 
   - Fixed validation of server names containing digits.
   - Update the "info text" of the local server after re-reading configuration.
@@ -2095,15 +2118,17 @@ ngIRCd 0.10.1 (2006-12-17)
   - Code cleanups: use "LogDebug(...)" instead of "Log(LOG_DEBUG, ...)", use
     "strcspn()", unsigned vs. signed, use "const", fix whitespaces, ...
 
-ngIRCd 0.10.0 (2006-10-01)
+## ngIRCd 0.10.0 (2006-10-01)
 
   - Fixed file handle leak when daemon is not able to send MOTD to a client.
 
-  ngIRCd 0.10.0-pre2 (2006-09-09)
+### ngIRCd 0.10.0-pre2 (2006-09-09)
+
   - Fixed build problems with GCC option -fstack-protector.
   - Minor documentation updates.
 
-  ngIRCd 0.10.0-pre1 (2006-08-02)
+### ngIRCd 0.10.0-pre1 (2006-08-02)
+
   - Validate "ServerName" (see RFC 2812, section 2.3.1).
   - Enhanced DIE to accept a single parameter ("comment text") which is sent
     to all locally connected clients before the server goes down.
@@ -2127,7 +2152,7 @@ ngIRCd 0.10.0 (2006-10-01)
   - Added new IO layer which (optionally) supports epoll() and kqueue() in
     addition to the select() interface.
 
-ngIRCd 0.9.2 (2005-10-15)
+## ngIRCd 0.9.2 (2005-10-15)
 
   - Fixed a bug that could cause the daemon to crash when outgoing server
     connections can't be established.
@@ -2136,7 +2161,7 @@ ngIRCd 0.9.2 (2005-10-15)
   - Fixed server NOTICEs to users with "s" mode ("server messages").
   - Fixed a format string bug in "connection statistics" messages to clients.
 
-ngIRCd 0.9.1 (2005-08-03)
+## ngIRCd 0.9.1 (2005-08-03)
 
   - The KILL command killed much more than desired (including server links!)
     when the target user is connected to a remote server. Bug introduced in
@@ -2144,9 +2169,10 @@ ngIRCd 0.9.1 (2005-08-03)
   - Changed some constants to be "signed" (instead of unsigned) to solve
     problems with old (pre-ANSI) compilers.
 
-ngIRCd 0.9.0 (2005-07-24)
+## ngIRCd 0.9.0 (2005-07-24)
 
-  ngIRCd 0.9.0-pre1 (2005-07-09)
+### ngIRCd 0.9.0-pre1 (2005-07-09)
+
   - Fixed maximum length of user names, now allow up to 9 characters.
   - Cut off oversized IRC messages that should be sent to the network instead
     of shutting down the (wrong) connection.
@@ -2195,14 +2221,14 @@ ngIRCd 0.9.0 (2005-07-24)
     should enable the system to write proper core files when not running with
     root privileges ...
 
-ngIRCd 0.8.3 (2005-02-03)
+## ngIRCd 0.8.3 (2005-02-03)
 
   - Fixed a bug that could case a root exploit when the daemon is compiled
     to do IDENT lookups and is logging to syslog. Bug discovered by CoKi,
     <coki@nosystem.com.ar>, thanks a lot!
     (CVE-2005-0226; http://www.nosystem.com.ar/advisories/advisory-11.txt)
 
-ngIRCd 0.8.2 (2005-01-26)
+## ngIRCd 0.8.2 (2005-01-26)
 
   - Added doc/SSL.txt to distribution.
   - Fixed a buffer overflow that could cause the daemon to crash. Bug found
@@ -2216,7 +2242,7 @@ ngIRCd 0.8.2 (2005-01-26)
     It has only been used when the system didn't implement strlcpy by itself,
     not on "modern" systems. Florian Westphal, <westphal@foo.fh-furtwangen.de>.
 
-ngIRCd 0.8.1 (2004-12-25)
+## ngIRCd 0.8.1 (2004-12-25)
 
   - Autoconf: Updated config.guess and config.sub
   - Added some more debug code ...
@@ -2226,17 +2252,19 @@ ngIRCd 0.8.1 (2004-12-25)
     reading this file.
   - Enhanced the "test suite": please have a look at src/testsuite/README!
 
-ngIRCd 0.8.0 (2004-06-26)
+## ngIRCd 0.8.0 (2004-06-26)
 
   - Fixed wrong buffer size calculation for results of the resolver.
 
-  ngircd 0.8.0-pre2 (2004-05-16)
+### ngircd 0.8.0-pre2 (2004-05-16)
+
   - Enhanced logging to console when running in "no-detached mode": added
     PID and log messages of resolver sub-processes.
   - Fixed host name lookups when using IDENT user lookups.
   - "make clean" and "make maintainer-clean" remove more files now.
 
-  ngIRCd 0.8.0-pre1 (2004-05-07)
+### ngIRCd 0.8.0-pre1 (2004-05-07)
+
   - Two new configuration options: "ChrootDir" and "MotdPhrase", thanks to
     Benjamin Pineau <ben@zouh.org>. Now you can force the daemon to change
     its root and working directory to something "safe". MotdPhrase is used
@@ -2263,23 +2291,23 @@ ngIRCd 0.8.0 (2004-06-26)
     have to enable this function with the ./configure switch "--with-ident".
     The default is not to do IDENT lookups.
 
-ngIRCd 0.7.7 (2004-02-05)
+## ngIRCd 0.7.7 (2004-02-05)
 
   - The info text ("real name") of users is set to "-" if none has been
-    specified using the USER command (e. g. "USER user * * :"). Reason:
+    specified using the USER command (e. g. `USER user * * :`). Reason:
     the original ircd doesn't like empty ones and would KILL such users.
   - Fixed (optional) TCP Wrapper test which was broken and could result in
     false results. Thanks to Fuminori Tanizaki <tany@mcnet.ad.jp>!
   - Removed "USE_" prefixes of configuration #defines.
 
-ngIRCd 0.7.6 (2003-12-05)
+## ngIRCd 0.7.6 (2003-12-05)
 
   - Fixed abort() ("server crash") when INVITE'ing users to nonexistent
     channels. Bug found by <hiddenx@wp.pl>.
   - Extended version numbering of CVS versions (added date).
   - Enhanced/fixed doc/Protocol.txt;
 
-ngIRCd 0.7.5 (2003-11-07)
+## ngIRCd 0.7.5 (2003-11-07)
 
   - Fixed ban behavior: users which are banned from a channel can't no
     longer send PRIVMSG's to this channel (fixes Bug #47).
@@ -2298,22 +2326,23 @@ ngIRCd 0.7.5 (2003-11-07)
   - Enhanced test-suite and made it work on GNU/Hurd.
   - Fixed minor typo in debug output :-)
 
-ngIRCd 0.7.1 (2003-07-18)
+## ngIRCd 0.7.1 (2003-07-18)
 
   - Included files to build Debian packages (located in "debian/").
   - Updated config.guess and config.sub to newer upstream versions.
   - NJOIN propagates user channel modes correctly again ... Upsa.
-  - Made Makefile more compatible with "make -j<n>".
+  - Made Makefile more compatible with `make -j<n>`.
   - Added support for GNU/Hurd.
   - Fixed a compiler warning related to an unnecessary assert().
   - Enhanced VERSION command when using debug versions.
 
-ngIRCd 0.7.0 (2003-05-01)
+## ngIRCd 0.7.0 (2003-05-01)
 
   - "ServerName" is checked better now: a dot (".") is required.
   - The KILL command verifies and logs more parameters.
 
-  ngIRCd 0.7.0-pre2 (2003-04-27)
+### ngIRCd 0.7.0-pre2 (2003-04-27)
+
   - CVS build system fixes (made autogen.sh more portable).
   - Fixed compilation and test-suite on Solaris (tested with 2.6).
   - New documentation file "doc/Platforms.txt" describing the status of
@@ -2324,7 +2353,8 @@ ngIRCd 0.7.0 (2003-05-01)
     socket failures occurred.
   - Fixed --configtest: There is no variable "ServerPwd", it's "Password".
 
-  ngIRCd 0.7.0-pre1 (2003-04-22)
+### ngIRCd 0.7.0-pre1 (2003-04-22)
+
   - New signal handler (more secure, actions are executed outside).
   - GCC: the compiler is now called with more warning options enabled.
   - Replaced a lot of str[n]cpy(), str[n]cat() and sprintf() calls with the
@@ -2339,10 +2369,10 @@ ngIRCd 0.7.0 (2003-05-01)
   - Compression code from "conn.[ch]" is now found in new "conn-zip.[ch]"
   - Moved some connection functions from "conn.[ch]" to "conn-func.[ch]".
   - New command CONNECT to enable and add server links. The syntax is not
-    RFC-compatible: use "CONNECT <name> <port>" to enable and connect an
-    configured server and "CONNECT <name> <port> <host> <mypwd> <peerpwd>"
+    RFC-compatible: use `CONNECT <name> <port>` to enable and connect an
+    configured server and `CONNECT <name> <port> <host> <mypwd> <peerpwd>`
     to add a new server (ngIRCd tries to connect new servers only once!).
-  - Added DISCONNECT command ("DISCONNECT <name>") to disable servers.
+  - Added DISCONNECT command (`DISCONNECT <name>`) to disable servers.
   - Restructured the documentation: Now the main language is English. The
     German documentation has been removed (until there is a maintainer).
   - Enhanced killing of users caused by a nickname collision.
@@ -2366,7 +2396,7 @@ ngIRCd 0.7.0 (2003-05-01)
   - Documentation is now installed in $(datadir)/doc/ngircd.
   - Enhanced handling of NJOIN in case of nick collisions.
 
-ngIRCd 0.6.1 (2003-01-21)
+## ngIRCd 0.6.1 (2003-01-21)
 
   - Fixed KILL: you can't crash the server by killing yourself any more,
     ngIRCd no longer sends a QUIT to other servers after the KILL, and you
@@ -2384,18 +2414,19 @@ ngIRCd 0.6.1 (2003-01-21)
   - The server didn't validate weather a target user is a valid channel
     member when changing his channel user modes which could crash ngIRCd.
 
-
 Older changes (sorry, only available in German language):
 
-ngIRCd 0.6.0, 24.12.2002
+## ngIRCd 0.6.0, 24.12.2002
 
-  ngIRCd 0.6.0-pre2, 23.12.2002
+### ngIRCd 0.6.0-pre2, 23.12.2002
+
   - neuer Numeric 005 ("Features") beim Connect.
   - LUSERS erweitert: nun wird die maximale Anzahl der lokalen und globalen
     Clients, die dem Server bzw. im Netzwerk seit dem letzten (Re-)Start
     dem Server gleichzeitig bekannt waren, angezeigt.
 
-  ngIRCd 0.6.0-pre1, 18.12.2002
+### ngIRCd 0.6.0-pre1, 18.12.2002
+
   - beim Schliessen einer Verbindung zeigt der Server nun vor dem ERROR
     noch eine Statistik ueber die empfangene und gesendete Datenmenge an.
   - der Server wartet bei einer eingehenden Verbindung nun laenger auf den
@@ -2444,7 +2475,7 @@ ngIRCd 0.6.0, 24.12.2002
   - neuer, deutlich flexiblerer Parser fuer den MODE Befehl.
   - neue Channel-Modes l (User-Limit) und k (Channel-Key) implementiert.
 
-ngIRCd 0.5.4, 24.11.2002
+## ngIRCd 0.5.4, 24.11.2002
 
   - Fehler-Handling von connect() gefixed: der Server kann sich nun auch
     unter A/UX wieder zu anderen verbinden.
@@ -2459,7 +2490,7 @@ ngIRCd 0.5.4, 24.11.2002
     die "Zeit-Aufloesung" des Servers sind zudem nun 2 Sekunden (TIME_RES).
     Insgesamt sollte die Reaktionszeit des Server nun besser sein.
 
-ngIRCd 0.5.3, 08.11.2002
+## ngIRCd 0.5.3, 08.11.2002
 
   - NOTICE liefert nun wirklich nie mehr einen Fehler, auch dann nicht,
     wenn der sendende Client noch gar nicht registriert ist.
@@ -2473,38 +2504,40 @@ ngIRCd 0.5.3, 08.11.2002
   - Segfault unter hoher Netzaktivitaet behoben: in Conn_Close() wird die
     Connection-Struktur nun frueher als "ungueltig" markiert.
 
-ngIRCd 0.5.2, 04.10.2002
+## ngIRCd 0.5.2, 04.10.2002
 
   - Buffer Overflow in Read_Resolver_Result() behoben.
   - Format-String-Bugs, die zum Abbruch des Servers fuehrten, behoben.
   - Maximale Laenge eines IRC-Prefix wurde falsch berechnet.
 
-ngIRCd 0.5.1, 03.10.2002
+## ngIRCd 0.5.1, 03.10.2002
 
   - in RPL_YOURHOST_MSG wurde ein fehlerhafter Versionsstring geliefert.
   - Test-Suite: start-server.sh, stop-server.sh und stress-server.sh koennen
     nun "manuell" von der Kommandozeile gestartet werden, stress-server.sh
     startet per Default nur noch 5 Sessions, eine andere Zahl kann auf der
-    Kommandozeile uebergeben werden (Syntax: "stress-server.sh <count>").
+    Kommandozeile uebergeben werden (Syntax: `stress-server.sh <count>`).
   - In bestimmten Faellen hat der Server versucht auf einen bereits wieder
     geschlossenen Socket Daten zu schreiben; das fuehrte zu einem Abbruch des
     Servers durch ein assert(). Nun wird geprueft, ob der Socket noch ok ist.
   - im "contrib"-Verzeichnis befindet sich nun eine RPM-Spec-Datei, aus den
-    .tar.gz's koennen nun mit "rpm -ta <archiv>" RPM's erzeugt werden. Danke
+    .tar.gz's koennen nun mit `rpm -ta <archiv>` RPM's erzeugt werden. Danke
     an Sean Reifschneider <jafo@tummy.com>!
   - Syntax von RPL_MYINFO_MSG korrigiert: liefert nun vier Parameter.
 
-ngIRCd 0.5.0, 20.09.2002
+## ngIRCd 0.5.0, 20.09.2002
 
   - Dokumentation aktualisiert.
   - Fehler bei Validierung von "AdminInfo2" behoben.
   - Test der Flags fuer "ps" in der Testsuite verbessert, ist nun zu mehr
     Plattformen kompatibler.
 
-  ngIRCd 0.5.0-pre2, 17.09.2002
+### ngIRCd 0.5.0-pre2, 17.09.2002
+
   - Fix in IRC_WriteStrServersPrefix() war "badly broken" -- behoben.
 
-  ngIRCd 0.5.0-pre1, 16.09.2002
+### ngIRCd 0.5.0-pre1, 16.09.2002
+
   - Manual-Pages ngircd.8 und ngircd.conf.5 begonnen.
   - Wird der Netzwerk-Sniffer aktiviert (--sniffer), so schaltet der
     ngIRCd nun automatisch in den Debug-Modus.
@@ -2559,20 +2592,20 @@ ngIRCd 0.5.0, 20.09.2002
     im [Global]-Abschnitt mit den Variablen "AdminInfo1", "AdminInfo2" und
     "AdminEMail" konfiguriert.
 
-ngIRCd 0.4.3, 11.06.2002
+## ngIRCd 0.4.3, 11.06.2002
 
   - Bei PRIVMSG und NOTICE hat der ngIRCd nicht ueberpruft, ob das Ziel
     ueberhaupt ein User ist. War es keiner, so fuehrte dies zu einem
     Abbruch des Servers [es wurde assert() aufgerufen].
 
-ngIRCd 0.4.2, 29.04.2002
+## ngIRCd 0.4.2, 29.04.2002
 
   - LUSERS verzaehlt sich bei eigenen Server-Links nicht mehr.
   - QUIT wird nun auch von noch nicht registrierten Clients akzeptiert.
   - IRC-Funktion LIST implementiert; bisher werden allerdings noch keine
-    Wildcards (bis auf "*") unterstuetzt.
+    Wildcards (bis auf `*`) unterstuetzt.
 
-ngIRCd 0.4.1, 08.04.2002
+## ngIRCd 0.4.1, 08.04.2002
 
   - Bei Server-Links wird nicht mehr an Hand der Anzahl der Parameter
     eines empfangenen SERVER-Befehls, sondern "intern" erkannt, ob es
@@ -2583,12 +2616,12 @@ ngIRCd 0.4.1, 08.04.2002
   - Bei einem NICK-Befehl eines lokalen Client konnte der Server ab-
     stuerzen, da ein Format-String einer Log-Meldung fehlerhaft war.
 
-ngIRCd 0.4.0, 01.04.2002
+## ngIRCd 0.4.0, 01.04.2002
 
   - IRC-Befehle nochmal auf weitere Source-Dateien aufgespalten.
   - WHO implementiert (bisher ohne komplette Unterstuetzung von Masks).
   - Der AWAY-Mode wurde nicht ueber mehrere Server-Links weitergegeben.
-  - stderr wird nun in eine Datei umgelenkt (/tmp/ngircd-<PID>.err).
+  - stderr wird nun in eine Datei umgelenkt (`/tmp/ngircd-<PID>.err`).
     Laeuft der Server nicht im Debug-Modus, so wird diese bei Programm-
     ende geloescht. Sollte der Server abstuerzen, finden sich hier evtl.
     zusaetzliche Informationen.
@@ -2618,7 +2651,7 @@ ngIRCd 0.4.0, 01.04.2002
     zu einer anderen User-ID und Group-ID wechseln.
   - URL der Homepage wird u.a. bei "--version" mit angezeigt.
 
-ngIRCd 0.3.0, 02.03.2002
+## ngIRCd 0.3.0, 02.03.2002
 
   - bekommt der Server ein HUP-Signal, so startet er neu -- genau so, wie
     er auf den IRC-Befehl RESTART reagiert.
@@ -2654,7 +2687,7 @@ ngIRCd 0.3.0, 02.03.2002
   - Wert der Konfigurations-Variable "ConnectRetry" wird besser beachtet.
   - Channel- und Nicknames werden nun ordentlich validiert.
 
-ngIRCd 0.2.1, 17.02.2002
+## ngIRCd 0.2.1, 17.02.2002
 
   - NICK korrigiert: es werden nun auch alle "betroffenen" User informiert.
   - configure-Script erweitert, u.a. bessere Anpassung an BeOS: dort wird
@@ -2662,7 +2695,7 @@ ngIRCd 0.2.1, 17.02.2002
   - Fehlerhafte bzw. noch nicht verstandene Modes werden nun ausfuehrlicher
     an den Client geliefert.
 
-ngIRCd 0.2.0, 15.02.2002
+## ngIRCd 0.2.0, 15.02.2002
 
   - Nicknames und Channel-Namen werden etwas besser auf Gueltigkeit ueber-
     prueft; ist aber nach wie vor noch nicht ausreichend.
@@ -2676,7 +2709,7 @@ ngIRCd 0.2.0, 15.02.2002
     kuendigt, es wurden nur die internen Strukturen angepasst.
   - Nach dem Connect eines Users werden LUSERS-Informationen angezeigt.
 
-ngIRCd 0.1.0, 29.01.2002
+## ngIRCd 0.1.0, 29.01.2002
 
   - User-Modes bei User-Registrierungen von andere Servern (NICK-Befehl)
     wurden falsch uebernommen. Zudem wurden die Modes falsch gekuerzt.
@@ -2700,7 +2733,7 @@ ngIRCd 0.1.0, 29.01.2002
   - Clients werden nun korrekt sowohl nur ueber den Nickname als auch die
     komplette "Host Mask" erkannt.
 
-ngIRCd 0.0.3, 16.01.2002
+## ngIRCd 0.0.3, 16.01.2002
 
   - Server-Links vollstaendig implementiert: der ngIRCd kann nun auch
     "Sub-Server" haben, also sowohl als Leaf-Node als auch Hub in einem
@@ -2718,7 +2751,7 @@ ngIRCd 0.0.3, 16.01.2002
   - neue Befehle: LUSERS, LINKS
   - Client-Modes von Remote-Servern wurden nicht korrekt uerbernommen.
 
-ngIRCd 0.0.2, 06.01.2002
+## ngIRCd 0.0.2, 06.01.2002
 
   - Struktur der Konfigurationsdatei geaendert: sie ist nun "Samba like",
     d.h. sie besteht aus Abschnitten (siehe "doc/sample-ngircd.conf").
@@ -2740,6 +2773,6 @@ ngIRCd 0.0.2, 06.01.2002
   - lokalen Usernamen wird nun ein "~" vorangestellt, da bisher noch keine
     Ident-Anfragen gemacht werden.
 
-ngIRCd 0.0.1, 31.12.2001
+## ngIRCd 0.0.1, 31.12.2001
 
   - erste oeffentliche Version von ngIRCd als "public preview" :-)

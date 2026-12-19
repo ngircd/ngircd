@@ -60,7 +60,7 @@ execute_after_dh_auto_install:
 
 #	Make lintian happy :-)
 	rm $(CURDIR)/debian/ngircd/usr/share/doc/ngircd/COPYING
-	mv $(CURDIR)/debian/ngircd/usr/share/doc/ngircd/ChangeLog \
+	mv $(CURDIR)/debian/ngircd/usr/share/doc/ngircd/ChangeLog.md \
 	    $(CURDIR)/debian/ngircd/usr/share/doc/ngircd/changelog
 
 override_dh_fixperms:

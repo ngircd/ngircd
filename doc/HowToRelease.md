@@ -41,8 +41,8 @@ release is tagged in the GIT tree and that the configure script is up-to-date
 
 3. Update the files describing the new release, including its date:
 
-   - `ChangeLog`
-   - `NEWS`
+   - `ChangeLog.md`
+   - `NEWS.md`
 
 4. Update the version numbers and dates in the following files:
 

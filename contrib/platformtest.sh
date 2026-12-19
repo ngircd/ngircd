@@ -61,9 +61,9 @@ for cmd in telnet expect; do
 done
 
 echo "$NAME: Checking ngIRCd base source directory ..."
-grep "ngIRCd" "$SRC_D/ChangeLog" >/dev/null 2>&1
+grep "ngIRCd" "$SRC_D/ChangeLog.md" >/dev/null 2>&1
 if [ $? -ne 0 ]; then
-	grep "ngIRCd" "$SRC_D/../ChangeLog" >/dev/null 2>&1
+	grep "ngIRCd" "$SRC_D/../ChangeLog.md" >/dev/null 2>&1
 	if [ $? -ne 0 ]; then
 		echo "$NAME: ngIRCd base source directory not found!?"
 		exit 1

@@ -117,9 +117,9 @@ the helper libraries `src/portab` (portability), `src/tool` (strings), and
   (`messages.h`), and `doc/Modes.md`.
 - Document new options in `doc/sample-ngircd.conf.tmpl` and
   `man/ngircd.conf.5.tmpl`, and new commands in `doc/Commands.txt`.
-- Add a `ChangeLog` entry for changes worth mentioning (fixes, features,
+- Add a `ChangeLog.md` entry for changes worth mentioning (fixes, features,
   changed behavior) in the same commit, at the top of the upcoming release;
-  `NEWS` lists only notable user-facing features and changes, not plain
+  `NEWS.md` lists only notable user-facing features and changes, not plain
   bug fixes. Credit reporters and reference issues on lines of their own at
   the end, e.g. "Thanks <name> for reporting this!" and "Closes #<N>.".
   `AUTHORS.md` is checked at release time (`doc/HowToRelease.md`).

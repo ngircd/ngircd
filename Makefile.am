@@ -15,7 +15,9 @@ EXTRA_DIST = \
 	AGENTS.md \
 	AUTHORS.md \
 	CONTRIBUTING.md \
+	ChangeLog.md \
 	INSTALL.md \
+	NEWS.md \
 	README.md \
 	autogen.sh \
 	configure.ng \

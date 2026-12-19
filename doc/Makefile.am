@@ -39,7 +39,7 @@ doc_templates = sample-ngircd.conf.tmpl
 
 generated_docs = sample-ngircd.conf
 
-toplevel_docs = ../AUTHORS.md ../CONTRIBUTING.md ../COPYING ../ChangeLog ../INSTALL.md ../NEWS ../README.md
+toplevel_docs = ../AUTHORS.md ../CONTRIBUTING.md ../COPYING ../ChangeLog.md ../INSTALL.md ../NEWS.md ../README.md
 
 SUBDIRS = src
 

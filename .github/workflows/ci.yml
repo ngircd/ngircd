@@ -6,8 +6,6 @@ on:
       - master
     paths-ignore:
       - 'COPYING'
-      - 'ChangeLog'
-      - 'NEWS'
       - 'contrib/**'
       - 'doc/**'
       - 'man/**'
@@ -18,8 +16,6 @@ on:
       - master
     paths-ignore:
       - 'COPYING'
-      - 'ChangeLog'
-      - 'NEWS'
       - 'contrib/**'
       - 'doc/**'
       - 'man/**'

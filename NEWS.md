@@ -2,6 +2,9 @@
 
 ## ngIRCd 30
 
+  - Add the option `MaxWriteBuffer` to the `[Limits]` section, which limits
+    the data queued for sending to a client (default: 32 KiB): raise it for
+    a long MOTD, see ngircd.conf(5).
   - Add the option `Privileges` to `[Operator]` blocks, which limits the
     commands an IRC Operator may use, see ngircd.conf(5).
   - Add the option `AcceptGLines` to `[Server]` blocks, which accepts the

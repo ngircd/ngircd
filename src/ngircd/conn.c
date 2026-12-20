@@ -989,7 +989,7 @@ static bool
 Conn_Write( CONN_ID Idx, char *Data, size_t Len )
 {
 	CLIENT *c;
-	size_t writebuf_limit = WRITEBUFFER_MAX_LEN;
+	size_t writebuf_limit = Conf_MaxWriteBuffer;
 	assert( Idx > NONE );
 	assert( Data != NULL );
 	assert( Len > 0 );

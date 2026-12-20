@@ -165,8 +165,11 @@
 /** Size that triggers write buffer flushing if more space is needed. */
 #define WRITEBUFFER_FLUSH_LEN 4096
 
-/** Maximum size of the write buffer of a connection in bytes. */
+/** Default maximum size of the write buffer of a client connection. */
 #define WRITEBUFFER_MAX_LEN 32768
+
+/** Minimum for the configurable maximum sizes of write buffers. */
+#define WRITEBUFFER_MIN_LEN 8192
 
 /** Maximum size of the write buffer of a server link connection in bytes. */
 #define WRITEBUFFER_SLINK_LEN 65536

@@ -53,9 +53,10 @@
 	# Text file with the "message of the day" (MOTD). This message will
 	# be shown to all users connecting to the server: Default: a built-in
 	# standard path (check "ngircd --configtest"). The MOTD is sent in
-	# one go and must fit into the 32 KiB write buffer of clients, so keep
-	# it below about 250 lines of 80 characters: otherwise clients may be
-	# disconnected when the server can't send it fast enough.
+	# one go and must fit into the write buffer of clients (32 KiB by
+	# default, about 250 lines of 80 characters): otherwise clients may be
+	# disconnected when the server can't send it fast enough. Raise
+	# <MaxWriteBuffer> in the [Limits] section for a longer MOTD.
 	;MotdFile = :ETCDIR:/ngircd.motd
 
 	# A simple Phrase (<127 chars) if you don't want to use a motd file.
@@ -133,6 +134,12 @@
 	# Maximum number of channels returned in response to a /list
 	# command (0: unlimited):
 	;MaxListSize = 100
+
+	# Maximum number of bytes queued for sending to a client: a client
+	# that doesn't read its data fast enough is disconnected when this
+	# limit is reached. Memory is only used when data is actually queued.
+	# Raise it for a long MOTD (see <MotdFile>), minimum is 8192.
+	;MaxWriteBuffer = 32768
 
 	# After <PingTimeout> seconds of inactivity the server will send a
 	# PING to the peer to test whether it is alive or not.

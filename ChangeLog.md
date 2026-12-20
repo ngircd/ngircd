@@ -2,6 +2,14 @@
 
 ## ngIRCd 30
 
+  - Add the option `MaxWriteBuffer` to the `[Limits]` section, which
+    configures how many bytes may be queued for sending to a client
+    before it is disconnected ("Write buffer space exhausted"). The
+    default is still 32 KiB, raise it for a long MOTD, which is sent in
+    one go and must fit into this buffer.
+    Thanks jj475s for reporting this, and tapioco71 for the idea in
+    [#322](https://github.com/ngircd/ngircd/pull/322)!
+    Closes [#328](https://github.com/ngircd/ngircd/issues/328).
   - Add the option `AcceptGLines` to `[Server]` blocks, which accepts the
     G-Lines from that server and all servers behind it even without
     `AllowRemoteOper`, which trusts all remote IRC Operators with all

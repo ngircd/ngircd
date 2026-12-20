@@ -472,6 +472,7 @@ Conf_Test( void )
 	printf("  MaxNickLength = %u\n", Conf_MaxNickLength - 1);
 	printf("  MaxPenaltyTime = %ld\n", (long)Conf_MaxPenaltyTime);
 	printf("  MaxListSize = %d\n", Conf_MaxListSize);
+	printf("  MaxWriteBuffer = %lu\n", (unsigned long)Conf_MaxWriteBuffer);
 	printf("  PingTimeout = %d\n", Conf_PingTimeout);
 	printf("  PongTimeout = %d\n", Conf_PongTimeout);
 	puts("");
@@ -862,6 +863,7 @@ Set_Defaults(bool InitServers)
 	Conf_MaxNickLength = CLIENT_NICK_LEN_DEFAULT;
 	Conf_MaxPenaltyTime = -1;
 	Conf_MaxListSize = 100;
+	Conf_MaxWriteBuffer = WRITEBUFFER_MAX_LEN;
 	Conf_PingTimeout = 120;
 	Conf_PongTimeout = 20;
 
@@ -1187,11 +1189,11 @@ Read_Config(bool TestOnly, bool IsStarting)
 	}
 	/* Warn when the MOTD doesn't fit into the write buffer of clients */
 	len = Calc_MotdWireLen();
-	if (len >= WRITEBUFFER_MAX_LEN)
+	if (len >= Conf_MaxWriteBuffer)
 		Config_Error(LOG_WARNING,
-			     "MOTD is too long (up to %lu bytes, limit is %lu), clients may be disconnected when receiving it!",
+			     "MOTD is too long (up to %lu bytes, \"MaxWriteBuffer\" is %lu), clients may be disconnected when receiving it!",
 			     (unsigned long)len,
-			     (unsigned long)WRITEBUFFER_MAX_LEN);
+			     (unsigned long)Conf_MaxWriteBuffer);
 
 	/* Try to read ngIRCd help text file. */
 	(void)Read_TextFile(Conf_HelpFile, "help text", &Conf_Helptext);
@@ -1404,6 +1406,36 @@ Handle_MaxNickLength(const char *File, int Line, const char *Arg)
 		return 2;
 	}
 	return new;
+}
+
+/**
+ * Handle setting of the maximum size of write buffers.
+ *
+ * @param File	Name of the configuration file.
+ * @param Line	Line number in configuration file.
+ * @param Var	Variable name.
+ * @param Arg	Input string.
+ * @param Old	Current value, which is kept when Arg is not a number.
+ * @returns	New configured maximum size in bytes.
+ */
+static size_t
+Handle_MaxWriteBuffer(const char *File, int Line, const char *Var,
+		      const char *Arg, size_t Old)
+{
+	long new;
+
+	new = atol(Arg);
+	if (!new && strcmp(Arg, "0")) {
+		Config_Error_NaN(File, Line, Var);
+		return Old;
+	}
+	if (new < WRITEBUFFER_MIN_LEN) {
+		Config_Error(LOG_WARNING,
+			     "%s, line %d: Value of \"%s\" too low, using %d!",
+			     File, Line, Var, WRITEBUFFER_MIN_LEN);
+		return WRITEBUFFER_MIN_LEN;
+	}
+	return (size_t)new;
 }
 
 /**
@@ -1668,6 +1700,11 @@ Handle_LIMITS(const char *File, int Line, char *Var, char *Arg)
 		Conf_MaxPenaltyTime = atol(Arg);
 		if (Conf_MaxPenaltyTime < -1)
 			Conf_MaxPenaltyTime = -1;	/* "unlimited" */
+		return;
+	}
+	if (strcasecmp(Var, "MaxWriteBuffer") == 0) {
+		Conf_MaxWriteBuffer = Handle_MaxWriteBuffer(File, Line, Var,
+					Arg, Conf_MaxWriteBuffer);
 		return;
 	}
 	if (strcasecmp(Var, "PingTimeout") == 0) {

@@ -264,6 +264,9 @@ GLOBAL int Conf_MaxListSize;
 /** Maximum seconds to add per "penalty". -1 = unlimited. */
 GLOBAL time_t Conf_MaxPenaltyTime;
 
+/** Maximum size of the write buffer of client connections in bytes */
+GLOBAL size_t Conf_MaxWriteBuffer;
+
 #ifndef STRICT_RFC
 
 /** Require "AUTH PING-PONG" on login */

@@ -141,6 +141,12 @@
 	# Raise it for a long MOTD (see <MotdFile>), minimum is 8192.
 	;MaxWriteBuffer = 32768
 
+	# Maximum number of bytes queued for sending to a server: the link is
+	# closed when this limit is reached, for example when the "burst" of
+	# all users and channels sent while linking doesn't fit. Compressed
+	# links are not limited. Minimum is 8192.
+	;MaxWriteBufferServer = 1048576
+
 	# After <PingTimeout> seconds of inactivity the server will send a
 	# PING to the peer to test whether it is alive or not.
 	;PingTimeout = 120

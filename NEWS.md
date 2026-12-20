@@ -2,6 +2,9 @@
 
 ## ngIRCd 30
 
+  - Add the option `MaxWriteBufferServer` to the `[Limits]` section, and raise
+    the limit of data queued for sending to a server from 64 KiB to 1 MiB, so
+    that linking servers of bigger networks doesn't fail, see ngircd.conf(5).
   - Add the option `MaxWriteBuffer` to the `[Limits]` section, which limits
     the data queued for sending to a client (default: 32 KiB): raise it for
     a long MOTD, see ngircd.conf(5).

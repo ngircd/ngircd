@@ -2,6 +2,13 @@
 
 ## ngIRCd 30
 
+  - Add the option `MaxWriteBufferServer` to the `[Limits]` section, which
+    configures how many bytes may be queued for sending to a server, and
+    raise the default from 64 KiB to 1 MiB: the "burst" of all servers,
+    users, and channels is sent in one go while linking, and links of
+    bigger networks failed ("Write buffer space exhausted"), as both
+    servers send their burst at the same time. Compressed links are not
+    affected, their write buffer isn't limited.
   - Add the option `MaxWriteBuffer` to the `[Limits]` section, which
     configures how many bytes may be queued for sending to a client
     before it is disconnected ("Write buffer space exhausted"). The

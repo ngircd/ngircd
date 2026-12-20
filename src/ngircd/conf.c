@@ -473,6 +473,8 @@ Conf_Test( void )
 	printf("  MaxPenaltyTime = %ld\n", (long)Conf_MaxPenaltyTime);
 	printf("  MaxListSize = %d\n", Conf_MaxListSize);
 	printf("  MaxWriteBuffer = %lu\n", (unsigned long)Conf_MaxWriteBuffer);
+	printf("  MaxWriteBufferServer = %lu\n",
+	       (unsigned long)Conf_MaxWriteBufferServer);
 	printf("  PingTimeout = %d\n", Conf_PingTimeout);
 	printf("  PongTimeout = %d\n", Conf_PongTimeout);
 	puts("");
@@ -864,6 +866,7 @@ Set_Defaults(bool InitServers)
 	Conf_MaxPenaltyTime = -1;
 	Conf_MaxListSize = 100;
 	Conf_MaxWriteBuffer = WRITEBUFFER_MAX_LEN;
+	Conf_MaxWriteBufferServer = WRITEBUFFER_SLINK_LEN;
 	Conf_PingTimeout = 120;
 	Conf_PongTimeout = 20;
 
@@ -1705,6 +1708,11 @@ Handle_LIMITS(const char *File, int Line, char *Var, char *Arg)
 	if (strcasecmp(Var, "MaxWriteBuffer") == 0) {
 		Conf_MaxWriteBuffer = Handle_MaxWriteBuffer(File, Line, Var,
 					Arg, Conf_MaxWriteBuffer);
+		return;
+	}
+	if (strcasecmp(Var, "MaxWriteBufferServer") == 0) {
+		Conf_MaxWriteBufferServer = Handle_MaxWriteBuffer(File, Line,
+					Var, Arg, Conf_MaxWriteBufferServer);
 		return;
 	}
 	if (strcasecmp(Var, "PingTimeout") == 0) {

@@ -267,6 +267,9 @@ GLOBAL time_t Conf_MaxPenaltyTime;
 /** Maximum size of the write buffer of client connections in bytes */
 GLOBAL size_t Conf_MaxWriteBuffer;
 
+/** Maximum size of the write buffer of server links in bytes */
+GLOBAL size_t Conf_MaxWriteBufferServer;
+
 #ifndef STRICT_RFC
 
 /** Require "AUTH PING-PONG" on login */

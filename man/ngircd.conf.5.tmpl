@@ -226,6 +226,14 @@ a buffer doesn't shrink until the connection is closed, so the memory used can
 grow up to this limit for every client. Raise it for a long MOTD, see
 \fBMotdFile\fR. Minimum: 8192, default: 32768 (32 KiB).
 .TP
+\fBMaxWriteBufferServer\fR (number)
+Maximum number of bytes queued for sending to a directly linked server: the
+link is closed ("Write buffer space exhausted") when this limit is reached.
+When servers link, each one sends all its servers, users, channels, and lists
+(the "burst") in one go, so raise this for big networks if linking fails.
+Compressed links (used when both servers support zlib) are not limited.
+Minimum: 8192, default: 1048576 (1 MiB).
+.TP
 \fBPingTimeout\fR (number)
 After <PingTimeout> seconds of inactivity the server will send a PING to
 the peer to test whether it is alive or not. Default: 120.

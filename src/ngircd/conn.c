@@ -1014,7 +1014,7 @@ Conn_Write( CONN_ID Idx, char *Data, size_t Len )
 		/* Servers do get special write buffer limits, so they can
 		 * generate all the messages that are required while peering. */
 		if (Client_Type(c) == CLIENT_SERVER)
-			writebuf_limit = WRITEBUFFER_SLINK_LEN;
+			writebuf_limit = Conf_MaxWriteBufferServer;
 	} else
 		LogDebug("Write on socket without client (connection %d)!?", Idx);
 

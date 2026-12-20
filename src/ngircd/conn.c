@@ -1021,7 +1021,24 @@ Conn_Write( CONN_ID Idx, char *Data, size_t Len )
 #ifdef ZLIB
 	if ( Conn_OPTION_ISSET( &My_Connections[Idx], CONN_ZIP )) {
 		/* Compressed link:
-		 * Zip_Buffer() does all the dirty work for us: it flushes
+		 * Try to send already compressed data first, and don't let
+		 * it pile up in the write buffer: Zip_Flush() appends to it
+		 * without checking any limit. */
+		if (array_bytes(&My_Connections[Idx].wbuf) >=
+		    WRITEBUFFER_FLUSH_LEN) {
+			if (!Handle_Write(Idx))
+				return false;
+		}
+		if (array_bytes(&My_Connections[Idx].wbuf) >= writebuf_limit) {
+			Log(LOG_NOTICE,
+			    "Write buffer space exhausted (connection %d, limit is %lu bytes, %lu bytes compressed data pending)",
+			    Idx, (unsigned long)writebuf_limit,
+			    (unsigned long)array_bytes(&My_Connections[Idx].wbuf));
+			Conn_CloseLater(Idx, "Write buffer space exhausted");
+			return false;
+		}
+
+		/* Zip_Buffer() does all the dirty work for us: it flushes
 		 * the (pre-)compression buffers if required and handles
 		 * all error conditions. */
 		if (!Zip_Buffer(Idx, Data, Len))

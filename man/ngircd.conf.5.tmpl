@@ -231,7 +231,8 @@ Maximum number of bytes queued for sending to a directly linked server: the
 link is closed ("Write buffer space exhausted") when this limit is reached.
 When servers link, each one sends all its servers, users, channels, and lists
 (the "burst") in one go, so raise this for big networks if linking fails.
-Compressed links (used when both servers support zlib) are not limited.
+For compressed links (used when both servers support zlib), the limit applies
+to the compressed data.
 Minimum: 8192, default: 1048576 (1 MiB).
 .TP
 \fBPingTimeout\fR (number)

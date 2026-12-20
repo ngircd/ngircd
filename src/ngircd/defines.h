@@ -171,6 +171,9 @@
 /** Maximum size of the write buffer of a server link connection in bytes. */
 #define WRITEBUFFER_SLINK_LEN 65536
 
+/** Size of the buffers for compressing data on server links in bytes. */
+#define ZIPBUFFER_LEN 65536
+
 
 /* IRC/IRC+ protocol */
 

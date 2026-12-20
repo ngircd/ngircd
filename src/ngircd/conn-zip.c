@@ -98,7 +98,7 @@ Zip_Buffer( CONN_ID Idx, const char *Data, size_t Len )
 	assert( Len > 0 );
 
 	buflen = array_bytes(&My_Connections[Idx].zip.wbuf);
-	if (buflen + Len >= WRITEBUFFER_SLINK_LEN) {
+	if (buflen + Len >= ZIPBUFFER_LEN) {
 		/* compression buffer is full, flush */
 		if( ! Zip_Flush( Idx )) return false;
 	}
@@ -106,7 +106,7 @@ Zip_Buffer( CONN_ID Idx, const char *Data, size_t Len )
 	/* check again; if zip buf is still too large do not append data:
 	 * otherwise the zip wbuf would grow too large */
 	buflen = array_bytes(&My_Connections[Idx].zip.wbuf);
-	if (buflen + Len >= WRITEBUFFER_SLINK_LEN) {
+	if (buflen + Len >= ZIPBUFFER_LEN) {
 		Log(LOG_ALERT, "Zip Write buffer space exhausted: %lu bytes", buflen + Len);
 		Conn_CloseLater(Idx, "Zip Write buffer space exhausted");
 		return false;
@@ -127,7 +127,7 @@ GLOBAL bool
 Zip_Flush( CONN_ID Idx )
 {
 	int result;
-	unsigned char zipbuf[WRITEBUFFER_SLINK_LEN];
+	unsigned char zipbuf[ZIPBUFFER_LEN];
 	int zipbuf_used = 0;
 	z_stream *out;
 
@@ -163,9 +163,9 @@ Zip_Flush( CONN_ID Idx )
 		return false;
 	}
 
-	assert(out->avail_out <= WRITEBUFFER_SLINK_LEN);
+	assert(out->avail_out <= ZIPBUFFER_LEN);
 
-	zipbuf_used = WRITEBUFFER_SLINK_LEN - out->avail_out;
+	zipbuf_used = ZIPBUFFER_LEN - out->avail_out;
 #if DEBUG_ZIP
 	LogDebug("zipbuf_used: %d", zipbuf_used);
 #endif

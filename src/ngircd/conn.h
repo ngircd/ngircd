@@ -64,8 +64,8 @@ typedef int CONN_ID;
 #include <zlib.h>
 typedef struct _ZipData
 {
-	z_stream in;			/* "Handle" for input stream */
-	z_stream out;			/* "Handle" for output stream */
+	z_stream *in;			/* "Handle" for input stream */
+	z_stream *out;			/* "Handle" for output stream */
 	array rbuf;			/* Read buffer (compressed) */
 	array wbuf;			/* Write buffer (uncompressed) */
 	long bytes_in, bytes_out;	/* Counter for statistics (uncompressed!) */

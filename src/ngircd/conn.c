@@ -1212,8 +1212,7 @@ Conn_Close(CONN_ID Idx, const char *LogMsg, const char *FwdMsg, bool InformClien
 #ifdef ZLIB
 	/* Clean up zlib, if link was compressed */
 	if ( Conn_OPTION_ISSET( &My_Connections[Idx], CONN_ZIP )) {
-		inflateEnd( &My_Connections[Idx].zip.in );
-		deflateEnd( &My_Connections[Idx].zip.out );
+		Zip_CloseConn(Idx);
 		array_free(&My_Connections[Idx].zip.rbuf);
 		array_free(&My_Connections[Idx].zip.wbuf);
 	}

@@ -24,6 +24,7 @@
 #ifdef ZLIB
 
 #include <assert.h>
+#include <stdlib.h>
 #include <string.h>
 #include <zlib.h>
 
@@ -38,41 +39,76 @@
 GLOBAL bool
 Zip_InitConn( CONN_ID Idx )
 {
+	ZIPDATA *zip;
+
 	/* initialize zlib compression on this link */
 
 	assert( Idx > NONE );
 
-	My_Connections[Idx].zip.in.avail_in = 0;
-	My_Connections[Idx].zip.in.total_in = 0;
-	My_Connections[Idx].zip.in.total_out = 0;
-	My_Connections[Idx].zip.in.zalloc = NULL;
-	My_Connections[Idx].zip.in.zfree = NULL;
-	My_Connections[Idx].zip.in.data_type = Z_ASCII;
+	/* The zlib streams are allocated on their own and not stored in the
+	 * connection structure, because the latter is moved in memory when
+	 * the connection pool is enlarged, but zlib doesn't allow its
+	 * streams to be moved! */
+	zip = &My_Connections[Idx].zip;
+	zip->in = calloc(1, sizeof(z_stream));
+	zip->out = calloc(1, sizeof(z_stream));
+	if (!zip->in || !zip->out) {
+		Log(LOG_ALERT, "Can't allocate memory for compression on connection %d!", Idx);
+		Zip_CloseConn(Idx);
+		return false;
+	}
 
-	if (inflateInit( &My_Connections[Idx].zip.in ) != Z_OK) {
+	zip->in->data_type = Z_ASCII;
+	if (inflateInit(zip->in) != Z_OK) {
 		Log(LOG_ALERT, "Can't initialize compression on connection %d (zlib inflate)!", Idx);
+		Zip_CloseConn(Idx);
 		return false;
 	}
 
-	My_Connections[Idx].zip.out.total_in = 0;
-	My_Connections[Idx].zip.out.total_in = 0;
-	My_Connections[Idx].zip.out.zalloc = NULL;
-	My_Connections[Idx].zip.out.zfree = NULL;
-	My_Connections[Idx].zip.out.data_type = Z_ASCII;
-
-	if (deflateInit( &My_Connections[Idx].zip.out, Z_DEFAULT_COMPRESSION ) != Z_OK) {
+	zip->out->data_type = Z_ASCII;
+	if (deflateInit(zip->out, Z_DEFAULT_COMPRESSION) != Z_OK) {
 		Log(LOG_ALERT, "Can't initialize compression on connection %d (zlib deflate)!", Idx);
+		Zip_CloseConn(Idx);
 		return false;
 	}
 
-	My_Connections[Idx].zip.bytes_in = My_Connections[Idx].bytes_in;
-	My_Connections[Idx].zip.bytes_out = My_Connections[Idx].bytes_out;
+	zip->bytes_in = My_Connections[Idx].bytes_in;
+	zip->bytes_out = My_Connections[Idx].bytes_out;
 
 	Log(LOG_INFO, "Enabled link compression (zlib) on connection %d.", Idx);
 	Conn_OPTION_ADD( &My_Connections[Idx], CONN_ZIP );
 
 	return true;
 } /* Zip_InitConn */
+
+
+/**
+ * Free the zlib streams of a connection.
+ *
+ * It is safe to call this function for streams that are not (fully)
+ * initialized, zlib checks the stream state itself.
+ *
+ * @param Idx Connection handle.
+ */
+GLOBAL void
+Zip_CloseConn( CONN_ID Idx )
+{
+	ZIPDATA *zip;
+
+	assert( Idx > NONE );
+
+	zip = &My_Connections[Idx].zip;
+	if (zip->in) {
+		inflateEnd(zip->in);
+		free(zip->in);
+		zip->in = NULL;
+	}
+	if (zip->out) {
+		deflateEnd(zip->out);
+		free(zip->out);
+		zip->out = NULL;
+	}
+} /* Zip_CloseConn */
 
 
 /**
@@ -131,11 +167,15 @@ Zip_Flush( CONN_ID Idx )
 	int zipbuf_used = 0;
 	z_stream *out;
 
-	out = &My_Connections[Idx].zip.out;
+	/* Nothing to do? This is the case for uncompressed links, too,
+	 * which have no zlib stream at all. */
+	if (array_bytes(&My_Connections[Idx].zip.wbuf) == 0)
+		return true;
+
+	out = My_Connections[Idx].zip.out;
+	assert(out != NULL);
 
 	out->avail_in = (uInt)array_bytes(&My_Connections[Idx].zip.wbuf);
-	if (!out->avail_in)
-		return true;	/* nothing to do. */
 
 	out->next_in = array_start(&My_Connections[Idx].zip.wbuf);
 	assert(out->next_in != NULL);
@@ -209,7 +249,8 @@ Unzip_Buffer( CONN_ID Idx )
 	if (z_rdatalen == 0)
 		return true;
 
-	in = &My_Connections[Idx].zip.in;
+	in = My_Connections[Idx].zip.in;
+	assert(in != NULL);
 
 	in->next_in = array_start(&My_Connections[Idx].zip.rbuf);
 	assert(in->next_in != NULL);

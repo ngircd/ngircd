@@ -2,6 +2,11 @@
 
 ## ngIRCd 30
 
+  - Fix compressed server links, which failed with "Compression error"
+    as soon as the server accepted more connections than ever before:
+    the zlib streams were moved in memory when the pool of connections
+    was enlarged, which zlib doesn't allow since version 1.2.9, and
+    their memory was leaked when the link was closed.
   - Limit the write buffer of compressed server links, too: compressed data
     was queued without any limit, so the memory used grew with all the
     traffic of the network until the ping timeout when a peer stalled.

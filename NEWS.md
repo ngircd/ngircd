@@ -2,6 +2,9 @@
 
 ## ngIRCd 30
 
+  - Fix compressed server links, which failed with "Compression error" as
+    soon as a server accepted more connections than ever before, when running
+    with zlib 1.2.9 (2016) or newer.
   - Add the option `MaxWriteBufferServer` to the `[Limits]` section, and raise
     the limit of data queued for sending to a server from 64 KiB to 1 MiB, so
     that linking servers of bigger networks doesn't fail, see ngircd.conf(5).

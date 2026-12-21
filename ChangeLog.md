@@ -2,6 +2,11 @@
 
 ## ngIRCd 30
 
+  - Allocate the connection pool on demand in steps of 100 items, instead of
+    allocating it for `MaxConnections` connections on startup and enlarging
+    it for every new socket above the previous maximum: the main loop walks
+    through all items of the pool all the time, so a big pool cost CPU time
+    even when it was hardly used.
   - Fix compressed server links, which failed with "Compression error"
     as soon as the server accepted more connections than ever before:
     the zlib streams were moved in memory when the pool of connections

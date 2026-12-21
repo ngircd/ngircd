@@ -58,7 +58,7 @@
 /** Max. number of WHOWAS list items that can be stored. */
 #define MAX_WHOWAS 64
 
-/** Size of default connection pool. */
+/** Initial size of the connection pool, and size of the steps to enlarge it. */
 #define CONNECTION_POOL 100
 
 /** Size of buffer for PAM service name. */

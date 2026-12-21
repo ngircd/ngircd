@@ -314,14 +314,11 @@ cb_clientserver(int sock, short what)
 GLOBAL void
 Conn_Init( void )
 {
-	int size;
-
-	/* Initialize the "connection pool".
+	/* Initialize the "connection pool", which is enlarged on demand.
 	 * FIXME: My_Connetions/Pool_Size is needed by other parts of the
 	 * code; remove them! */
 	Pool_Size = 0;
-	size = Conf_MaxConnections > 0 ? Conf_MaxConnections : CONNECTION_POOL;
-	if (Socket2Index(size) <= NONE) {
+	if (Socket2Index(CONNECTION_POOL - 1) <= NONE) {
 		Log(LOG_EMERG, "Failed to initialize connection pool!");
 		exit(1);
 	}
@@ -1697,14 +1694,20 @@ Account_Connection(void)
 static CONN_ID
 Socket2Index( int Sock )
 {
+	int new_size;
+
 	assert(Sock > 0);
 	assert(Pool_Size >= 0);
 
 	if (Sock < Pool_Size)
 		return Sock;
 
-	/* Try to allocate more memory ... */
-	if (!array_alloc(&My_ConnArray, sizeof(CONNECTION), (size_t)Sock)) {
+	/* Enlarge the pool in steps of CONNECTION_POOL items, so that it is
+	 * neither reallocated for every new socket nor much bigger than
+	 * required: all items are walked through in the main loop! */
+	new_size = (Sock / CONNECTION_POOL + 1) * CONNECTION_POOL;
+	if (!array_alloc(&My_ConnArray, sizeof(CONNECTION),
+			 (size_t)new_size - 1)) {
 		Log(LOG_EMERG,
 		    "Can't allocate memory to enlarge connection pool!");
 		return NONE;
@@ -1716,7 +1719,7 @@ Socket2Index( int Sock )
 
 	/* Adjust pointer to new block, update size and initialize new items. */
 	My_Connections = array_start(&My_ConnArray);
-	while (Pool_Size <= Sock)
+	while (Pool_Size < new_size)
 		Init_Conn_Struct(Pool_Size++);
 
 	return Sock;

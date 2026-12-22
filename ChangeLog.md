@@ -2,6 +2,10 @@
 
 ## ngIRCd 30
 
+  - Log write and read errors caused by the peer closing or resetting the
+    connection (`EPIPE`, `ECONNRESET`) at "info" instead of "error" level:
+    they are no errors of the server and happen all the time, for example
+    when monitoring systems only check whether the port is open.
   - Log a hint instead of an alert ("Decompression error") when the peer
     of a compressed server link rejects the login, e.g. because of a bad
     password: the peer sends its `ERROR` uncompressed then, as it didn't

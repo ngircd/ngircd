@@ -1437,7 +1437,10 @@ Handle_Write( CONN_ID Idx )
 			return true;
 
 		if (!Conn_OPTION_ISSET(&My_Connections[Idx], CONN_ISCLOSING)) {
-			Log(LOG_ERR,
+			/* The peer closing or resetting the connection is
+			 * no error of this server, so log it as info only */
+			Log(errno == EPIPE || errno == ECONNRESET
+			    ? LOG_INFO : LOG_ERR,
 			    "Write error on connection %d (socket %d): %s!",
 			    Idx, My_Connections[Idx].sock, strerror(errno));
 			Conn_CloseLater(Idx, "Write error");
@@ -1786,7 +1789,10 @@ Read_Request(CONN_ID Idx)
 		if (errno == EAGAIN)
 			return;
 
-		Log(LOG_ERR, "Read error on connection %d (socket %d): %s!",
+		/* The peer resetting the connection is no error of this
+		 * server, so log it as info only */
+		Log(errno == ECONNRESET ? LOG_INFO : LOG_ERR,
+		    "Read error on connection %d (socket %d): %s!",
 		    Idx, My_Connections[Idx].sock, strerror(errno));
 		Conn_Close(Idx, "Read error", "Client closed connection",
 			   false);

@@ -288,12 +288,12 @@ Client_Destroy( CLIENT *Client, const char *LogMsg, const char *FwdMsg, bool Sen
 						    c->id, txt);
 				}
 
-				/* inform other servers */
-				if( ! NGIRCd_SignalQuit )
-				{
-					if( FwdMsg ) IRC_WriteStrServersPrefix( Client_NextHop( c ), c, "SQUIT %s :%s", c->id, FwdMsg );
-					else IRC_WriteStrServersPrefix( Client_NextHop( c ), c, "SQUIT %s :", c->id );
-				}
+				/* inform other servers: this server generates the
+				 * SQUIT, so use it as prefix, not the target */
+				if (!NGIRCd_SignalQuit)
+					IRC_WriteStrServersPrefix(Client_NextHop(c),
+						This_Server, "SQUIT %s :%s", c->id,
+						FwdMsg ? FwdMsg : "");
 			}
 			else
 			{

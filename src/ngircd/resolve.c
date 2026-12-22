@@ -230,13 +230,17 @@ ReverseLookup(const ng_ipaddr_t *IpAddr, char *resbuf, size_t reslen)
  * ip addresses found are stored in the "array *IpAddr" argument (type ng_ipaddr_t)
  * @param hostname The domain name to look up.
  * @param IpAddr pointer to empty and initialized array to store results
+ * @param af Address family to look up.
+ * @param NoNameLevel Log level to use when the name has no address, which
+ *        includes all errors that don't indicate a broken resolver.
  * @return true if lookup successful, false if domain name not found
  */
 static bool
 #ifdef HAVE_WORKING_GETADDRINFO
-ForwardLookup(const char *hostname, array *IpAddr, int af)
+ForwardLookup(const char *hostname, array *IpAddr, int af, int NoNameLevel)
 #else
-ForwardLookup(const char *hostname, array *IpAddr, UNUSED int af)
+ForwardLookup(const char *hostname, array *IpAddr, UNUSED int af,
+	      UNUSED int NoNameLevel)
 #endif
 {
 	ng_ipaddr_t addr;
@@ -258,8 +262,16 @@ ForwardLookup(const char *hostname, array *IpAddr, UNUSED int af)
 	case EAI_SYSTEM:
 		Log_Subprocess(LOG_WARNING, "Can't resolve \"%s\": %s", hostname, strerror(errno));
 		return false;
-	default:
+	case EAI_AGAIN:
+	case EAI_FAIL:
+	case EAI_MEMORY:
+		/* The resolver itself failed */
 		Log_Subprocess(LOG_WARNING, "Can't resolve \"%s\": %s", hostname, gai_strerror(res));
+		return false;
+	default:
+		/* Name without address: EAI_NONAME, or EAI_NODATA, which
+		 * is not always defined (e.g. glibc without _GNU_SOURCE) */
+		Log_Subprocess(NoNameLevel, "Can't resolve \"%s\": %s", hostname, gai_strerror(res));
 		return false;
 	}
 
@@ -419,7 +431,10 @@ Do_ResolveAddr_Ident(const ng_ipaddr_t *Addr, int identsock, int w_fd)
 		goto dns_done;
 	}
 
-	if (ForwardLookup(hostname, &resolved_addr, ng_ipaddr_af(Addr))) {
+	/* A PTR record pointing to a name without address is a problem of
+	 * the client's DNS setup, and logged as "possible forgery" anyway */
+	if (ForwardLookup(hostname, &resolved_addr, ng_ipaddr_af(Addr),
+			  LOG_INFO)) {
 		if (!Addr_in_list(&resolved_addr, Addr)) {
 			Log_Forgery_WrongIP(tmp_ip_str, hostname);
 			strlcpy(hostname, tmp_ip_str, sizeof(hostname));
@@ -472,7 +487,7 @@ Do_ResolveName( const char *Host, int w_fd )
 #else
 	af = AF_INET;
 #endif
-	if (!ForwardLookup(Host, &IpAddrs, af)) {
+	if (!ForwardLookup(Host, &IpAddrs, af, LOG_WARNING)) {
 		close(w_fd);
 		return;
 	}

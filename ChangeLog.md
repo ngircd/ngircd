@@ -2,6 +2,11 @@
 
 ## ngIRCd 30
 
+  - Log failed forward DNS lookups of the host names of clients that have no
+    address at "info" instead of "warning" level: this is a problem of the
+    DNS setup of the client, and the "possible forgery" warning follows
+    anyway. Failed lookups of the host names of servers are still logged as
+    warnings.
   - Log rejected clients at "notice" instead of "error" level: users with a
     bad password or matching a G- or K-Line, failed PAM authentications
     because of a wrong password or an unknown user, and connections refused

@@ -2138,7 +2138,7 @@ Handle_SERVER(const char *File, int Line, char *Var, char *Arg )
 		return;
 	}
 	if( strcasecmp( Var, "MyPassword" ) == 0 ) {
-		/* Password of this server which is sent to the peer */
+		/* Own password, which the peer must send */
 		if (*Arg == ':') {
 			Config_Error(LOG_ERR,
 				     "%s, line %d (section \"Server\"): MyPassword must not start with ':'!",
@@ -2150,7 +2150,7 @@ Handle_SERVER(const char *File, int Line, char *Var, char *Arg )
 		return;
 	}
 	if( strcasecmp( Var, "PeerPassword" ) == 0 ) {
-		/* Passwort of the peer which must be received */
+		/* Password of the peer, which is sent to it */
 		len = strlcpy( New_Server.pwd_out, Arg, sizeof( New_Server.pwd_out ));
 		if (len >= sizeof( New_Server.pwd_out ))
 			Config_Error_TooLong(File, Line, Var);

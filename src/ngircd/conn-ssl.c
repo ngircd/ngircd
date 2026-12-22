@@ -811,6 +811,10 @@ ConnSSL_PrepareConnect(CONNECTION * c, CONF_SERVER * s)
  * GnuTLS:
  * gnutlsssl_read(), gnutls_write() or gnutls_handshake().
  *
+ * Errors are logged at "info" level only: most of them are caused by the
+ * peer (e.g. scanners or plain text clients), and the callers log failures
+ * which matter (e.g. of outgoing server links) at a higher level.
+ *
  * @param c The connection handle.
  * @prarm code The return code.
  * @param fname The name of the function in which the error occurred.
@@ -823,6 +827,7 @@ ConnSSL_HandleError(CONNECTION * c, const int code, const char *fname)
 	int ret = SSL_ERROR_SYSCALL;
 	unsigned long sslerr = 0;
 	int real_errno = errno;
+	long idx = CONNECTION2ID(c);
 
 	ret = SSL_get_error(c->ssl_state.ssl, code);
 
@@ -844,29 +849,33 @@ ConnSSL_HandleError(CONNECTION * c, const int code, const char *fname)
 		 * and SSL_ERROR_WANT_X509_LOOKUP */
 		sslerr = ERR_get_error();
 		if (sslerr) {
-			Log(LOG_ERR, "SSL error: %s [in %s()]!",
-			    ERR_error_string(sslerr, NULL), fname);
+			Log(LOG_INFO, "SSL error on connection %ld: %s [%s].",
+			    idx, ERR_error_string(sslerr, NULL), fname);
 		} else {
 			switch (code) {	/* EOF that violated protocol */
 			case 0:
-				Log(LOG_ERR,
-				    "SSL error, client disconnected [in %s()]!",
-				    fname);
+				Log(LOG_INFO,
+				    "SSL error on connection %ld: peer disconnected [%s].",
+				    idx, fname);
 				break;
 			case -1:
 				/* Low level socket I/O error, check errno. But
 				 * we don't need to log this here, the generic
 				 * connection layer will take care of it. */
-				LogDebug("SSL error: %s [in %s()]!",
-					 strerror(real_errno), fname);
+				LogDebug("SSL error on connection %ld: %s [%s].",
+					 idx, strerror(real_errno), fname);
 			}
 		}
 		break;
 	case SSL_ERROR_SSL:
-		LogOpenSSLError("SSL protocol error", fname);
+		sslerr = ERR_get_error();
+		Log(LOG_INFO, "SSL error on connection %ld: %s [%s].", idx,
+		    sslerr ? ERR_error_string(sslerr, NULL)
+			   : "unknown protocol error", fname);
 		break;
 	default:
-		Log(LOG_ERR, "Unknown SSL error %d [in %s()]!", ret, fname);
+		Log(LOG_ERR, "SSL error on connection %ld: unknown error %d [%s].",
+		    idx, ret, fname);
 	}
 	ConnSSL_Free(c);
 	/* Set errno for the callers: keep the error of the failed system
@@ -878,6 +887,7 @@ ConnSSL_HandleError(CONNECTION * c, const int code, const char *fname)
 #endif
 #ifdef HAVE_LIBGNUTLS
 	int real_errno = errno;
+	long idx = CONNECTION2ID(c);
 
 	switch (code) {
 	case GNUTLS_E_AGAIN:
@@ -893,10 +903,16 @@ ConnSSL_HandleError(CONNECTION * c, const int code, const char *fname)
 	default:
 		assert(code < 0);
 		if (gnutls_error_is_fatal(code)) {
-			/* We don't need to log this here, the generic
-			 * connection layer will take care of it. */
-			LogDebug("SSL error: %s [%s].",
-				 gnutls_strerror(code), fname);
+			/* Errors of the underlying socket are logged by the
+			 * generic connection layer, all others only here. */
+			if ((code == GNUTLS_E_PUSH_ERROR
+			     || code == GNUTLS_E_PULL_ERROR) && real_errno)
+				LogDebug("SSL error on connection %ld: %s [%s].",
+					 idx, gnutls_strerror(code), fname);
+			else
+				Log(LOG_INFO,
+				    "SSL error on connection %ld: %s [%s].",
+				    idx, gnutls_strerror(code), fname);
 			ConnSSL_Free(c);
 			/* Set errno for the callers, see above. */
 			errno = ((code == GNUTLS_E_PUSH_ERROR

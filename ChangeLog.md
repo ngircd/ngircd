@@ -2,6 +2,11 @@
 
 ## ngIRCd 30
 
+  - Log the reason of failed SSL/TLS connections at "info" level, the same
+    for OpenSSL and GnuTLS: OpenSSL logged it as an error, even when port
+    scanners or plain text clients caused it, and GnuTLS logged it in debug
+    mode only, so the reason of failed server links was unknown. Failed
+    outgoing server links are still logged as errors.
   - Log failed reverse DNS lookups of client addresses without a PTR record
     at "info" instead of "warning" level: this is common, for example for
     IPv6 addresses of dial-up lines, and no problem of the server. Other

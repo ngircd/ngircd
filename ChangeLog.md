@@ -2,6 +2,10 @@
 
 ## ngIRCd 30
 
+  - Log failed reverse DNS lookups of client addresses without a PTR record
+    at "info" instead of "warning" level: this is common, for example for
+    IPv6 addresses of dial-up lines, and no problem of the server. Other
+    resolver errors are still logged as warnings.
   - Log write and read errors caused by the peer closing or resetting the
     connection (`EPIPE`, `ECONNRESET`) at "info" instead of "error" level:
     they are no errors of the server and happen all the time, for example

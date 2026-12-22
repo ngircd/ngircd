@@ -172,6 +172,7 @@ ReverseLookup(const ng_ipaddr_t *IpAddr, char *resbuf, size_t reslen)
 {
 	char tmp_ip_str[NG_INET_ADDRSTRLEN];
 	const char *errmsg;
+	int loglevel = LOG_WARNING;
 #ifdef HAVE_GETNAMEINFO
 	static const char funcname[]="getnameinfo";
 	int res;
@@ -187,6 +188,12 @@ ReverseLookup(const ng_ipaddr_t *IpAddr, char *resbuf, size_t reslen)
 		errmsg = strerror(errno);
 	else
 		errmsg = gai_strerror(res);
+
+	/* A missing PTR record is common (e.g. for IPv6 addresses of
+	 * dial-up lines) and no error of this server, so log it as info
+	 * only. Other errors may indicate a broken resolver setup. */
+	if (res == EAI_NONAME)
+		loglevel = LOG_INFO;
 #else
 	const struct sockaddr_in *Addr = (const struct sockaddr_in *) IpAddr;
 	struct hostent *h;
@@ -210,7 +217,7 @@ ReverseLookup(const ng_ipaddr_t *IpAddr, char *resbuf, size_t reslen)
 	assert(reslen >= NG_INET_ADDRSTRLEN);
 	ng_ipaddr_tostr_r(IpAddr, tmp_ip_str);
 
-	Log_Subprocess(LOG_WARNING, "Can't resolve address \"%s\": %s [%s].",
+	Log_Subprocess(loglevel, "Can't resolve address \"%s\": %s [%s].",
 		       tmp_ip_str, errmsg, funcname);
 	strlcpy(resbuf, tmp_ip_str, reslen);
 	return false;

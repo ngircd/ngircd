@@ -2,6 +2,10 @@
 
 ## ngIRCd 30
 
+  - Log a hint instead of an alert ("Decompression error") when the peer
+    of a compressed server link rejects the login, e.g. because of a bad
+    password: the peer sends its `ERROR` uncompressed then, as it didn't
+    enable compression yet, so no data could be decompressed.
   - Don't try to establish a server link to a configured server that is
     already linked to the network through another server: the attempt
     can't succeed, as the peer rejects it with "ID already registered",

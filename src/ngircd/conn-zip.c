@@ -266,6 +266,16 @@ Unzip_Buffer( CONN_ID Idx )
 	result = inflate( in, Z_SYNC_FLUSH );
 	if( result != Z_OK )
 	{
+		if (in->total_out == 0) {
+			/* Nothing has been decompressed on this link so far:
+			 * most probably the peer rejected the login and sent
+			 * its ERROR uncompressed. */
+			Log(LOG_ERR,
+			    "Connection %d: Peer didn't compress data, it probably rejected the login (see its log)!",
+			    Idx);
+			Conn_Close(Idx, "Decompression error!", NULL, false);
+			return false;
+		}
 		Log(LOG_ALERT, "Decompression error: %s (code=%d, ni=%p, ai=%u, no=%p, ao=%u)!?", in->msg, result, (void *)in->next_in, in->avail_in, (void *)in->next_out, in->avail_out);
 		Conn_Close(Idx, "Decompression error!", NULL, false);
 		return false;

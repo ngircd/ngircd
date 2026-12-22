@@ -1303,7 +1303,7 @@ Client_Reject(CLIENT *Client, const char *Reason, bool InformClient)
 	else
 		strcpy(info, "Access denied: Bad password?");
 
-	Log(LOG_ERR,
+	Log(LOG_NOTICE,
 	    "User \"%s\" rejected (connection %d): %s!",
 	    Client_Mask(Client), Client_Conn(Client), Reason);
 	Conn_Close(Client_Conn(Client), Reason, info, true);

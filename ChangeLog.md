@@ -2,6 +2,12 @@
 
 ## ngIRCd 30
 
+  - Log rejected clients at "notice" instead of "error" level: users with a
+    bad password or matching a G- or K-Line, failed PAM authentications
+    because of a wrong password or an unknown user, and connections refused
+    because of `MaxConnectionsIP`. In these cases the server enforces its
+    configuration, which is no error. Other PAM errors are still logged as
+    errors.
   - Log the reason of failed SSL/TLS connections at "info" level, the same
     for OpenSSL and GnuTLS: OpenSSL logged it as an error, even when port
     scanners or plain text clients caused it, and GnuTLS logged it in debug

@@ -1562,7 +1562,7 @@ New_Connection(int Sock, UNUSED bool IsSSL)
 	cnt = Count_Connections(&new_addr);
 	if ((Conf_MaxConnectionsIP > 0) && (cnt >= Conf_MaxConnectionsIP)) {
 		/* Access denied, too many connections from this IP address! */
-		Log(LOG_ERR,
+		Log(LOG_NOTICE,
 		    "Refused connection from %s on socket %d: too many connections (%ld) from this IP address!",
 		    ip_str, Sock, cnt);
 		Simple_Message(new_sock,

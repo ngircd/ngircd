@@ -123,7 +123,9 @@ PAM_Authenticate(CLIENT *Client) {
 		Log(LOG_INFO, "PAM: Authenticated \"%s\" (%s).",
 		    Client_OrigUser(Client), Client_Mask(Client));
 	else
-		Log(LOG_ERR, "PAM: Error on \"%s\" (%s): %s",
+		/* A wrong password or user name is no error of the server */
+		Log(retval == PAM_AUTH_ERR || retval == PAM_USER_UNKNOWN
+		    ? LOG_NOTICE : LOG_ERR, "PAM: Error on \"%s\" (%s): %s",
 		    Client_OrigUser(Client), Client_Mask(Client),
 		    pam_strerror(pam, retval));
 

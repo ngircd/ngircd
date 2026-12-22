@@ -2135,6 +2135,7 @@ Check_Servers(void)
 {
 	int i, n;
 	time_t time_now;
+	CLIENT *c;
 
 	time_now = time(NULL);
 
@@ -2148,6 +2149,11 @@ Check_Servers(void)
 			continue;	/* Disabled configuration entry */
 		if (Conf_Server[i].lasttry > (time_now - Conf_ConnectRetry))
 			continue;	/* We have to wait a little bit ... */
+
+		/* Is this server already linked to the network elsewhere? */
+		c = Client_Search(Conf_Server[i].name);
+		if (c && Client_Type(c) == CLIENT_SERVER)
+			continue;
 
 		/* Is there already a connection in this group? */
 		if (Conf_Server[i].group > NONE) {
@@ -2199,6 +2205,17 @@ New_Server( int Server , ng_ipaddr_t *dest)
 		Log(LOG_INFO,
 		    "Connection to \"%s\" meanwhile re-established, aborting preparation.",
 		    Conf_Server[Server].name);
+		return;
+	}
+
+	/* Make sure that the remote server hasn't been linked to the network
+	 * by another server in the meantime */
+	c = Client_Search(Conf_Server[Server].name);
+	if (c && Client_Type(c) == CLIENT_SERVER) {
+		Log(LOG_INFO,
+		    "Server \"%s\" meanwhile linked to the network elsewhere, aborting preparation.",
+		    Conf_Server[Server].name);
+		Conf_Server[Server].conn_id = NONE;
 		return;
 	}
 

@@ -2,6 +2,11 @@
 
 ## ngIRCd 30
 
+  - Don't try to establish a server link to a configured server that is
+    already linked to the network through another server: the attempt
+    can't succeed, as the peer rejects it with "ID already registered",
+    so it only wasted a connection and spammed the logs of both servers
+    every `ConnectRetry` seconds.
   - Allocate the connection pool on demand in steps of 100 items, instead of
     allocating it for `MaxConnections` connections on startup and enlarging
     it for every new socket above the previous maximum: the main loop walks

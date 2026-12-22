@@ -2,6 +2,10 @@
 
 ## ngIRCd 30
 
+  - Log reaching the `MaxConnections` limit at "warning" instead of "alert"
+    level, and failed connection attempts to other servers, which are
+    retried after `ConnectRetry` seconds, at "error" instead of "critical"
+    level: both are no emergencies of the server.
   - Log failed forward DNS lookups of the host names of clients that have no
     address at "info" instead of "warning" level: this is a problem of the
     DNS setup of the client, and the "possible forgery" warning follows

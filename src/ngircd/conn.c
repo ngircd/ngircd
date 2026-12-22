@@ -219,7 +219,7 @@ cb_connserver(int sock, UNUSED short what)
  			Log(LOG_CRIT, "getsockopt (connection %d): %s!",
  			    idx, strerror(errno));
  		else
- 			Log(LOG_CRIT,
+ 			Log(LOG_ERR,
  			    "Can't connect socket to \"%s:%d\" (connection %d): %s!",
 			    My_Connections[idx].host, Conf_Server[server].port,
  			    idx, strerror(err));
@@ -1551,7 +1551,7 @@ New_Connection(int Sock, UNUSED bool IsSSL)
 	/* Check global connection limit */
 	if ((Conf_MaxConnections > 0) &&
 	    (NumConnections >= (size_t) Conf_MaxConnections)) {
-		Log(LOG_ALERT, "Can't accept new connection on socket %d: Limit (%d) reached!",
+		Log(LOG_WARNING, "Can't accept new connection on socket %d: Limit (%d) reached!",
 		    Sock, Conf_MaxConnections);
 		Simple_Message(new_sock, "ERROR :Connection limit reached");
 		close(new_sock);

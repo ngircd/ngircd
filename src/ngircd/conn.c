@@ -1438,9 +1438,11 @@ Handle_Write( CONN_ID Idx )
 
 		if (!Conn_OPTION_ISSET(&My_Connections[Idx], CONN_ISCLOSING)) {
 			/* The peer closing or resetting the connection is
-			 * no error of this server, so log it as info only */
+			 * no error of this server, so log it as info only.
+			 * EIO signals a failed SSL/TLS connection, whose
+			 * reason the SSL/TLS layer has logged already. */
 			Log(errno == EPIPE || errno == ECONNRESET
-			    ? LOG_INFO : LOG_ERR,
+			    || errno == EIO ? LOG_INFO : LOG_ERR,
 			    "Write error on connection %d (socket %d): %s!",
 			    Idx, My_Connections[Idx].sock, strerror(errno));
 			Conn_CloseLater(Idx, "Write error");
@@ -1790,8 +1792,9 @@ Read_Request(CONN_ID Idx)
 			return;
 
 		/* The peer resetting the connection is no error of this
-		 * server, so log it as info only */
-		Log(errno == ECONNRESET ? LOG_INFO : LOG_ERR,
+		 * server, so log it as info only, and failed SSL/TLS
+		 * connections (EIO, see Handle_Write()) as well. */
+		Log(errno == ECONNRESET || errno == EIO ? LOG_INFO : LOG_ERR,
 		    "Read error on connection %d (socket %d): %s!",
 		    Idx, My_Connections[Idx].sock, strerror(errno));
 		Conn_Close(Idx, "Read error", "Client closed connection",

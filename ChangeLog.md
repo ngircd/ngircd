@@ -2,6 +2,10 @@
 
 ## ngIRCd 30
 
+  - Log each address of a host name that doesn't match the address of the
+    client ("address mismatch") at "debug" instead of "warning" level: names
+    with many addresses flooded the log, and the "possible forgery" warning
+    follows anyway.
   - Log read and write errors of failed SSL/TLS connections ("Input/output
     error") at "info" instead of "error" level, like connections reset by
     the peer: the SSL/TLS layer logs their reason at "info" level already,
